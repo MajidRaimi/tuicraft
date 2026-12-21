@@ -1,0 +1,26 @@
+{
+  "name": "tuicraft-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "mprocs",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "size": "turbo run size",
+    "check": "biome check . && turbo run typecheck test size"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "mprocs": "0.9.6",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2"
+  }
+}
