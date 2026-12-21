@@ -49,7 +49,7 @@ describe("file driver", () => {
     const cwd = tempDir("file");
     const probe = sourceProbe(cwd);
     const stop = fileDriver({ file: "later.json", parse: "json" }, probe.context);
-    await waitFor(() => probe.errors().length === 1, 3_000, "missing file error");
+    await waitFor(() => probe.errors().length >= 1, 3_000, "missing file error");
     expect(probe.errors()[0]).toBe("later.json does not exist yet; waiting for it");
     writeFileSync(join(cwd, "later.json"), "[1,2]");
     await waitFor(() => probe.values().length === 1, 3_000, "created file");
@@ -62,9 +62,21 @@ describe("file driver", () => {
     writeFileSync(join(cwd, "bad.json"), "{nope");
     const probe = sourceProbe(cwd);
     const stop = fileDriver({ file: "bad.json", parse: "json" }, probe.context);
-    await waitFor(() => probe.errors().length === 1, 3_000, "parse error");
+    await waitFor(() => probe.errors().length >= 1, 3_000, "parse error");
     stop();
     expect(probe.errors()[0]).toStartWith("bad.json is not valid JSON");
+  });
+
+  test("does not repeat an identical failure on every change", async () => {
+    const cwd = tempDir("file");
+    writeFileSync(join(cwd, "bad.json"), "{nope");
+    const probe = sourceProbe(cwd);
+    const stop = fileDriver({ file: "bad.json", parse: "json" }, probe.context);
+    await waitFor(() => probe.errors().length >= 1, 3_000, "first parse error");
+    writeFileSync(join(cwd, "bad.json"), "{nope");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    stop();
+    expect(probe.errors()).toHaveLength(1);
   });
 
   test("reports a folder that cannot be watched", async () => {
