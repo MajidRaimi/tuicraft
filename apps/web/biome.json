@@ -1,0 +1,25 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!content/frames", "!content/catalog.json"]
+  },
+  "overrides": [
+    {
+      "includes": ["src/shared/seo/json-ld.tsx"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          }
+        }
+      }
+    }
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

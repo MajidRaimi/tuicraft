@@ -1,0 +1,41 @@
+#!/bin/sh
+args="$*"
+case "$args" in
+  *"get deployment api -o json"*)
+    echo '{"spec":{"replicas":6,"template":{"spec":{"containers":[{"name":"api","image":"registry.internal/api:2026.12.21-3f9c2e1"}]}}},"status":{"updatedReplicas":4,"readyReplicas":4,"unavailableReplicas":1,"replicas":7}}'
+    ;;
+  *"get pods -l app=api -o json"*)
+    cat <<'JSON'
+{"items":[
+{"metadata":{"name":"api-7d9f6c5b8-4kq2x"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":0}]}},
+{"metadata":{"name":"api-7d9f6c5b8-9wz7m"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":0}]}},
+{"metadata":{"name":"api-7d9f6c5b8-c2l8d"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":1}]}},
+{"metadata":{"name":"api-7d9f6c5b8-hx4vn"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":0}]}},
+{"metadata":{"name":"api-7d9f6c5b8-tp6rj"},"status":{"phase":"Pending","containerStatuses":[{"ready":false,"restartCount":0}]}},
+{"metadata":{"name":"api-5b84c9d7f-m3s9k"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":0}]}},
+{"metadata":{"name":"api-5b84c9d7f-qv2nb"},"status":{"phase":"Running","containerStatuses":[{"ready":true,"restartCount":0}]}}
+]}
+JSON
+    ;;
+  *"rollout history deployment/api"*)
+    printf 'deployment.apps/api\nREVISION  CHANGE-CAUSE\n41        release 2026.12.18-a41d0be\n42        release 2026.12.20-c7e5b12\n43        release 2026.12.21-3f9c2e1\n'
+    ;;
+  *"logs -f"*)
+    i=0
+    while [ $i -lt 400 ]; do
+      i=$((i + 1))
+      case $((i % 5)) in
+        0) echo "[pod/api-7d9f6c5b8-4kq2x/api] GET /v1/orders 200 41ms" ;;
+        1) echo "[pod/api-7d9f6c5b8-9wz7m/api] POST /v1/checkout 201 118ms" ;;
+        2) echo "[pod/api-5b84c9d7f-m3s9k/api] GET /v1/catalog 200 22ms" ;;
+        3) echo "[pod/api-7d9f6c5b8-c2l8d/api] readiness probe ok after restart" ;;
+        4) echo "[pod/api-7d9f6c5b8-hx4vn/api] GET /v1/orders/8812 404 9ms" ;;
+      esac
+      sleep 0.4
+    done
+    ;;
+  *)
+    echo "kubectl stub: unsupported call: $args" >&2
+    exit 1
+    ;;
+esac
