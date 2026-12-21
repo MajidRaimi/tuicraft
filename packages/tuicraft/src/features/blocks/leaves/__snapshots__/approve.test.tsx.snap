@@ -1,0 +1,85 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`approve block renders at 40 columns in light 1`] = `
+"╭──────────────────────────────────────╮
+│ Ship phase 2?                        │
+│  Y Ship   N Hold                     │
+│ y approve · n reject · ←→ enter      │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent background/accent "Y" background/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`approve block renders at 80 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Ship phase 2?                                                                │
+│  Y Ship   N Hold                                                             │
+│ y approve · n reject · ←→ enter                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent background/accent "Y" background/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`approve block renders at 120 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Ship phase 2?                                                                                                        │
+│  Y Ship   N Hold                                                                                                     │
+│ y approve · n reject · ←→ enter                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent background/accent "Y" background/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`approve block renders at 40 columns in dark 1`] = `
+"╭──────────────────────────────────────╮
+│ Ship phase 2?                        │
+│  Y Ship   N Hold                     │
+│ y approve · n reject · ←→ enter      │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent onAccent/accent "Y" onAccent/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`approve block renders at 80 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Ship phase 2?                                                                │
+│  Y Ship   N Hold                                                             │
+│ y approve · n reject · ←→ enter                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent onAccent/accent "Y" onAccent/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`approve block renders at 120 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Ship phase 2?                                                                                                        │
+│  Y Ship   N Hold                                                                                                     │
+│ y approve · n reject · ←→ enter                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Ship phase 2?" accent "│"
+2: accent "│" /accent onAccent/accent "Y" onAccent/accent " Ship" /raised text/raised "N" text/raised " Hold" accent "│"
+3: accent "│" textFaint "y approve · n reject · ←→ enter" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;

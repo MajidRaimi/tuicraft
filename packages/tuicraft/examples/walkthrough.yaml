@@ -1,0 +1,81 @@
+title: How tuicraft works
+description: A guided tour of the tuicraft package for a new contributor, with a module map, the request flow and the real source of the command router and spec schema. Open it from packages/tuicraft so the file sources resolve.
+sources:
+  router:
+    file: src/features/cli/router.ts
+    parse: text
+  schema:
+    file: src/features/spec/schema.ts
+    parse: text
+layout:
+  - callout:
+      tone: info
+      title: Start here
+      text: tuicraft runs as two processes. The CLI parses a spec and sends it over a local socket. The sidecar, one per agent session, renders apps with OpenTUI and runs their sources.
+  - tabs:
+      - title: Module map
+        children:
+          - tree:
+              layout: indent
+              root:
+                label: packages/tuicraft/src
+                children:
+                  - label: cli.ts
+                    detail: thin entry that hands argv to the command router
+                  - label: features
+                    children:
+                      - label: cli
+                        detail: command router, one file per command, socket client, session detection
+                      - label: spec
+                        detail: zod schema, YAML parser, readable errors
+                      - label: sidecar
+                        detail: pane process, app tabs, socket server, trust screen
+                      - label: sources
+                        detail: hub plus cmd, push, file, http and stream drivers
+                      - label: blocks
+                        detail: one OpenTUI React component per block, layout, focus
+                      - label: themes
+                        detail: presets with light and dark tokens
+                      - label: adapters
+                        detail: Rex and tmux, with WezTerm, Kitty and Zellij in progress
+                      - label: trust
+                        detail: fingerprint of commands, URLs and sends, approval store
+                  - label: shared
+                    detail: exec, paths, durations, error helpers
+          - callout:
+              tone: neutral
+              text: Code is grouped by feature, not by file type. Each folder holds the types and logic for one concern.
+      - title: Request flow
+        children:
+          - flow:
+              nodes:
+                - { id: agent, label: Agent runs tuicraft open }
+                - { id: cli, label: CLI parses and validates }
+                - { id: sidecar, label: Sidecar pane }
+                - { id: trust, label: Trust check }
+                - { id: hub, label: Source hub }
+                - { id: blocks, label: Blocks render }
+                - { id: pane, label: Agent pane }
+              edges:
+                - { from: agent, to: cli }
+                - { from: cli, to: sidecar, label: socket }
+                - { from: sidecar, to: trust }
+                - { from: trust, to: hub, label: approved }
+                - { from: hub, to: blocks, label: values }
+                - { from: blocks, to: pane, label: typed answer }
+      - title: Commands
+        children:
+          - callout:
+              tone: accent
+              text: Each command is imported only when it runs, so open, show and push never load the OpenTUI renderer and return quickly.
+          - code: { bind: router, language: typescript }
+      - title: Spec schema
+        children:
+          - callout:
+              tone: accent
+              text: Every block and source in a spec is validated here. Unknown keys are errors, so typos never fail silently.
+          - code: { bind: schema, language: typescript }
+  - input:
+      prompt: What should I explain next?
+      placeholder: how a push reaches a block
+      send: "Walkthrough question: {text}"

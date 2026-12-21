@@ -1,0 +1,5 @@
+procs:
+  web:
+    shell: "cd apps/web && bun run dev"
+  tuicraft:
+    shell: "cd packages/tuicraft && bun run dev"

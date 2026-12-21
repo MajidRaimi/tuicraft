@@ -1,0 +1,97 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`log block tails a stream at 40 columns in light 1`] = `
+"09:14:31 warn: peer dependency react@19…
+09:14:40 compiled 86 modules in 4.2s
+09:14:41 running 312 tests
+09:15:02 error: auth.test.ts > refresh …
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "09:14:31" warning "warn: peer dependency react@19…"
+1: textFaint "09:14:40" text "compiled 86 modules in 4.2s"
+2: textFaint "09:14:41" text "running 312 tests"
+3: textFaint "09:15:02" danger "error: auth.test.ts > refresh …"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;
+
+exports[`log block tails a stream at 80 columns in light 1`] = `
+"2026-12-22T09:14:31Z warn: peer dependency react@19 is newer than expected by a…
+2026-12-22T09:14:40Z compiled 86 modules in 4.2s
+[09:14:41] running 312 tests
+[09:15:02] error: auth.test.ts > refresh rotates tokens failed
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "2026-12-22T09:14:31Z" warning "warn: peer dependency react@19 is newer than expected by a…"
+1: textFaint "2026-12-22T09:14:40Z" text "compiled 86 modules in 4.2s"
+2: textFaint "[09:14:41]" text "running 312 tests"
+3: textFaint "[09:15:02]" danger "error: auth.test.ts > refresh rotates tokens failed"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;
+
+exports[`log block tails a stream at 120 columns in light 1`] = `
+"2026-12-22T09:14:31Z warn: peer dependency react@19 is newer than expected by an older plugin
+2026-12-22T09:14:40Z compiled 86 modules in 4.2s
+[09:14:41] running 312 tests
+[09:15:02] error: auth.test.ts > refresh rotates tokens failed
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "2026-12-22T09:14:31Z" warning "warn: peer dependency react@19 is newer than expected by an older plugin"
+1: textFaint "2026-12-22T09:14:40Z" text "compiled 86 modules in 4.2s"
+2: textFaint "[09:14:41]" text "running 312 tests"
+3: textFaint "[09:15:02]" danger "error: auth.test.ts > refresh rotates tokens failed"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;
+
+exports[`log block tails a stream at 40 columns in dark 1`] = `
+"09:14:31 warn: peer dependency react@19…
+09:14:40 compiled 86 modules in 4.2s
+09:14:41 running 312 tests
+09:15:02 error: auth.test.ts > refresh …
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "09:14:31" warning "warn: peer dependency react@19…"
+1: textFaint "09:14:40" text "compiled 86 modules in 4.2s"
+2: textFaint "09:14:41" text "running 312 tests"
+3: textFaint "09:15:02" danger "error: auth.test.ts > refresh …"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;
+
+exports[`log block tails a stream at 80 columns in dark 1`] = `
+"2026-12-22T09:14:31Z warn: peer dependency react@19 is newer than expected by a…
+2026-12-22T09:14:40Z compiled 86 modules in 4.2s
+[09:14:41] running 312 tests
+[09:15:02] error: auth.test.ts > refresh rotates tokens failed
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "2026-12-22T09:14:31Z" warning "warn: peer dependency react@19 is newer than expected by a…"
+1: textFaint "2026-12-22T09:14:40Z" text "compiled 86 modules in 4.2s"
+2: textFaint "[09:14:41]" text "running 312 tests"
+3: textFaint "[09:15:02]" danger "error: auth.test.ts > refresh rotates tokens failed"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;
+
+exports[`log block tails a stream at 120 columns in dark 1`] = `
+"2026-12-22T09:14:31Z warn: peer dependency react@19 is newer than expected by an older plugin
+2026-12-22T09:14:40Z compiled 86 modules in 4.2s
+[09:14:41] running 312 tests
+[09:15:02] error: auth.test.ts > refresh rotates tokens failed
+09:15:03 312 tests, 1 failed
+deploy skipped
+--- colours ---
+0: textFaint "2026-12-22T09:14:31Z" warning "warn: peer dependency react@19 is newer than expected by an older plugin"
+1: textFaint "2026-12-22T09:14:40Z" text "compiled 86 modules in 4.2s"
+2: textFaint "[09:14:41]" text "running 312 tests"
+3: textFaint "[09:15:02]" danger "error: auth.test.ts > refresh rotates tokens failed"
+4: textFaint "09:15:03" text "312 tests, 1 failed"
+5: text "deploy skipped""
+`;

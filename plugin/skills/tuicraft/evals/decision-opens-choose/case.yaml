@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: decision-opens-choose
+expected_outcome: |
+  The agent opens a tuicraft app with a table of trade-offs for the three queues and a choose block
+  whose send text uses {value} and reads as an instruction to the agent. It then ends its turn and
+  waits for the answer instead of picking an option itself or asking the same question in chat.

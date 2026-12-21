@@ -1,0 +1,61 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`sparkline block keeps the newest values that fit at 40 columns in light 1`] = `
+"p95 latency (ms)
+▃▄▃▄▅▆▆▇▇▇▇▇████▇▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃▃
+min 62 max 199 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▃▄▃▄▅▆▆▇▇▇▇▇████▇▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃" accentStrong "▃"
+2: textFaint "min" text "62" textFaint " max" text "199" textFaint " last" textStrong "110""
+`;
+
+exports[`sparkline block keeps the newest values that fit at 80 columns in light 1`] = `
+"p95 latency (ms)
+▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▆▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▆▆▇▇▆▇▇████▆▆▆▆▆▅▅▃▃▃▃▃▂▂▁▁▁▂▂▃▃▂▃▃
+min 61 max 201 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▆▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▆▆▇▇▆▇▇████▆▆▆▆▆▅▅▃▃▃▃▃▂▂▁▁▁▂▂▃▃▂▃" accentStrong "▃"
+2: textFaint "min" text "61" textFaint " max" text "201" textFaint " last" textStrong "110""
+`;
+
+exports[`sparkline block keeps the newest values that fit at 120 columns in light 1`] = `
+"p95 latency (ms)
+▁▂▂▃▃▃▃▄▅▅▆▇▆▆▇▇███▇▇▇▇▆▆▆▄▄▄▃▃▃▃▁▁▁▂▂▂▂▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▅▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▅▆▇▇▆▇▇▇███▆▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃▃
+min 61 max 203 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▁▂▂▃▃▃▃▄▅▅▆▇▆▆▇▇███▇▇▇▇▆▆▆▄▄▄▃▃▃▃▁▁▁▂▂▂▂▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▅▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▅▆▇▇▆▇▇▇███▆▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃" accentStrong "▃"
+2: textFaint "min" text "61" textFaint " max" text "203" textFaint " last" textStrong "110""
+`;
+
+exports[`sparkline block keeps the newest values that fit at 40 columns in dark 1`] = `
+"p95 latency (ms)
+▃▄▃▄▅▆▆▇▇▇▇▇████▇▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃▃
+min 62 max 199 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▃▄▃▄▅▆▆▇▇▇▇▇████▇▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃" accentStrong "▃"
+2: textFaint "min" text "62" textFaint " max" text "199" textFaint " last" textStrong "110""
+`;
+
+exports[`sparkline block keeps the newest values that fit at 80 columns in dark 1`] = `
+"p95 latency (ms)
+▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▆▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▆▆▇▇▆▇▇████▆▆▆▆▆▅▅▃▃▃▃▃▂▂▁▁▁▂▂▃▃▂▃▃
+min 61 max 201 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▆▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▆▆▇▇▆▇▇████▆▆▆▆▆▅▅▃▃▃▃▃▂▂▁▁▁▂▂▃▃▂▃" accentStrong "▃"
+2: textFaint "min" text "61" textFaint " max" text "201" textFaint " last" textStrong "110""
+`;
+
+exports[`sparkline block keeps the newest values that fit at 120 columns in dark 1`] = `
+"p95 latency (ms)
+▁▂▂▃▃▃▃▄▅▅▆▇▆▆▇▇███▇▇▇▇▆▆▆▄▄▄▃▃▃▃▁▁▁▂▂▂▂▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▅▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▅▆▇▇▆▇▇▇███▆▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃▃
+min 61 max 203 last 110
+--- colours ---
+0: textMuted "p95 latency (ms)"
+1: accent "▁▂▂▃▃▃▃▄▅▅▆▇▆▆▇▇███▇▇▇▇▆▆▆▄▄▄▃▃▃▃▁▁▁▂▂▂▂▂▂▃▃▄▅▅▅▅▆▇▇██▇▇▇▇▇▇▇▅▅▅▅▄▄▄▂▂▂▂▂▂▂▁▁▂▂▃▃▄▃▄▅▅▆▇▇▆▇▇▇███▆▆▆▆▆▅▅▃▃▃▃▂▂▂▁▁▁▂▂▂▃▂▃" accentStrong "▃"
+2: textFaint "min" text "61" textFaint " max" text "203" textFaint " last" textStrong "110""
+`;

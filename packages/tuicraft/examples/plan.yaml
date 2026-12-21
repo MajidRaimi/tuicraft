@@ -1,0 +1,30 @@
+title: Auth rollout
+description: A live plan the agent ticks off as it works, with an approval gate.
+sources:
+  steps:
+    push:
+      - { title: Read the current auth flow, status: done }
+      - { title: Add the OAuth provider, status: active }
+      - { title: Migrate existing sessions, status: todo }
+  clock:
+    cmd: date +%H:%M:%S
+    every: 1s
+    parse: text
+layout:
+  - heading: { text: Auth rollout }
+  - callout: { tone: info, title: Phase 2 of 3, text: The agent updates these steps live with tuicraft push. }
+  - columns:
+      - card:
+          title: Plan
+          children:
+            - steps: { bind: steps }
+      - card:
+          title: Server clock
+          children:
+            - text: { bind: clock }
+  - approve:
+      prompt: Ship phase 2?
+      send: echo tuicraft-approved-phase-2
+      reject: echo tuicraft-held-phase-2
+      approveLabel: Ship
+      rejectLabel: Hold

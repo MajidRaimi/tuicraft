@@ -1,0 +1,153 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`flow block renders at 40 columns in light 1`] = `
+"       ╭────────╮
+       │ ✓ Plan │
+       ╰────┬───╯
+            │
+            ▼
+       ╭─────────╮
+       │ ✓ Build │
+       ╰────┬────╯
+     ╭──────┴─────╮
+     ▼ green      ▼
+╭────────╮  ╭──────────╮
+│ ⠋ Test │  │ ● Review │
+╰────┬───╯  ╰─────┬────╯
+     ╰──────┬─────╯
+            ▼
+       ╭────────╮
+       │ ○ Ship │
+       ╰────────╯
+--- colours ---
+0: borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" borderStrong "│"
+2: borderStrong "╰────" success "┬" borderStrong "───╯"
+3: success "│"
+4: success "▼"
+5: borderStrong "╭─────────╮"
+6: borderStrong "│" success "✓" textStrong "Build" borderStrong "│"
+7: borderStrong "╰────" accent "┬" borderStrong "────╯"
+8: accent "╭──────┴" connector "─────╮"
+9: accent "▼" textMuted "green" connector "▼"
+10: accent "╭────────╮" borderStrong "╭──────────╮"
+11: accent "│" accent "⠋" textStrong "Test" accent "│" borderStrong "│" warning "●" textStrong "Review" borderStrong "│"
+12: accent "╰────" connector "┬" accent "───╯" borderStrong "╰─────" connector "┬" borderStrong "────╯"
+13: connector "╰──────┬─────╯"
+14: connector "▼"
+15: borderStrong "╭────────╮"
+16: borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+17: borderStrong "╰────────╯""
+`;
+
+exports[`flow block renders at 80 columns in light 1`] = `
+"╭────────╮     ╭─────────╮            ╭────────╮       ╭────────╮
+│ ✓ Plan ├────▶│ ✓ Build ├─┬─ green ─▶│ ⠋ Test ├───┬──▶│ ○ Ship │
+╰────────╯     ╰─────────╯ │          ╰────────╯   │   ╰────────╯
+                           │                       │
+                           │          ╭──────────╮ │
+                           ╰─────────▶│ ● Review ├─╯
+                                      ╰──────────╯
+--- colours ---
+0: borderStrong "╭────────╮" borderStrong "╭─────────╮" accent "╭────────╮" borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" success "├────▶" borderStrong "│" success "✓" textStrong "Build" accent "├─┬─" textMuted " green" accent "─▶│" accent "⠋" textStrong "Test" connector "├───┬──▶" borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+2: borderStrong "╰────────╯" borderStrong "╰─────────╯" connector "│" accent "╰────────╯" connector "│" borderStrong "╰────────╯"
+3: connector "│" connector "│"
+4: connector "│" borderStrong "╭──────────╮" connector "│"
+5: connector "╰─────────▶" borderStrong "│" warning "●" textStrong "Review" connector "├─╯"
+6: borderStrong "╰──────────╯""
+`;
+
+exports[`flow block renders at 120 columns in light 1`] = `
+"╭────────╮     ╭─────────╮            ╭────────╮       ╭────────╮
+│ ✓ Plan ├────▶│ ✓ Build ├─┬─ green ─▶│ ⠋ Test ├───┬──▶│ ○ Ship │
+╰────────╯     ╰─────────╯ │          ╰────────╯   │   ╰────────╯
+                           │                       │
+                           │          ╭──────────╮ │
+                           ╰─────────▶│ ● Review ├─╯
+                                      ╰──────────╯
+--- colours ---
+0: borderStrong "╭────────╮" borderStrong "╭─────────╮" accent "╭────────╮" borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" success "├────▶" borderStrong "│" success "✓" textStrong "Build" accent "├─┬─" textMuted " green" accent "─▶│" accent "⠋" textStrong "Test" connector "├───┬──▶" borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+2: borderStrong "╰────────╯" borderStrong "╰─────────╯" connector "│" accent "╰────────╯" connector "│" borderStrong "╰────────╯"
+3: connector "│" connector "│"
+4: connector "│" borderStrong "╭──────────╮" connector "│"
+5: connector "╰─────────▶" borderStrong "│" warning "●" textStrong "Review" connector "├─╯"
+6: borderStrong "╰──────────╯""
+`;
+
+exports[`flow block renders at 40 columns in dark 1`] = `
+"       ╭────────╮
+       │ ✓ Plan │
+       ╰────┬───╯
+            │
+            ▼
+       ╭─────────╮
+       │ ✓ Build │
+       ╰────┬────╯
+     ╭──────┴─────╮
+     ▼ green      ▼
+╭────────╮  ╭──────────╮
+│ ⠋ Test │  │ ● Review │
+╰────┬───╯  ╰─────┬────╯
+     ╰──────┬─────╯
+            ▼
+       ╭────────╮
+       │ ○ Ship │
+       ╰────────╯
+--- colours ---
+0: borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" borderStrong "│"
+2: borderStrong "╰────" success "┬" borderStrong "───╯"
+3: success "│"
+4: success "▼"
+5: borderStrong "╭─────────╮"
+6: borderStrong "│" success "✓" textStrong "Build" borderStrong "│"
+7: borderStrong "╰────" accent "┬" borderStrong "────╯"
+8: accent "╭──────┴" connector "─────╮"
+9: accent "▼" textMuted "green" connector "▼"
+10: accent "╭────────╮" borderStrong "╭──────────╮"
+11: accent "│" accent "⠋" textStrong "Test" accent "│" borderStrong "│" warning "●" textStrong "Review" borderStrong "│"
+12: accent "╰────" connector "┬" accent "───╯" borderStrong "╰─────" connector "┬" borderStrong "────╯"
+13: connector "╰──────┬─────╯"
+14: connector "▼"
+15: borderStrong "╭────────╮"
+16: borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+17: borderStrong "╰────────╯""
+`;
+
+exports[`flow block renders at 80 columns in dark 1`] = `
+"╭────────╮     ╭─────────╮            ╭────────╮       ╭────────╮
+│ ✓ Plan ├────▶│ ✓ Build ├─┬─ green ─▶│ ⠋ Test ├───┬──▶│ ○ Ship │
+╰────────╯     ╰─────────╯ │          ╰────────╯   │   ╰────────╯
+                           │                       │
+                           │          ╭──────────╮ │
+                           ╰─────────▶│ ● Review ├─╯
+                                      ╰──────────╯
+--- colours ---
+0: borderStrong "╭────────╮" borderStrong "╭─────────╮" accent "╭────────╮" borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" success "├────▶" borderStrong "│" success "✓" textStrong "Build" accent "├─┬─" textMuted " green" accent "─▶│" accent "⠋" textStrong "Test" connector "├───┬──▶" borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+2: borderStrong "╰────────╯" borderStrong "╰─────────╯" connector "│" accent "╰────────╯" connector "│" borderStrong "╰────────╯"
+3: connector "│" connector "│"
+4: connector "│" borderStrong "╭──────────╮" connector "│"
+5: connector "╰─────────▶" borderStrong "│" warning "●" textStrong "Review" connector "├─╯"
+6: borderStrong "╰──────────╯""
+`;
+
+exports[`flow block renders at 120 columns in dark 1`] = `
+"╭────────╮     ╭─────────╮            ╭────────╮       ╭────────╮
+│ ✓ Plan ├────▶│ ✓ Build ├─┬─ green ─▶│ ⠋ Test ├───┬──▶│ ○ Ship │
+╰────────╯     ╰─────────╯ │          ╰────────╯   │   ╰────────╯
+                           │                       │
+                           │          ╭──────────╮ │
+                           ╰─────────▶│ ● Review ├─╯
+                                      ╰──────────╯
+--- colours ---
+0: borderStrong "╭────────╮" borderStrong "╭─────────╮" accent "╭────────╮" borderStrong "╭────────╮"
+1: borderStrong "│" success "✓" textStrong "Plan" success "├────▶" borderStrong "│" success "✓" textStrong "Build" accent "├─┬─" textMuted " green" accent "─▶│" accent "⠋" textStrong "Test" connector "├───┬──▶" borderStrong "│" textFaint "○" text "Ship" borderStrong "│"
+2: borderStrong "╰────────╯" borderStrong "╰─────────╯" connector "│" accent "╰────────╯" connector "│" borderStrong "╰────────╯"
+3: connector "│" connector "│"
+4: connector "│" borderStrong "╭──────────╮" connector "│"
+5: connector "╰─────────▶" borderStrong "│" warning "●" textStrong "Review" connector "├─╯"
+6: borderStrong "╰──────────╯""
+`;

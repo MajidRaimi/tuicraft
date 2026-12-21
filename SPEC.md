@@ -6,25 +6,25 @@ An agent skill plus a CLI. The agent (or you) describes an app as a set of block
 
 ## Decisions
 
-| Area | Decision |
-| --- | --- |
-| Name | `tuicraft` (npm and GitHub `MajidRaimi/tuicraft`, MIT) |
-| Install | Claude Code plugin marketplace (skill) plus npm package (CLI, run with `bunx tuicraft`). The skill also works in any Agent Skills harness |
-| Foundation | OpenTUI (`@opentui/core` native Zig renderer + `@opentui/react`). Chosen over json-render on Ink and plain Ink after side-by-side prototypes (`spikes/`) |
-| Runtime | Bun 1.3+ (primary, `bunx tuicraft`) or Node 26.4+. OpenTUI installs one native package for the user's platform |
-| Spec engine | Our own YAML/JSON spec validated with `zod` (already an OpenTUI dependency, so no extra weight) |
-| Code quality | TypeScript strict, Biome for lint and format, no comments in code, feature-first folders |
-| Bundle | Hard size budget in CI for tuicraft's own code (target under 120 KB minified), OpenTUI and React as dependencies |
-| Tests | Unit (`bun test`), render snapshots through OpenTUI's test renderer at narrow, medium and wide widths in light and dark, end to end inside real tmux, matrix on Linux and macOS with Bun and Node 26 |
-| Terminals (v1) | Rex, tmux, WezTerm, Kitty, Zellij open the sidecar as a split. Anywhere else, print the command to run |
-| App format | JSON or YAML spec of built-in blocks, with a custom JSX block as an escape hatch |
-| Live data | Shell commands on a timer, agent push, file watch, HTTP polling and line streams |
-| Interaction | Two-way. Actions are typed into the agent's pane through the multiplexer |
-| Panes | One sidecar per agent session, holding a history of apps as tabs |
-| Themes | Full theme files, each with a light and a dark variant. Presets: neutral (default), Wavez, Fuse green, Catppuccin, Tokyo Night, Gruvbox |
-| Theme mode | Follows the terminal: `CSI ? 996 n` (Rex, Ghostty, Kitty, Contour), then OSC 11 background luminance, then `COLORFGBG`, then dark. Live switch with mode 2031 |
-| Trust | Apps written in your project run. Apps from elsewhere list their commands and code and ask once |
-| Agent trigger | Opens apps when they help (plans, summaries, long explanations). A config switch limits it to on request |
+| Area           | Decision                                                                                                                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name           | `tuicraft` (npm and GitHub `MajidRaimi/tuicraft`, MIT)                                                                                                                                               |
+| Install        | Claude Code plugin marketplace (skill) plus npm package (CLI, run with `bunx tuicraft`). The skill also works in any Agent Skills harness                                                            |
+| Foundation     | OpenTUI (`@opentui/core` native Zig renderer + `@opentui/react`). Chosen over json-render on Ink and plain Ink after side-by-side prototypes (removed after the decision)                            |
+| Runtime        | Bun 1.3+ (primary, `bunx tuicraft`) or Node 26.4+. OpenTUI installs one native package for the user's platform                                                                                       |
+| Spec engine    | Our own YAML/JSON spec validated with `zod` (already an OpenTUI dependency, so no extra weight)                                                                                                      |
+| Code quality   | TypeScript strict, Biome for lint and format, no comments in code, feature-first folders                                                                                                             |
+| Bundle         | Hard size budget in CI for tuicraft's own code (target under 120 KB minified), OpenTUI and React as dependencies                                                                                     |
+| Tests          | Unit (`bun test`), render snapshots through OpenTUI's test renderer at narrow, medium and wide widths in light and dark, end to end inside real tmux, matrix on Linux and macOS with Bun and Node 26 |
+| Terminals (v1) | Rex, tmux, WezTerm, Kitty, Zellij open the sidecar as a split. Anywhere else, print the command to run                                                                                               |
+| App format     | JSON or YAML spec of built-in blocks, with a custom JSX block as an escape hatch                                                                                                                     |
+| Live data      | Shell commands on a timer, agent push, file watch, HTTP polling and line streams                                                                                                                     |
+| Interaction    | Two-way. Actions are typed into the agent's pane through the multiplexer                                                                                                                             |
+| Panes          | One sidecar per agent session, holding a history of apps as tabs                                                                                                                                     |
+| Themes         | Full theme files, each with a light and a dark variant. Presets: neutral (default), Wavez, Fuse green, Catppuccin, Tokyo Night, Gruvbox                                                              |
+| Theme mode     | Follows the terminal: `CSI ? 996 n` (Rex, Ghostty, Kitty, Contour), then OSC 11 background luminance, then `COLORFGBG`, then dark. Live switch with mode 2031                                        |
+| Trust          | Apps written in your project run. Apps from elsewhere list their commands and code and ask once                                                                                                      |
+| Agent trigger  | Opens apps when they help (plans, summaries, long explanations). A config switch limits it to on request                                                                                             |
 
 ## Concepts
 
@@ -69,34 +69,36 @@ Custom block: `- custom: ./blocks/burndown.tsx` exporting a component that recei
 
 ## CLI
 
-| Command | What it does |
-| --- | --- |
-| `tuicraft open <app>` | Open or focus the sidecar for this session and show the app |
-| `tuicraft show <spec.yaml\|->` | One-off app from a file or stdin |
-| `tuicraft push <source> <json>` | Update an agent-push source |
-| `tuicraft new <name>` | Scaffold an app spec |
-| `tuicraft list` | Apps in this project and globally |
-| `tuicraft themes` | List themes, preview light and dark |
-| `tuicraft doctor` | Detect terminal, multiplexer, theme mode, Node version |
+| Command                         | What it does                                                |
+| ------------------------------- | ----------------------------------------------------------- |
+| `tuicraft open <app>`           | Open or focus the sidecar for this session and show the app |
+| `tuicraft show <spec.yaml\|->`  | One-off app from a file or stdin                            |
+| `tuicraft push <source> <json>` | Update an agent-push source                                 |
+| `tuicraft new <name>`           | Scaffold an app spec                                        |
+| `tuicraft list`                 | Apps in this project and globally                           |
+| `tuicraft themes`               | List themes, preview light and dark                         |
+| `tuicraft doctor`               | Detect terminal, multiplexer, theme mode, Node version      |
 
 ## Architecture
 
 ```
-src/
-  features/
-    cli/        commands and argument parsing
-    sidecar/    long-lived pane process, app tabs, local socket
-    spec/       zod schemas, YAML/JSON loader, validation errors for agents
-    sources/    cmd, push, file, http, stream
-    blocks/     OpenTUI React blocks (content, progress, graphs, two-way, layout)
-    themes/     theme files, light/dark detection (CSI ? 996 n, OSC 11, COLORFGBG), live switch
+apps/web/                     website and docs (tuicraft.xyz), Next.js static export on GitHub Pages
+packages/tuicraft/            the npm package (CLI + sidecar)
+  src/cli.ts                  thin entry: open, show, push never load OpenTUI
+  src/features/
+    cli/        commands, socket client, session detection
+    sidecar/    pane process, app tabs, socket server, trust screen, action log
+    spec/       zod schemas, YAML/JSON parser, agent-readable errors
+    sources/    hub plus cmd, push, file, http, stream drivers
+    blocks/     OpenTUI React blocks (one file per block), layout, focus
+    themes/     presets with light and dark tokens, mode detection
     adapters/   rex, tmux, wezterm, kitty, zellij
-    trust/      first-run approval store
-  shared/       grid drawing, text width, process helpers
-themes/         preset theme files
-examples/       session-tree (Rex), plan, pr-summary, deploy-watch, git-status
-skill/          SKILL.md and Claude Code plugin manifest
-spikes/         the three foundation prototypes (removed before v1)
+    trust/      fingerprint of commands, URLs, custom code and sends; approval store
+  src/shared/   exec, paths, durations
+  examples/     ready-made apps
+plugin/                       Claude Code plugin and Agent Skills skill
+brand/                        logo, favicons, social images
+.github/workflows/            CI, release, pages
 ```
 
 - The sidecar is one long-lived process per agent session. It listens on a local socket for `open`, `push` and `show`.

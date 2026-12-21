@@ -1,0 +1,245 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`layout lays out columns and cards at 40 columns in light 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ─────────────────────────────╮
+│ name               status       secs │
+│ ──────────────────────────────────── │
+│ deploy api         completed     142 │
+│ lint and typeche…  in_progress    38 │
+╰──────────────────────────────────────╯
+
+╭─ Follow ups ─────────────────────────╮
+│ 1/2 checked                          │
+│   [✓] Rotate signing keys            │
+│   [ ] Email the beta group           │
+╰──────────────────────────────────────╯
+
+Sessions migrated                    60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "─────────────────────────────╮"
+4: border "│" textMuted "name               status       secs" border "│"
+5: border "│" border "────────────────────────────────────" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│"
+7: border "│" text "lint and typeche…" accent "  in_progress" text "    38" border "│"
+8: border "╰──────────────────────────────────────╯"
+10: border "╭─" textMuted " Follow ups" border "─────────────────────────╮"
+11: border "│" textMuted "1/2 checked" border "│"
+12: border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+13: border "│" textFaint "[ ]" text "Email the beta group" border "│"
+14: border "╰──────────────────────────────────────╯"
+16: text "Sessions migrated" textStrong " 60%"
+17: accent "━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout lays out columns and cards at 80 columns in light 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ────────────────────────────╮  ╭─ Follow ups ────────────────────────╮
+│ name              status       secs │  │ 1/2 checked                         │
+│ ─────────────────────────────────── │  │   [✓] Rotate signing keys           │
+│ deploy api        completed     142 │  │   [ ] Email the beta group          │
+│ lint and typech…  in_progress    38 │  ╰─────────────────────────────────────╯
+╰─────────────────────────────────────╯
+
+Sessions migrated                                                            60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "────────────────────────────╮" border "╭─" textMuted " Follow ups" border "────────────────────────╮"
+4: border "│" textMuted "name              status       secs" border "│" border "│" textMuted "1/2 checked" border "│"
+5: border "│" border "───────────────────────────────────" border "│" border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│" border "│" textFaint "[ ]" text "Email the beta group" border "│"
+7: border "│" text "lint and typech…" accent "  in_progress" text "    38" border "│" border "╰─────────────────────────────────────╯"
+8: border "╰─────────────────────────────────────╯"
+10: text "Sessions migrated" textStrong " 60%"
+11: accent "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout lays out columns and cards at 120 columns in light 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ────────────────────────────────────────────────╮  ╭─ Follow ups ────────────────────────────────────────────╮
+│ name                status       secs                   │  │ 1/2 checked                                             │
+│ ─────────────────────────────────────                   │  │   [✓] Rotate signing keys                               │
+│ deploy api          completed     142                   │  │   [ ] Email the beta group                              │
+│ lint and typecheck  in_progress    38                   │  ╰─────────────────────────────────────────────────────────╯
+╰─────────────────────────────────────────────────────────╯
+
+Sessions migrated                                                                                                    60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "────────────────────────────────────────────────╮" border "╭─" textMuted " Follow ups" border "────────────────────────────────────────────╮"
+4: border "│" textMuted "name                status       secs" border "│" border "│" textMuted "1/2 checked" border "│"
+5: border "│" border "─────────────────────────────────────" border "│" border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│" border "│" textFaint "[ ]" text "Email the beta group" border "│"
+7: border "│" text "lint and typecheck" accent "  in_progress" text "    38" border "│" border "╰─────────────────────────────────────────────────────────╯"
+8: border "╰─────────────────────────────────────────────────────────╯"
+10: text "Sessions migrated" textStrong " 60%"
+11: accent "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout lays out columns and cards at 40 columns in dark 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ─────────────────────────────╮
+│ name               status       secs │
+│ ──────────────────────────────────── │
+│ deploy api         completed     142 │
+│ lint and typeche…  in_progress    38 │
+╰──────────────────────────────────────╯
+
+╭─ Follow ups ─────────────────────────╮
+│ 1/2 checked                          │
+│   [✓] Rotate signing keys            │
+│   [ ] Email the beta group           │
+╰──────────────────────────────────────╯
+
+Sessions migrated                    60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "─────────────────────────────╮"
+4: border "│" textMuted "name               status       secs" border "│"
+5: border "│" border "────────────────────────────────────" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│"
+7: border "│" text "lint and typeche…" accent "  in_progress" text "    38" border "│"
+8: border "╰──────────────────────────────────────╯"
+10: border "╭─" textMuted " Follow ups" border "─────────────────────────╮"
+11: border "│" textMuted "1/2 checked" border "│"
+12: border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+13: border "│" textFaint "[ ]" text "Email the beta group" border "│"
+14: border "╰──────────────────────────────────────╯"
+16: text "Sessions migrated" textStrong " 60%"
+17: accent "━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout lays out columns and cards at 80 columns in dark 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ────────────────────────────╮  ╭─ Follow ups ────────────────────────╮
+│ name              status       secs │  │ 1/2 checked                         │
+│ ─────────────────────────────────── │  │   [✓] Rotate signing keys           │
+│ deploy api        completed     142 │  │   [ ] Email the beta group          │
+│ lint and typech…  in_progress    38 │  ╰─────────────────────────────────────╯
+╰─────────────────────────────────────╯
+
+Sessions migrated                                                            60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "────────────────────────────╮" border "╭─" textMuted " Follow ups" border "────────────────────────╮"
+4: border "│" textMuted "name              status       secs" border "│" border "│" textMuted "1/2 checked" border "│"
+5: border "│" border "───────────────────────────────────" border "│" border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│" border "│" textFaint "[ ]" text "Email the beta group" border "│"
+7: border "│" text "lint and typech…" accent "  in_progress" text "    38" border "│" border "╰─────────────────────────────────────╯"
+8: border "╰─────────────────────────────────────╯"
+10: text "Sessions migrated" textStrong " 60%"
+11: accent "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout lays out columns and cards at 120 columns in dark 1`] = `
+"Auth rollout
+Phase 2 of 3
+
+╭─ Checks ────────────────────────────────────────────────╮  ╭─ Follow ups ────────────────────────────────────────────╮
+│ name                status       secs                   │  │ 1/2 checked                                             │
+│ ─────────────────────────────────────                   │  │   [✓] Rotate signing keys                               │
+│ deploy api          completed     142                   │  │   [ ] Email the beta group                              │
+│ lint and typecheck  in_progress    38                   │  ╰─────────────────────────────────────────────────────────╯
+╰─────────────────────────────────────────────────────────╯
+
+Sessions migrated                                                                                                    60%
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- colours ---
+0: text "Auth rollout"
+1: text "Phase" textStrong "2" text " of 3"
+3: border "╭─" textMuted " Checks" border "────────────────────────────────────────────────╮" border "╭─" textMuted " Follow ups" border "────────────────────────────────────────────╮"
+4: border "│" textMuted "name                status       secs" border "│" border "│" textMuted "1/2 checked" border "│"
+5: border "│" border "─────────────────────────────────────" border "│" border "│" success "[✓]" textMuted "Rotate signing keys" border "│"
+6: border "│" text "deploy api" success "  completed" text "   142" border "│" border "│" textFaint "[ ]" text "Email the beta group" border "│"
+7: border "│" text "lint and typecheck" accent "  in_progress" text "    38" border "│" border "╰─────────────────────────────────────────────────────────╯"
+8: border "╰─────────────────────────────────────────────────────────╯"
+10: text "Sessions migrated" textStrong " 60%"
+11: accent "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" border "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""
+`;
+
+exports[`layout renders a tab bar at 40 columns in light 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────
+
+plan body
+--- colours ---
+0: background/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────"
+3: text "plan body""
+`;
+
+exports[`layout renders a tab bar at 80 columns in light 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────────────────────────────────────────────
+
+plan body
+--- colours ---
+0: background/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────────────────────────────────────────────"
+3: text "plan body""
+`;
+
+exports[`layout renders a tab bar at 120 columns in light 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+plan body
+--- colours ---
+0: background/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+3: text "plan body""
+`;
+
+exports[`layout renders a tab bar at 40 columns in dark 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────
+
+plan body
+--- colours ---
+0: onAccent/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────"
+3: text "plan body""
+`;
+
+exports[`layout renders a tab bar at 80 columns in dark 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────────────────────────────────────────────
+
+plan body
+--- colours ---
+0: onAccent/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────────────────────────────────────────────"
+3: text "plan body""
+`;
+
+exports[`layout renders a tab bar at 120 columns in dark 1`] = `
+" 1 Plan  2 Checks  3 Notes
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+plan body
+--- colours ---
+0: onAccent/accent " 1 Plan" textMuted " 2 Checks  3 Notes"
+1: border "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+3: text "plan body""
+`;

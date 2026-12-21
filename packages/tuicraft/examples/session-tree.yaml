@@ -1,0 +1,11 @@
+title: Rex sessions
+description: Every Rex project and its agent sessions as a live tree, with the status each terminal reports (working, waiting on you, done, failed). Rex only. Open it from packages/tuicraft/examples so the script path resolves.
+sources:
+  rex:
+    cmd: bun scripts/rex-sessions.ts
+    every: 5s
+    timeout: 20s
+    parse: json
+layout:
+  - stats: { bind: rex, path: stats }
+  - tree: { bind: rex, path: tree, layout: auto }

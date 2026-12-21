@@ -1,0 +1,53 @@
+{
+  "name": "tuicraft",
+  "version": "0.0.1",
+  "description": "Build any live terminal app and open it next to your agent session",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MajidRaimi/tuicraft.git",
+    "directory": "packages/tuicraft"
+  },
+  "homepage": "https://tuicraft.xyz",
+  "keywords": [
+    "tui",
+    "terminal",
+    "agent",
+    "claude-code",
+    "opentui",
+    "sidecar",
+    "dashboard"
+  ],
+  "bin": {
+    "tuicraft": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "themes",
+    "examples",
+    "README.md"
+  ],
+  "engines": {
+    "bun": ">=1.3.14"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "dev": "bun --watch src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json",
+    "size": "bun run scripts/size.ts",
+    "e2e": "bun run scripts/e2e-tmux.ts"
+  },
+  "dependencies": {
+    "@opentui/core": "0.9.19",
+    "@opentui/react": "0.9.19",
+    "react": "19.3.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4"
+  }
+}

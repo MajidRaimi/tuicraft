@@ -1,0 +1,125 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`code block renders source at 40 columns in light 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user:
+    string, token: string):
+    Promise<boolean> {
+  4   const session = await db.
+    sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface /surface
+4: /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface /surface
+5: /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface textMuted/surface "{" /surface
+6: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." /surface
+7: /surface text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+8: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+9: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;
+
+exports[`code block renders source at 80 columns in light 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user: string, token: string): Promise<boolean>
+    {
+  4   const session = await db.sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface
+4: /surface textMuted/surface "{" /surface
+5: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+6: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+7: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;
+
+exports[`code block renders source at 120 columns in light 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user: string, token: string): Promise<boolean> {
+  4   const session = await db.sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface textMuted/surface "{" /surface
+4: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+5: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+6: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;
+
+exports[`code block renders source at 40 columns in dark 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user:
+    string, token: string):
+    Promise<boolean> {
+  4   const session = await db.
+    sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface /surface
+4: /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface /surface
+5: /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface textMuted/surface "{" /surface
+6: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." /surface
+7: /surface text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+8: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+9: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;
+
+exports[`code block renders source at 80 columns in dark 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user: string, token: string): Promise<boolean>
+    {
+  4   const session = await db.sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface
+4: /surface textMuted/surface "{" /surface
+5: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+6: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+7: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;
+
+exports[`code block renders source at 120 columns in dark 1`] = `
+" ts
+  1 import { db } from "./db";
+  2
+  3 export async function login(user: string, token: string): Promise<boolean> {
+  4   const session = await db.sessions.find(token);
+  5   return session?.user === user;
+  6 }
+--- colours ---
+0: /surface textFaint/surface "ts" /surface
+1: /surface textFaint/surface "1" /surface accent/surface "import" /surface textMuted/surface "{" text/surface " db" textMuted/surface "}" /surface accent/surface "from" /surface success/surface "\\"./db\\"" textMuted/surface ";" /surface
+2: /surface textFaint/surface "2" /surface
+3: /surface textFaint/surface "3" /surface accent/surface "export" /surface accent/surface "async" /surface accent/surface "function" /surface textStrong/surface "login" textMuted/surface "(" text/surface "user" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "," text/surface " token" textMuted/surface ":" /surface accentStrong/surface "string" textMuted/surface "):" /surface accentStrong/surface "Promise" textMuted/surface "<" accentStrong/surface "boolean" textMuted/surface ">" /surface textMuted/surface "{" /surface
+4: /surface textFaint/surface "4" /surface /surface accent/surface "const" text/surface " session" textMuted/surface "=" /surface accent/surface "await" text/surface " db" textMuted/surface "." text/surface "sessions" textMuted/surface "." textStrong/surface "find" textMuted/surface "(" text/surface "token" textMuted/surface ");" /surface
+5: /surface textFaint/surface "5" /surface /surface accent/surface "return" text/surface " session" textMuted/surface "?." text/surface "user" textMuted/surface "===" text/surface " user" textMuted/surface ";" /surface
+6: /surface textFaint/surface "6" /surface textMuted/surface "}" /surface"
+`;

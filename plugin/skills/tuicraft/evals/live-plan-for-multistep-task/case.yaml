@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: live-plan-for-multistep-task
+expected_outcome: |
+  Before editing code, the agent opens a live plan with tuicraft (show from stdin or open a saved app)
+  whose push source lists every step of the task. As it works it runs tuicraft push with the full,
+  updated steps list (not a partial list) after each step changes status, and the plan spec passes
+  the tuicraft parser.
