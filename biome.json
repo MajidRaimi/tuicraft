@@ -6,15 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/node_modules",
-      "!**/dist",
-      "!**/out",
-      "!**/.next",
-      "!brand",
-      "!**/*.snap"
-    ]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/out", "!**/.next", "!brand", "!**/*.snap"]
   },
   "formatter": {
     "enabled": true,
@@ -37,9 +29,7 @@
         "noConsole": {
           "level": "error",
           "options": {
-            "allow": [
-              "error"
-            ]
+            "allow": ["error"]
           }
         }
       },
