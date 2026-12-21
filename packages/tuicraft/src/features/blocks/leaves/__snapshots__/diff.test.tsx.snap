@@ -1,0 +1,175 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`diff block renders a unified diff at 40 columns in light 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string)
+     {
+ 2 + export async function login(user:
+     string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or
+     **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")"
+3: /removedTint textMuted/removedTint "{" /removedTint
+4: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint /addedTint
+5: /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+6: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+7: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+8: textFaint "5" textMuted "}"
+10: textStrong "README.md" success " +1" danger " -1"
+11: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+12: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" /addedTint
+13: /addedTint textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+14: textFaint "4" text "More below.""
+`;
+
+exports[`diff block renders a unified diff at 80 columns in light 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string) {
+ 2 + export async function login(user: string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")" /removedTint textMuted/removedTint "{" /removedTint
+3: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+4: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+5: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+6: textFaint "5" textMuted "}"
+8: textStrong "README.md" success " +1" danger " -1"
+9: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+10: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+11: textFaint "4" text "More below.""
+`;
+
+exports[`diff block renders a unified diff at 120 columns in light 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string) {
+ 2 + export async function login(user: string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")" /removedTint textMuted/removedTint "{" /removedTint
+3: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+4: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+5: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+6: textFaint "5" textMuted "}"
+8: textStrong "README.md" success " +1" danger " -1"
+9: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+10: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+11: textFaint "4" text "More below.""
+`;
+
+exports[`diff block renders a unified diff at 40 columns in dark 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string)
+     {
+ 2 + export async function login(user:
+     string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or
+     **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")"
+3: /removedTint textMuted/removedTint "{" /removedTint
+4: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint /addedTint
+5: /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+6: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+7: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+8: textFaint "5" textMuted "}"
+10: textStrong "README.md" success " +1" danger " -1"
+11: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+12: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" /addedTint
+13: /addedTint textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+14: textFaint "4" text "More below.""
+`;
+
+exports[`diff block renders a unified diff at 80 columns in dark 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string) {
+ 2 + export async function login(user: string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")" /removedTint textMuted/removedTint "{" /removedTint
+3: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+4: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+5: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+6: textFaint "5" textMuted "}"
+8: textStrong "README.md" success " +1" danger " -1"
+9: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+10: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+11: textFaint "4" text "More below.""
+`;
+
+exports[`diff block renders a unified diff at 120 columns in dark 1`] = `
+"src/auth.ts +2 -1
+ 1   import { db } from "./db";
+ 2 - export function login(user: string) {
+ 2 + export async function login(user: string, token: string) {
+ 3 +   await db.sessions.verify(token);
+ 4     return db.users.find(user);
+ 5   }
+
+README.md +1 -1
+ 3 - Sign in with a password.
+ 3 + Sign in with a password or **OAuth**.
+ 4   More below.
+--- colours ---
+0: textStrong "src/auth.ts" success " +2" danger " -1"
+1: textFaint "1" accent "import" textMuted "{" text " db" textMuted "}" accent "from" success "\\"./db\\"" textMuted ";"
+2: /removedTint textFaint/removedTint "2" danger/removedTint " -" /removedTint accent/removedTint "export" /removedTint accent/removedTint "function" /removedTint textStrong/removedTint "login" textMuted/removedTint "(" text/removedTint "user" textMuted/removedTint ":" /removedTint accentStrong/removedTint "string" textMuted/removedTint ")" /removedTint textMuted/removedTint "{" /removedTint
+3: /addedTint textFaint/addedTint "2" success/addedTint " +" /addedTint accent/addedTint "export" /addedTint accent/addedTint "async" /addedTint accent/addedTint "function" /addedTint textStrong/addedTint "login" textMuted/addedTint "(" text/addedTint "user" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint "," text/addedTint " token" textMuted/addedTint ":" /addedTint accentStrong/addedTint "string" textMuted/addedTint ")" /addedTint textMuted/addedTint "{" /addedTint
+4: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint /addedTint accent/addedTint "await" text/addedTint " db" textMuted/addedTint "." text/addedTint "sessions" textMuted/addedTint "." textStrong/addedTint "verify" textMuted/addedTint "(" text/addedTint "token" textMuted/addedTint ");" /addedTint
+5: textFaint "4" accent "return" text " db" textMuted "." text "users" textMuted "." textStrong "find" textMuted "(" text "user" textMuted ");"
+6: textFaint "5" textMuted "}"
+8: textStrong "README.md" success " +1" danger " -1"
+9: /removedTint textFaint/removedTint "3" danger/removedTint " -" /removedTint text/removedTint "Sign in with a password." /removedTint
+10: /addedTint textFaint/addedTint "3" success/addedTint " +" /addedTint text/addedTint "Sign in with a password or" textStrong/addedTint "**OAuth**" text/addedTint "." /addedTint
+11: textFaint "4" text "More below.""
+`;

@@ -1,49 +1,67 @@
-import { useKeyboard } from "@opentui/react";
-import { useState } from "react";
+import type { ThemeTokens } from "../../themes/types.ts";
 import type { LeafBlock } from "../types.ts";
+import { PromptCard } from "./prompt-card.tsx";
+import { bindAll, type Sent, SUBMIT_KEYS, useBlockKeys, useCursor, useSendOnce } from "./two-way.ts";
+
+type Answer = "yes" | "no";
+
+interface ButtonProps {
+  label: string;
+  hotkey: string;
+  lit: boolean;
+  tokens: ThemeTokens;
+}
+
+function Button({ label, hotkey, lit, tokens }: ButtonProps) {
+  return (
+    <text bg={lit ? tokens.accent : tokens.raised} fg={lit ? tokens.onAccent : tokens.text}>
+      {" "}
+      <strong>{hotkey}</strong>
+      {` ${label} `}
+    </text>
+  );
+}
+
+const isLit = (answer: Answer, current: Answer, active: boolean, sent: Sent<Answer> | undefined): boolean =>
+  sent ? sent.value === answer : active && current === answer;
 
 export const Approve: LeafBlock<"approve"> = ({ props, context }) => {
   const { tokens } = context.theme;
-  const [choice, setChoice] = useState<"yes" | "no" | null>(null);
-  const [cursor, setCursor] = useState<"yes" | "no">("yes");
-  const answer = (value: "yes" | "no") => {
-    setChoice(value);
+  const answers: Answer[] = props.reject ? ["yes", "no"] : ["yes"];
+  const cursor = useCursor(answers.length);
+  const { sent, sendOnce } = useSendOnce<Answer>(context.actions.send);
+  const active = context.focused && !sent;
+  const current = answers[cursor.index] ?? "yes";
+  const answer = (value: Answer) => {
     const text = value === "yes" ? props.send : props.reject;
-    if (text) context.actions.send(text);
+    if (text) sendOnce(value, text);
   };
-  useKeyboard((key) => {
-    if (!context.focused || choice) return;
-    if (key.name === "y") answer("yes");
-    else if (key.name === "n" && props.reject) answer("no");
-    else if (key.name === "left" || key.name === "right") setCursor((c) => (c === "yes" ? "no" : "yes"));
-    else if (key.name === "return") answer(cursor);
+  useBlockKeys(active, {
+    y: () => answer("yes"),
+    n: () => answer("no"),
+    left: () => cursor.move(-1),
+    right: () => cursor.move(1),
+    ...bindAll(SUBMIT_KEYS, () => answer(current)),
   });
-  const button = (value: "yes" | "no", label: string) => {
-    const lit = choice ? choice === value : context.focused && cursor === value;
-    return (
-      <text bg={lit ? tokens.accent : tokens.raised} fg={lit ? tokens.onAccent : tokens.text}>
-        {` ${label} `}
-      </text>
-    );
-  };
+  const hint = props.reject ? "y approve · n reject · ←→ enter" : "y or enter to approve";
   return (
-    <box
-      flexDirection="column"
-      border
-      borderStyle="rounded"
-      borderColor={context.focused && !choice ? tokens.accent : tokens.border}
-      paddingX={1}
-    >
-      <text fg={tokens.textStrong}>
-        <strong>{props.prompt}</strong>
-      </text>
+    <PromptCard prompt={props.prompt} tokens={tokens} active={active} sent={sent?.text} hint={hint}>
       <box flexDirection="row" gap={1}>
-        {button("yes", `Y ${props.approveLabel ?? "Approve"}`)}
-        {props.reject ? button("no", `N ${props.rejectLabel ?? "Reject"}`) : null}
-        {choice ? (
-          <text fg={tokens.success}>{`sent: ${choice === "yes" ? props.send : props.reject}`}</text>
+        <Button
+          label={props.approveLabel ?? "Approve"}
+          hotkey="Y"
+          lit={isLit("yes", current, active, sent)}
+          tokens={tokens}
+        />
+        {props.reject ? (
+          <Button
+            label={props.rejectLabel ?? "Reject"}
+            hotkey="N"
+            lit={isLit("no", current, active, sent)}
+            tokens={tokens}
+          />
         ) : null}
       </box>
-    </box>
+    </PromptCard>
   );
 };

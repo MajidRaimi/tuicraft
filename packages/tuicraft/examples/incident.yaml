@@ -1,0 +1,72 @@
+title: Checkout incident
+description: Live health of the checkout path while an incident is open. Polls health endpoints, measures response times, tails the error log, tracks the response timeline, and asks you for the next action. Replace the URLs and the log path with your own. Needs curl and jq.
+sources:
+  api:
+    http: https://api.example.com/healthz
+    every: 10s
+    timeout: 5s
+    parse: json
+  payments:
+    http: https://payments.example.com/healthz
+    every: 10s
+    timeout: 5s
+    parse: json
+  latency:
+    cmd: |
+      for url in https://api.example.com/healthz https://payments.example.com/healthz https://www.example.com/; do
+        curl -s -o /dev/null --max-time 5 -w '%{json}\n' "$url"
+      done | jq -s 'map({
+        endpoint: (.url // .url_effective),
+        status: .http_code,
+        ms: (.time_total * 1000 | round)
+      })'
+    every: 15s
+    parse: json
+  errors:
+    stream: tail -n 200 -F /var/log/checkout/error.log
+    parse: lines
+    keep: 2000
+  timeline:
+    push:
+      - { title: Alert fired for checkout 5xx above 2 percent, status: done }
+      - { title: Confirm the blast radius, status: active }
+      - { title: Mitigate, status: todo }
+      - { title: Verify recovery, status: todo }
+      - { title: Write the incident summary, status: todo }
+layout:
+  - callout:
+      tone: danger
+      title: SEV-2 open
+      text: Checkout returns 5xx for about 3 percent of requests. The agent updates the timeline as it works.
+  - columns:
+      - card:
+          title: API health
+          children:
+            - text: { bind: api, path: status }
+      - card:
+          title: Payments health
+          children:
+            - text: { bind: payments, path: status }
+  - card:
+      title: Response times
+      children:
+        - table:
+            bind: latency
+            columns: [endpoint, { key: status, align: right }, { key: ms, label: time (ms), align: right }]
+  - columns:
+      - card:
+          title: Timeline
+          children:
+            - steps: { bind: timeline }
+      - card:
+          title: Error log
+          children:
+            - log: { bind: errors, lines: 14 }
+  - choose:
+      prompt: What should the agent do next?
+      options:
+        - { label: Roll back the last checkout deploy, value: roll back the last checkout deploy }
+        - { label: Turn off the new payment flow flag, value: turn off the new-payment-flow feature flag }
+        - { label: Scale checkout workers to 2x, value: scale checkout workers to twice the current count }
+        - { label: Keep investigating, value: keep investigating and report the top three error signatures }
+      send: "Incident next step: {value}. Update the timeline with tuicraft push as you go."

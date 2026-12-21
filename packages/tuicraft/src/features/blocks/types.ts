@@ -10,6 +10,8 @@ export interface BlockActions {
 export interface BlockContext {
   theme: ResolvedTheme;
   width: number;
+  cwd: string;
+  appRevision: string;
   focused: boolean;
   tick: number;
   actions: BlockActions;

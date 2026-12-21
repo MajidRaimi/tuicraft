@@ -1,0 +1,86 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`checklist block renders items at 40 columns in light 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ]Backfill refresh tokens for every
+     active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every"
+3: text "active account in production"
+4: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block renders items at 80 columns in light 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ] Backfill refresh tokens for every active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every active account in production"
+3: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block renders items at 120 columns in light 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ] Backfill refresh tokens for every active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every active account in production"
+3: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block renders items at 40 columns in dark 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ]Backfill refresh tokens for every
+     active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every"
+3: text "active account in production"
+4: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block renders items at 80 columns in dark 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ] Backfill refresh tokens for every active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every active account in production"
+3: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block renders items at 120 columns in dark 1`] = `
+"1/3 checked
+  [✓] Write the session migration
+  [ ] Backfill refresh tokens for every active account in production
+  [ ] Update the runbook
+--- colours ---
+0: textMuted "1/3 checked"
+1: success "[✓]" textMuted "Write the session migration"
+2: textFaint "[ ]" text "Backfill refresh tokens for every active account in production"
+3: textFaint "[ ]" text "Update the runbook""
+`;
+
+exports[`checklist block moves, toggles and sends when focused 1`] = `
+"2/3 checked
+› [ ] Write the session migration
+  [✓] Backfill refresh tokens for every active account in
+      production
+  [✓] Update the runbook
+↑↓ move · space toggle · enter send"
+`;

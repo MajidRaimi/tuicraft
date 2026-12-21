@@ -36,7 +36,8 @@
     "dev": "bun --watch src/cli.ts",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json",
-    "size": "bun run scripts/size.ts"
+    "size": "bun run scripts/size.ts",
+    "e2e": "bun run scripts/e2e-tmux.ts"
   },
   "dependencies": {
     "@opentui/core": "0.9.19",

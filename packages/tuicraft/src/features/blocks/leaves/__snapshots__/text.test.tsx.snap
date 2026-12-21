@@ -1,0 +1,161 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`text block renders markdown at 40 columns in light 1`] = `
+"Release notes
+The OAuth provider ships behind the
+auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so
+  nobody is signed out
+• Tokens refresh quietly in the
+  background
+  • nested detail stays indented under
+    its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the"
+2: accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+4: text "What changed"
+5: textFaint "•" text "Sessions migrate on first login, so"
+6: text "nobody is signed out"
+7: textFaint "•" text "Tokens refresh" text "quietly" text " in the"
+8: text "background"
+9: textFaint "•" text "nested detail stays indented under"
+10: text "its parent bullet"
+11: textFaint "1." text "Roll out to staff"
+13: textMuted "Notes"
+14: text "Plain closing line.""
+`;
+
+exports[`text block renders markdown at 80 columns in light 1`] = `
+"Release notes
+The OAuth provider ships behind the auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so nobody is signed out
+• Tokens refresh quietly in the background
+  • nested detail stays indented under its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the" accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+3: text "What changed"
+4: textFaint "•" text "Sessions migrate on first login, so nobody is signed out"
+5: textFaint "•" text "Tokens refresh" text "quietly" text " in the background"
+6: textFaint "•" text "nested detail stays indented under its parent bullet"
+7: textFaint "1." text "Roll out to staff"
+9: textMuted "Notes"
+10: text "Plain closing line.""
+`;
+
+exports[`text block renders markdown at 120 columns in light 1`] = `
+"Release notes
+The OAuth provider ships behind the auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so nobody is signed out
+• Tokens refresh quietly in the background
+  • nested detail stays indented under its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the" accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+3: text "What changed"
+4: textFaint "•" text "Sessions migrate on first login, so nobody is signed out"
+5: textFaint "•" text "Tokens refresh" text "quietly" text " in the background"
+6: textFaint "•" text "nested detail stays indented under its parent bullet"
+7: textFaint "1." text "Roll out to staff"
+9: textMuted "Notes"
+10: text "Plain closing line.""
+`;
+
+exports[`text block renders markdown at 40 columns in dark 1`] = `
+"Release notes
+The OAuth provider ships behind the
+auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so
+  nobody is signed out
+• Tokens refresh quietly in the
+  background
+  • nested detail stays indented under
+    its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the"
+2: accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+4: text "What changed"
+5: textFaint "•" text "Sessions migrate on first login, so"
+6: text "nobody is signed out"
+7: textFaint "•" text "Tokens refresh" text "quietly" text " in the"
+8: text "background"
+9: textFaint "•" text "nested detail stays indented under"
+10: text "its parent bullet"
+11: textFaint "1." text "Roll out to staff"
+13: textMuted "Notes"
+14: text "Plain closing line.""
+`;
+
+exports[`text block renders markdown at 80 columns in dark 1`] = `
+"Release notes
+The OAuth provider ships behind the auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so nobody is signed out
+• Tokens refresh quietly in the background
+  • nested detail stays indented under its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the" accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+3: text "What changed"
+4: textFaint "•" text "Sessions migrate on first login, so nobody is signed out"
+5: textFaint "•" text "Tokens refresh" text "quietly" text " in the background"
+6: textFaint "•" text "nested detail stays indented under its parent bullet"
+7: textFaint "1." text "Roll out to staff"
+9: textMuted "Notes"
+10: text "Plain closing line.""
+`;
+
+exports[`text block renders markdown at 120 columns in dark 1`] = `
+"Release notes
+The OAuth provider ships behind the auth.oauth flag. See the runbook.
+
+What changed
+• Sessions migrate on first login, so nobody is signed out
+• Tokens refresh quietly in the background
+  • nested detail stays indented under its parent bullet
+1. Roll out to staff
+
+Notes
+Plain closing line.
+--- colours ---
+0: textStrong "Release notes"
+1: text "The" textStrong "OAuth provider" text " ships behind the" accentStrong/raised "auth.oauth" text " flag. See" accent "the runbook" text "."
+3: text "What changed"
+4: textFaint "•" text "Sessions migrate on first login, so nobody is signed out"
+5: textFaint "•" text "Tokens refresh" text "quietly" text " in the background"
+6: textFaint "•" text "nested detail stays indented under its parent bullet"
+7: textFaint "1." text "Roll out to staff"
+9: textMuted "Notes"
+10: text "Plain closing line.""
+`;

@@ -1,49 +1,51 @@
-import { spawn } from "node:child_process";
-import type { z } from "zod";
 import { toMs } from "../../../shared/duration.ts";
-import type { cmdSource } from "../../spec/schema.ts";
+import type { CmdSourceSpec } from "../../spec/schema.ts";
 import { decode } from "../decode.ts";
+import { spawnShell, stopShell } from "../shell.ts";
 import type { SourceDriver } from "../types.ts";
+import { poll } from "./poll.ts";
 
-type CmdSpec = z.infer<typeof cmdSource>;
+const DEFAULT_TIMEOUT_MS = 30_000;
 
-function runOnce(spec: CmdSpec, cwd: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const child = spawn("sh", ["-c", spec.cmd], { cwd: spec.cwd ?? cwd, stdio: ["ignore", "pipe", "pipe"] });
+function lastLine(text: string): string {
+  return text.trim().split("\n").pop() ?? "";
+}
+
+function runOnce(spec: CmdSourceSpec, cwd: string, signal: AbortSignal): Promise<string> {
+  return new Promise((done, reject) => {
+    const child = spawnShell(spec.cmd, cwd, spec.cwd);
     let stdout = "";
     let stderr = "";
-    const timer = setTimeout(() => child.kill("SIGTERM"), toMs(spec.timeout, 30_000));
-    child.stdout.on("data", (chunk) => {
+    let timedOut = false;
+    const stop = () => stopShell(child);
+    const timer = setTimeout(
+      () => {
+        timedOut = true;
+        stop();
+      },
+      toMs(spec.timeout, DEFAULT_TIMEOUT_MS),
+    );
+    signal.addEventListener("abort", stop, { once: true });
+    child.stdout.on("data", (chunk: Buffer) => {
       stdout += chunk;
     });
-    child.stderr.on("data", (chunk) => {
+    child.stderr.on("data", (chunk: Buffer) => {
       stderr += chunk;
     });
     child.on("error", reject);
     child.on("close", (code) => {
       clearTimeout(timer);
-      if (code === 0) resolve(stdout);
-      else reject(new Error(stderr.trim().split("\n").pop() || `exited with code ${code}`));
+      signal.removeEventListener("abort", stop);
+      if (code === 0) done(stdout);
+      else if (timedOut) reject(new Error(`timed out after ${spec.timeout ?? "30s"}`));
+      else reject(new Error(lastLine(stderr) || `exited with code ${code}`));
     });
   });
 }
 
-export const cmdDriver: SourceDriver<CmdSpec> = (spec, context) => {
-  let stopped = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const interval = spec.every ? toMs(spec.every, 5_000) : 0;
-  const tick = async () => {
-    try {
-      const output = await runOnce(spec, context.cwd);
-      if (!stopped) context.emit(decode(output, spec.parse));
-    } catch (error) {
-      if (!stopped) context.fail((error as Error).message);
-    }
-    if (!stopped && interval) timer = setTimeout(tick, interval);
-  };
-  void tick();
-  return () => {
-    stopped = true;
-    if (timer) clearTimeout(timer);
-  };
-};
+export const cmdDriver: SourceDriver<CmdSourceSpec> = (spec, context) =>
+  poll(
+    async (signal) => decode(await runOnce(spec, context.cwd, signal), spec.parse),
+    spec.every ? toMs(spec.every, 5_000) : 0,
+    context,
+  );

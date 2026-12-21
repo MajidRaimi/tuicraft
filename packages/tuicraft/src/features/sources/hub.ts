@@ -1,17 +1,37 @@
-import type { SourceSpec } from "../spec/schema.ts";
+import { errorMessage } from "../../shared/errors.ts";
+import type {
+  CmdSourceSpec,
+  FileSourceSpec,
+  HttpSourceSpec,
+  SourceSpec,
+  StreamSourceSpec,
+} from "../spec/schema.ts";
 import { cmdDriver } from "./drivers/cmd.ts";
+import { fileDriver } from "./drivers/file.ts";
+import { httpDriver } from "./drivers/http.ts";
+import { streamDriver } from "./drivers/stream.ts";
 import type { SourceContext, SourceDriver, SourceHub, SourceState, StopSource } from "./types.ts";
 
-export type DriverTable = Partial<Record<"cmd" | "file" | "http" | "stream", SourceDriver>>;
+export interface DriverTable {
+  cmd: SourceDriver<CmdSourceSpec>;
+  file: SourceDriver<FileSourceSpec>;
+  http: SourceDriver<HttpSourceSpec>;
+  stream: SourceDriver<StreamSourceSpec>;
+}
 
-export const builtinDrivers: DriverTable = { cmd: cmdDriver as SourceDriver };
+export const builtinDrivers: DriverTable = {
+  cmd: cmdDriver,
+  file: fileDriver,
+  http: httpDriver,
+  stream: streamDriver,
+};
 
-function driverKey(spec: SourceSpec): keyof DriverTable | "push" {
-  if ("cmd" in spec) return "cmd";
-  if ("file" in spec) return "file";
-  if ("http" in spec) return "http";
-  if ("stream" in spec) return "stream";
-  return "push";
+function startDriver(spec: SourceSpec, context: SourceContext, drivers: DriverTable): StopSource {
+  if ("cmd" in spec) return drivers.cmd(spec, context);
+  if ("file" in spec) return drivers.file(spec, context);
+  if ("http" in spec) return drivers.http(spec, context);
+  if ("stream" in spec) return drivers.stream(spec, context);
+  return () => undefined;
 }
 
 export function createSourceHub(
@@ -29,33 +49,26 @@ export function createSourceHub(
     for (const listener of listeners.get(name) ?? []) listener(next);
   };
 
+  const contextFor = (name: string): SourceContext => ({
+    cwd,
+    emit: (value) => set(name, { status: "ready", value, updatedAt: Date.now() }),
+    fail: (message) =>
+      set(name, { status: "error", value: states.get(name)?.value, error: message, updatedAt: Date.now() }),
+  });
+
   for (const [name, spec] of Object.entries(sources)) {
-    const key = driverKey(spec);
-    if (key === "push") {
+    if ("push" in spec) {
       pushable.add(name);
-      set(name, { status: "ready", value: "push" in spec ? spec.push : undefined, updatedAt: Date.now() });
-      continue;
-    }
-    const driver = drivers[key];
-    if (!driver) {
-      set(name, {
-        status: "error",
-        value: undefined,
-        error: `${key} sources are not available`,
-        updatedAt: Date.now(),
-      });
+      set(name, { status: "ready", value: spec.push, updatedAt: Date.now() });
       continue;
     }
     set(name, { status: "loading", value: undefined, updatedAt: Date.now() });
-    const context: SourceContext = {
-      cwd,
-      emit: (value) => set(name, { status: "ready", value, updatedAt: Date.now() }),
-      fail: (message) => {
-        const previous = states.get(name);
-        set(name, { status: "error", value: previous?.value, error: message, updatedAt: Date.now() });
-      },
-    };
-    stops.push(driver(spec, context));
+    const context = contextFor(name);
+    try {
+      stops.push(startDriver(spec, context, drivers));
+    } catch (error) {
+      context.fail(errorMessage(error));
+    }
   }
 
   return {

@@ -1,12 +1,14 @@
 import { useKeyboard, useTerminalDimensions } from "@opentui/react";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { focusOrder } from "../blocks/focus.ts";
+import { findNode, focusOrder } from "../blocks/focus.ts";
 import { Layout } from "../blocks/layout.tsx";
 import { resolveTheme } from "../themes/registry.ts";
 import type { SidecarStore } from "./store.ts";
 import { TrustScreen } from "./trust-screen.tsx";
 import { useThemeMode } from "./use-theme-mode.ts";
 import { useTick } from "./use-tick.ts";
+
+const LAYOUT_GUTTER = 3;
 
 interface SidecarAppProps {
   store: SidecarStore;
@@ -41,9 +43,14 @@ export function SidecarApp({ store, send }: SidecarAppProps) {
     "ctrl+w": store.closeActive,
   };
 
+  const focusedNode = app ? findNode(app.spec.layout, focusIds[focusIndex]) : undefined;
+  const typing = focusedNode?.kind === "leaf" && focusedNode.type === "input";
+  const typingSafeKeys = new Set(["tab", "shift+tab", "ctrl+w"]);
+
   useKeyboard((key) => {
     const combo = `${key.ctrl ? "ctrl+" : ""}${key.shift ? "shift+" : ""}${key.name}`;
     const table = app && !app.trust.approved ? trustKeys : appKeys;
+    if (typing && table === appKeys && !typingSafeKeys.has(combo)) return;
     table[combo]?.();
   });
 
@@ -73,7 +80,14 @@ export function SidecarApp({ store, send }: SidecarAppProps) {
             nodes={app.spec.layout}
             hub={app.hub}
             focusedId={focusIds[focusIndex]}
-            context={{ theme, width, tick, actions: { send: (text) => send(app.name, text) } }}
+            context={{
+              theme,
+              cwd: app.cwd,
+              appRevision: app.trust.hash,
+              width: Math.max(20, width - LAYOUT_GUTTER),
+              tick,
+              actions: { send: (text) => send(app.name, text) },
+            }}
           />
         ) : null}
       </scrollbox>

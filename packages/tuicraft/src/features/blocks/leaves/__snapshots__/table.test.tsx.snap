@@ -1,0 +1,103 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`table block renders bound rows at 40 columns in light 1`] = `
+"name     status   conclu…  secs  branch
+────────────────────────────────────────
+deploy…  comple…  success   142  main
+lint a…  in_pro…             38  feat/o…
+end to…  queued               0  feat/o…
+release  comple…  failure  1204  main
+--- colours ---
+0: textMuted "name     status   conclu…  secs  branch"
+1: border "────────────────────────────────────────"
+2: text "deploy…" success "  comple…  success" text "   142  main"
+3: text "lint a…" accent "  in_pro…" text "             38  feat/o…"
+4: text "end to…" warning "  queued" text "              0  feat/o…"
+5: text "release" success "  comple…" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block renders bound rows at 80 columns in light 1`] = `
+"name                       status       conclusion  secs  branch
+────────────────────────────────────────────────────────────────────
+deploy api                 completed    success      142  main
+lint and typecheck         in_progress                38  feat/oauth
+end to end tests on linux  queued                      0  feat/oauth
+release                    completed    failure     1204  main
+--- colours ---
+0: textMuted "name                       status       conclusion  secs  branch"
+1: border "────────────────────────────────────────────────────────────────────"
+2: text "deploy api" success "  completed    success" text "   142  main"
+3: text "lint and typecheck" accent "  in_progress" text "                38  feat/oauth"
+4: text "end to end tests on linux" warning "  queued" text "                 0  feat/oauth"
+5: text "release" success "  completed" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block renders bound rows at 120 columns in light 1`] = `
+"name                       status       conclusion  secs  branch
+────────────────────────────────────────────────────────────────────
+deploy api                 completed    success      142  main
+lint and typecheck         in_progress                38  feat/oauth
+end to end tests on linux  queued                      0  feat/oauth
+release                    completed    failure     1204  main
+--- colours ---
+0: textMuted "name                       status       conclusion  secs  branch"
+1: border "────────────────────────────────────────────────────────────────────"
+2: text "deploy api" success "  completed    success" text "   142  main"
+3: text "lint and typecheck" accent "  in_progress" text "                38  feat/oauth"
+4: text "end to end tests on linux" warning "  queued" text "                 0  feat/oauth"
+5: text "release" success "  completed" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block renders bound rows at 40 columns in dark 1`] = `
+"name     status   conclu…  secs  branch
+────────────────────────────────────────
+deploy…  comple…  success   142  main
+lint a…  in_pro…             38  feat/o…
+end to…  queued               0  feat/o…
+release  comple…  failure  1204  main
+--- colours ---
+0: textMuted "name     status   conclu…  secs  branch"
+1: border "────────────────────────────────────────"
+2: text "deploy…" success "  comple…  success" text "   142  main"
+3: text "lint a…" accent "  in_pro…" text "             38  feat/o…"
+4: text "end to…" warning "  queued" text "              0  feat/o…"
+5: text "release" success "  comple…" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block renders bound rows at 80 columns in dark 1`] = `
+"name                       status       conclusion  secs  branch
+────────────────────────────────────────────────────────────────────
+deploy api                 completed    success      142  main
+lint and typecheck         in_progress                38  feat/oauth
+end to end tests on linux  queued                      0  feat/oauth
+release                    completed    failure     1204  main
+--- colours ---
+0: textMuted "name                       status       conclusion  secs  branch"
+1: border "────────────────────────────────────────────────────────────────────"
+2: text "deploy api" success "  completed    success" text "   142  main"
+3: text "lint and typecheck" accent "  in_progress" text "                38  feat/oauth"
+4: text "end to end tests on linux" warning "  queued" text "                 0  feat/oauth"
+5: text "release" success "  completed" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block renders bound rows at 120 columns in dark 1`] = `
+"name                       status       conclusion  secs  branch
+────────────────────────────────────────────────────────────────────
+deploy api                 completed    success      142  main
+lint and typecheck         in_progress                38  feat/oauth
+end to end tests on linux  queued                      0  feat/oauth
+release                    completed    failure     1204  main
+--- colours ---
+0: textMuted "name                       status       conclusion  secs  branch"
+1: border "────────────────────────────────────────────────────────────────────"
+2: text "deploy api" success "  completed    success" text "   142  main"
+3: text "lint and typecheck" accent "  in_progress" text "                38  feat/oauth"
+4: text "end to end tests on linux" warning "  queued" text "                 0  feat/oauth"
+5: text "release" success "  completed" danger "  failure" text "  1204  main""
+`;
+
+exports[`table block shows the header with a loading line while the source loads 1`] = `
+"name  status  conclusion  secs  branch
+──────────────────────────────────────
+⠋ Loading"
+`;

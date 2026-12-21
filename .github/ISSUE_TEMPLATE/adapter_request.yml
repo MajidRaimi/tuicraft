@@ -1,0 +1,55 @@
+name: New adapter request
+description: Ask for tuicraft to open its sidecar in a terminal or multiplexer it does not support yet.
+labels: [adapter, enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An adapter opens the sidecar as a split next to the agent, focuses it, and types actions back into the agent pane. Supported today: Rex, tmux, WezTerm, Kitty, Zellij.
+
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal or multiplexer
+      placeholder: Ghostty, iTerm2, Windows Terminal, ...
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link to its scripting or remote control docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: origin
+    attributes:
+      label: How a process finds its own pane
+      description: The environment variable or command that identifies the pane the agent runs in (like TMUX_PANE or WEZTERM_PANE).
+    validations:
+      required: true
+
+  - type: textarea
+    id: split
+    attributes:
+      label: How to open a split and run a command in it
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: send-text
+    attributes:
+      label: How to type text into another pane
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I can help test this adapter.
+        - label: I would like to write this adapter myself.

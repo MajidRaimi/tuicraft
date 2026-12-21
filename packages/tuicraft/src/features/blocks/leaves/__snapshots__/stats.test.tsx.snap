@@ -1,0 +1,121 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`stats block renders tiles at 40 columns in light 1`] = `
+"╭─────────────────╮ ╭─────────────────╮
+│ Deploys today   │ │ Error rate      │
+│ 14 ↑            │ │ 0.42% ↓         │
+╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮ ╭─────────────────╮
+│ p95 latency     │ │ Open incidents  │
+│ 182 ms →        │ │ 0               │
+╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮
+│ Queue depth     │
+│ 12,840 ↑        │
+╰─────────────────╯
+--- colours ---
+0: border "╭─────────────────╮" border "╭─────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│"
+3: border "╰─────────────────╯" border "╰─────────────────╯"
+4: border "╭─────────────────╮" border "╭─────────────────╮"
+5: border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│"
+6: border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│"
+7: border "╰─────────────────╯" border "╰─────────────────╯"
+8: border "╭─────────────────╮"
+9: border "│" textMuted "Queue depth" border "│"
+10: border "│" warning "12,840" success " ↑" border "│"
+11: border "╰─────────────────╯""
+`;
+
+exports[`stats block renders tiles at 80 columns in light 1`] = `
+"╭─────────────────╮ ╭─────────────────╮ ╭─────────────────╮ ╭─────────────────╮
+│ Deploys today   │ │ Error rate      │ │ p95 latency     │ │ Open incidents  │
+│ 14 ↑            │ │ 0.42% ↓         │ │ 182 ms →        │ │ 0               │
+╰─────────────────╯ ╰─────────────────╯ ╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮
+│ Queue depth     │
+│ 12,840 ↑        │
+╰─────────────────╯
+--- colours ---
+0: border "╭─────────────────╮" border "╭─────────────────╮" border "╭─────────────────╮" border "╭─────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│" border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│" border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│"
+3: border "╰─────────────────╯" border "╰─────────────────╯" border "╰─────────────────╯" border "╰─────────────────╯"
+4: border "╭─────────────────╮"
+5: border "│" textMuted "Queue depth" border "│"
+6: border "│" warning "12,840" success " ↑" border "│"
+7: border "╰─────────────────╯""
+`;
+
+exports[`stats block renders tiles at 120 columns in light 1`] = `
+"╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮
+│ Deploys today       │ │ Error rate          │ │ p95 latency         │ │ Open incidents      │ │ Queue depth         │
+│ 14 ↑                │ │ 0.42% ↓             │ │ 182 ms →            │ │ 0                   │ │ 12,840 ↑            │
+╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯
+--- colours ---
+0: border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│" border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│" border "│" textMuted "Queue depth" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│" border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│" border "│" warning "12,840" success " ↑" border "│"
+3: border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯""
+`;
+
+exports[`stats block renders tiles at 40 columns in dark 1`] = `
+"╭─────────────────╮ ╭─────────────────╮
+│ Deploys today   │ │ Error rate      │
+│ 14 ↑            │ │ 0.42% ↓         │
+╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮ ╭─────────────────╮
+│ p95 latency     │ │ Open incidents  │
+│ 182 ms →        │ │ 0               │
+╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮
+│ Queue depth     │
+│ 12,840 ↑        │
+╰─────────────────╯
+--- colours ---
+0: border "╭─────────────────╮" border "╭─────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│"
+3: border "╰─────────────────╯" border "╰─────────────────╯"
+4: border "╭─────────────────╮" border "╭─────────────────╮"
+5: border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│"
+6: border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│"
+7: border "╰─────────────────╯" border "╰─────────────────╯"
+8: border "╭─────────────────╮"
+9: border "│" textMuted "Queue depth" border "│"
+10: border "│" warning "12,840" success " ↑" border "│"
+11: border "╰─────────────────╯""
+`;
+
+exports[`stats block renders tiles at 80 columns in dark 1`] = `
+"╭─────────────────╮ ╭─────────────────╮ ╭─────────────────╮ ╭─────────────────╮
+│ Deploys today   │ │ Error rate      │ │ p95 latency     │ │ Open incidents  │
+│ 14 ↑            │ │ 0.42% ↓         │ │ 182 ms →        │ │ 0               │
+╰─────────────────╯ ╰─────────────────╯ ╰─────────────────╯ ╰─────────────────╯
+╭─────────────────╮
+│ Queue depth     │
+│ 12,840 ↑        │
+╰─────────────────╯
+--- colours ---
+0: border "╭─────────────────╮" border "╭─────────────────╮" border "╭─────────────────╮" border "╭─────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│" border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│" border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│"
+3: border "╰─────────────────╯" border "╰─────────────────╯" border "╰─────────────────╯" border "╰─────────────────╯"
+4: border "╭─────────────────╮"
+5: border "│" textMuted "Queue depth" border "│"
+6: border "│" warning "12,840" success " ↑" border "│"
+7: border "╰─────────────────╯""
+`;
+
+exports[`stats block renders tiles at 120 columns in dark 1`] = `
+"╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮ ╭─────────────────────╮
+│ Deploys today       │ │ Error rate          │ │ p95 latency         │ │ Open incidents      │ │ Queue depth         │
+│ 14 ↑                │ │ 0.42% ↓             │ │ 182 ms →            │ │ 0                   │ │ 12,840 ↑            │
+╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯ ╰─────────────────────╯
+--- colours ---
+0: border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮" border "╭─────────────────────╮"
+1: border "│" textMuted "Deploys today" border "│" border "│" textMuted "Error rate" border "│" border "│" textMuted "p95 latency" border "│" border "│" textMuted "Open incidents" border "│" border "│" textMuted "Queue depth" border "│"
+2: border "│" accent "14" success " ↑" border "│" border "│" danger "0.42%" danger " ↓" border "│" border "│" textStrong "182 ms" textMuted " →" border "│" border "│" success "0" border "│" border "│" warning "12,840" success " ↑" border "│"
+3: border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯" border "╰─────────────────────╯""
+`;

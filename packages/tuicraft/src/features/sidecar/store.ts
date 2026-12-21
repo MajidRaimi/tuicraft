@@ -1,6 +1,7 @@
 import { createSourceHub } from "../sources/hub.ts";
 import type { SourceHub } from "../sources/types.ts";
 import type { AppSpec } from "../spec/schema.ts";
+import { loadUserThemes } from "../themes/user-themes.ts";
 import { fingerprint, type TrustItem, trustItems } from "../trust/fingerprint.ts";
 import { approve, isTrusted } from "../trust/store.ts";
 
@@ -35,6 +36,7 @@ export function createSidecarStore() {
       return () => listeners.delete(listener);
     },
     open(name: string, spec: AppSpec, cwd: string): string {
+      loadUserThemes(cwd);
       const items = trustItems(spec, cwd);
       const hash = fingerprint(items);
       const approved = items.length === 0 || isTrusted(hash);

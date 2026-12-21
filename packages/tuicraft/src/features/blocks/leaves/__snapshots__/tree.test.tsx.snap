@@ -1,0 +1,173 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`tree block renders at 40 columns in light 1`] = `
+"⠋ Release 2.4
+│ rolling out
+├─ ⠋ API
+│  │ migrating
+│  ├─ ✓ Schema
+│  ╰─ ⠋ Handlers
+│       2 left
+├─ ● Web
+│  ╰─ ● Review
+│       needs you
+╰─ ✓ Docs
+   ╰─ ✓ Changelog
+--- colours ---
+0: accent "⠋" textStrong "Release 2.4"
+1: accent "│" textMuted "rolling out"
+2: accent "├─ ⠋" textStrong "API"
+3: connector "│" accent "│" textMuted "migrating"
+4: connector "│  ├─" success "✓" textStrong "Schema"
+5: connector "│" accent "╰─ ⠋" textStrong "Handlers"
+6: connector "│" textMuted "2 left"
+7: connector "├─" warning "●" textStrong "Web"
+8: connector "│  ╰─" warning "●" textStrong "Review"
+9: connector "│" textMuted "needs you"
+10: connector "╰─" success "✓" textStrong "Docs"
+11: connector "   ╰─" success "✓" textStrong "Changelog""
+`;
+
+exports[`tree block renders at 80 columns in light 1`] = `
+"⠋ Release 2.4
+│ rolling out
+├─ ⠋ API
+│  │ migrating
+│  ├─ ✓ Schema
+│  ╰─ ⠋ Handlers
+│       2 left
+├─ ● Web
+│  ╰─ ● Review
+│       needs you
+╰─ ✓ Docs
+   ╰─ ✓ Changelog
+--- colours ---
+0: accent "⠋" textStrong "Release 2.4"
+1: accent "│" textMuted "rolling out"
+2: accent "├─ ⠋" textStrong "API"
+3: connector "│" accent "│" textMuted "migrating"
+4: connector "│  ├─" success "✓" textStrong "Schema"
+5: connector "│" accent "╰─ ⠋" textStrong "Handlers"
+6: connector "│" textMuted "2 left"
+7: connector "├─" warning "●" textStrong "Web"
+8: connector "│  ╰─" warning "●" textStrong "Review"
+9: connector "│" textMuted "needs you"
+10: connector "╰─" success "✓" textStrong "Docs"
+11: connector "   ╰─" success "✓" textStrong "Changelog""
+`;
+
+exports[`tree block renders at 120 columns in light 1`] = `
+"                                                 ╭────────────────────╮
+                                                 │ ⠋ Release 2.4  1/3 │
+                                                 │ rolling out        │
+                                                 ╰──────────┬─────────╯
+                    ╭───────────────────────────────────────┼───────────────────────────────────────╮
+                    │                                       │                                       │
+             ╭──────┴─────╮                          ╭──────┴─────╮                          ╭──────┴──────╮
+             │ ⠋ API  1/2 │                          │ ● Web  0/1 │                          │ ✓ Docs  1/1 │
+             │ migrating  │                          ╰─┬──────────╯                          ╰─┬───────────╯
+             ╰─┬──────────╯                            ╰─ ● Review                             ╰─ ✓ Changelog
+               ├─ ✓ Schema                                  needs you
+               ╰─ ⠋ Handlers
+                    2 left
+--- colours ---
+0: accent "╭────────────────────╮"
+1: accent "│ ⠋" textStrong "Release 2.4" textFaint "  1/3" accent " │"
+2: accent "│" textMuted "rolling out" accent " │"
+3: accent "╰──────────┬─────────╯"
+4: accent "╭───────────────────────────────────────┼" connector "───────────────────────────────────────╮"
+5: accent "│" connector "│" connector "│"
+6: accent "╭──────┴─────╮" borderStrong "╭──────" connector "┴" borderStrong "─────╮" borderStrong "╭──────" connector "┴" borderStrong "──────╮"
+7: accent "│ ⠋" textStrong "API" textFaint "  1/2" accent " │" borderStrong "│" warning "●" textStrong "Web" textFaint "  0/1" borderStrong " │" borderStrong "│" success "✓" textStrong "Docs" textFaint "  1/1" borderStrong " │"
+8: accent "│" textMuted "migrating" accent " │" borderStrong "╰─" connector "┬" borderStrong "──────────╯" borderStrong "╰─" connector "┬" borderStrong "───────────╯"
+9: accent "╰─┬──────────╯" connector "╰─" warning "●" textStrong "Review" connector "╰─" success "✓" textStrong "Changelog"
+10: connector "├─" success "✓" textStrong "Schema" textMuted "needs you"
+11: accent "╰─ ⠋" textStrong "Handlers"
+12: textMuted "2 left""
+`;
+
+exports[`tree block renders at 40 columns in dark 1`] = `
+"⠋ Release 2.4
+│ rolling out
+├─ ⠋ API
+│  │ migrating
+│  ├─ ✓ Schema
+│  ╰─ ⠋ Handlers
+│       2 left
+├─ ● Web
+│  ╰─ ● Review
+│       needs you
+╰─ ✓ Docs
+   ╰─ ✓ Changelog
+--- colours ---
+0: accent "⠋" textStrong "Release 2.4"
+1: accent "│" textMuted "rolling out"
+2: accent "├─ ⠋" textStrong "API"
+3: connector "│" accent "│" textMuted "migrating"
+4: connector "│  ├─" success "✓" textStrong "Schema"
+5: connector "│" accent "╰─ ⠋" textStrong "Handlers"
+6: connector "│" textMuted "2 left"
+7: connector "├─" warning "●" textStrong "Web"
+8: connector "│  ╰─" warning "●" textStrong "Review"
+9: connector "│" textMuted "needs you"
+10: connector "╰─" success "✓" textStrong "Docs"
+11: connector "   ╰─" success "✓" textStrong "Changelog""
+`;
+
+exports[`tree block renders at 80 columns in dark 1`] = `
+"⠋ Release 2.4
+│ rolling out
+├─ ⠋ API
+│  │ migrating
+│  ├─ ✓ Schema
+│  ╰─ ⠋ Handlers
+│       2 left
+├─ ● Web
+│  ╰─ ● Review
+│       needs you
+╰─ ✓ Docs
+   ╰─ ✓ Changelog
+--- colours ---
+0: accent "⠋" textStrong "Release 2.4"
+1: accent "│" textMuted "rolling out"
+2: accent "├─ ⠋" textStrong "API"
+3: connector "│" accent "│" textMuted "migrating"
+4: connector "│  ├─" success "✓" textStrong "Schema"
+5: connector "│" accent "╰─ ⠋" textStrong "Handlers"
+6: connector "│" textMuted "2 left"
+7: connector "├─" warning "●" textStrong "Web"
+8: connector "│  ╰─" warning "●" textStrong "Review"
+9: connector "│" textMuted "needs you"
+10: connector "╰─" success "✓" textStrong "Docs"
+11: connector "   ╰─" success "✓" textStrong "Changelog""
+`;
+
+exports[`tree block renders at 120 columns in dark 1`] = `
+"                                                 ╭────────────────────╮
+                                                 │ ⠋ Release 2.4  1/3 │
+                                                 │ rolling out        │
+                                                 ╰──────────┬─────────╯
+                    ╭───────────────────────────────────────┼───────────────────────────────────────╮
+                    │                                       │                                       │
+             ╭──────┴─────╮                          ╭──────┴─────╮                          ╭──────┴──────╮
+             │ ⠋ API  1/2 │                          │ ● Web  0/1 │                          │ ✓ Docs  1/1 │
+             │ migrating  │                          ╰─┬──────────╯                          ╰─┬───────────╯
+             ╰─┬──────────╯                            ╰─ ● Review                             ╰─ ✓ Changelog
+               ├─ ✓ Schema                                  needs you
+               ╰─ ⠋ Handlers
+                    2 left
+--- colours ---
+0: accent "╭────────────────────╮"
+1: accent "│ ⠋" textStrong "Release 2.4" textFaint "  1/3" accent " │"
+2: accent "│" textMuted "rolling out" accent " │"
+3: accent "╰──────────┬─────────╯"
+4: accent "╭───────────────────────────────────────┼" connector "───────────────────────────────────────╮"
+5: accent "│" connector "│" connector "│"
+6: accent "╭──────┴─────╮" borderStrong "╭──────" connector "┴" borderStrong "─────╮" borderStrong "╭──────" connector "┴" borderStrong "──────╮"
+7: accent "│ ⠋" textStrong "API" textFaint "  1/2" accent " │" borderStrong "│" warning "●" textStrong "Web" textFaint "  0/1" borderStrong " │" borderStrong "│" success "✓" textStrong "Docs" textFaint "  1/1" borderStrong " │"
+8: accent "│" textMuted "migrating" accent " │" borderStrong "╰─" connector "┬" borderStrong "──────────╯" borderStrong "╰─" connector "┬" borderStrong "───────────╯"
+9: accent "╰─┬──────────╯" connector "╰─" warning "●" textStrong "Review" connector "╰─" success "✓" textStrong "Changelog"
+10: connector "├─" success "✓" textStrong "Schema" textMuted "needs you"
+11: accent "╰─ ⠋" textStrong "Handlers"
+12: textMuted "2 left""
+`;

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import type { AppSpec, BlockNode } from "../spec/schema.ts";
 
 export interface TrustItem {
@@ -16,12 +16,39 @@ function walk(nodes: BlockNode[], visit: (node: BlockNode) => void) {
   }
 }
 
-function fileDigest(path: string): string {
+const SOURCE_FILE = /\.(tsx?|jsx?|mjs|cjs|json)$/;
+const SKIPPED_FOLDERS = new Set(["node_modules", ".git", "dist"]);
+const MAX_SOURCE_FILES = 500;
+
+function sourceFiles(folder: string, found: string[] = []): string[] {
+  let entries: import("node:fs").Dirent[];
   try {
-    return createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 16);
+    entries = readdirSync(folder, { withFileTypes: true });
   } catch {
-    return "missing";
+    return found;
   }
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (found.length >= MAX_SOURCE_FILES) break;
+    const path = join(folder, entry.name);
+    if (entry.isDirectory() && !SKIPPED_FOLDERS.has(entry.name)) sourceFiles(path, found);
+    else if (entry.isFile() && SOURCE_FILE.test(entry.name)) found.push(path);
+  }
+  return found;
+}
+
+function codeDigest(entry: string): string {
+  const folder = dirname(entry);
+  const hash = createHash("sha256");
+  let read = 0;
+  for (const path of [entry, ...sourceFiles(folder).filter((file) => file !== entry)]) {
+    try {
+      hash.update(relative(folder, path)).update("\u0000").update(readFileSync(path));
+      read += 1;
+    } catch {
+      hash.update(`${relative(folder, path)}\u0000missing`);
+    }
+  }
+  return read ? hash.digest("hex").slice(0, 16) : "missing";
 }
 
 export function trustItems(app: AppSpec, cwd: string): TrustItem[] {
@@ -35,7 +62,7 @@ export function trustItems(app: AppSpec, cwd: string): TrustItem[] {
     if (node.kind !== "leaf") return;
     if (node.type === "custom") {
       const path = resolve(cwd, node.props.file);
-      items.push({ kind: "custom code", value: `${node.props.file} (${fileDigest(path)})` });
+      items.push({ kind: "custom code", value: `${node.props.file} and its folder (${codeDigest(path)})` });
     }
     const props = node.props as { send?: string; reject?: string };
     if (props.send) items.push({ kind: "sends to agent", value: props.send });

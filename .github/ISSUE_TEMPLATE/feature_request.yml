@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new block, source, theme, command, or behaviour.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: How it should work. A sketch of the spec you would write helps a lot.
+      render: yaml
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Blocks
+        - Sources
+        - Themes
+        - CLI
+        - Sidecar
+        - Agent skill
+        - Website or docs
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried

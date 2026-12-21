@@ -82,21 +82,23 @@ Custom block: `- custom: ./blocks/burndown.tsx` exporting a component that recei
 ## Architecture
 
 ```
-src/
-  features/
-    cli/        commands and argument parsing
-    sidecar/    long-lived pane process, app tabs, local socket
-    spec/       zod schemas, YAML/JSON loader, validation errors for agents
-    sources/    cmd, push, file, http, stream
-    blocks/     OpenTUI React blocks (content, progress, graphs, two-way, layout)
-    themes/     theme files, light/dark detection (CSI ? 996 n, OSC 11, COLORFGBG), live switch
+apps/web/                     website and docs (tuicraft.xyz), Next.js static export on GitHub Pages
+packages/tuicraft/            the npm package (CLI + sidecar)
+  src/cli.ts                  thin entry: open, show, push never load OpenTUI
+  src/features/
+    cli/        commands, socket client, session detection
+    sidecar/    pane process, app tabs, socket server, trust screen, action log
+    spec/       zod schemas, YAML/JSON parser, agent-readable errors
+    sources/    hub plus cmd, push, file, http, stream drivers
+    blocks/     OpenTUI React blocks (one file per block), layout, focus
+    themes/     presets with light and dark tokens, mode detection
     adapters/   rex, tmux, wezterm, kitty, zellij
-    trust/      first-run approval store
-  shared/       grid drawing, text width, process helpers
-themes/         preset theme files
-examples/       session-tree (Rex), plan, pr-summary, deploy-watch, git-status
-skill/          SKILL.md and Claude Code plugin manifest
-spikes/         the three foundation prototypes (removed before v1)
+    trust/      fingerprint of commands, URLs, custom code and sends; approval store
+  src/shared/   exec, paths, durations
+  examples/     ready-made apps
+plugin/                       Claude Code plugin and Agent Skills skill
+brand/                        logo, favicons, social images
+.github/workflows/            CI, release, pages
 ```
 
 - The sidecar is one long-lived process per agent session. It listens on a local socket for `open`, `push` and `show`.

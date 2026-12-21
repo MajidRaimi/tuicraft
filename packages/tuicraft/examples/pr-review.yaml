@@ -1,0 +1,70 @@
+title: PR review
+description: Review the pull request for the current branch. Shows size and review state, CI checks, changed files and the full diff, with a review checklist and a merge gate. Needs the GitHub CLI (gh), signed in.
+sources:
+  heading:
+    cmd: gh pr view --json number,title,author --jq '"#\(.number) \(.title) by \(.author.login)"'
+    every: 60s
+    parse: text
+  summary:
+    cmd: |
+      gh pr view --json additions,deletions,changedFiles,reviewDecision,isDraft --jq '[
+        {label: "Files", value: .changedFiles},
+        {label: "Added", value: .additions, tone: "success"},
+        {label: "Removed", value: .deletions, tone: "danger"},
+        {label: "Review", value: ((.reviewDecision // "") | if . == "" then "none" else ascii_downcase end),
+          tone: (if .reviewDecision == "APPROVED" then "success"
+            elif .reviewDecision == "CHANGES_REQUESTED" then "danger"
+            else "neutral" end)},
+        {label: "Draft", value: (if .isDraft then "yes" else "no" end)}
+      ]'
+    every: 30s
+    parse: json
+  checks:
+    cmd: |
+      out=$(gh pr checks --json name,state,workflow 2>/dev/null)
+      echo "${out:-[]}"
+    every: 15s
+    parse: json
+  files:
+    cmd: |
+      gh pr view --json files --jq '[.files[] | {path, added: .additions, removed: .deletions}]'
+    every: 60s
+    parse: json
+  diff:
+    cmd: gh pr diff
+    every: 60s
+    parse: text
+layout:
+  - text: { bind: heading }
+  - stats: { bind: summary }
+  - columns:
+      - card:
+          title: Checks
+          children:
+            - table:
+                bind: checks
+                columns: [name, state, workflow]
+      - card:
+          title: Changed files
+          children:
+            - table:
+                bind: files
+                limit: 15
+                columns: [path, { key: added, align: right }, { key: removed, align: right }]
+  - card:
+      title: Diff
+      children:
+        - diff: { bind: diff }
+  - checklist:
+      items:
+        - label: Tests cover the new behavior
+        - label: No secrets, debug output or commented-out code in the diff
+        - label: Migrations and config changes are reversible
+        - label: Docs and changelog are updated
+      send: "PR review checklist. Confirmed: {checked}. Not confirmed: {unchecked}"
+  - approve:
+      prompt: Merge this pull request?
+      send: Squash and merge this PR with gh pr merge --squash --delete-branch, then confirm it merged.
+      reject: Do not merge yet. List what still blocks this PR.
+      approveLabel: Merge
+      rejectLabel: Not yet

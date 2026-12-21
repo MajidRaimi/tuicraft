@@ -1,0 +1,84 @@
+title: Git dashboard
+description: Working tree, branches, recent commits and commit activity for the repository you open it in. Needs git and jq.
+sources:
+  summary:
+    cmd: |
+      jq -n \
+        --arg branch "$(git branch --show-current)" \
+        --argjson changed "$(git --no-optional-locks status --porcelain | wc -l | tr -d ' ')" \
+        --argjson unpushed "$(git rev-list --count @{upstream}..HEAD 2>/dev/null || echo 0)" \
+        --argjson stashes "$(git stash list | wc -l | tr -d ' ')" \
+        '[
+          {label: "Branch", value: $branch, tone: "accent"},
+          {label: "Changed files", value: $changed, tone: (if $changed > 0 then "warning" else "success" end)},
+          {label: "Unpushed commits", value: $unpushed, tone: (if $unpushed > 0 then "info" else "neutral" end)},
+          {label: "Stashes", value: $stashes}
+        ]'
+    every: 5s
+    parse: json
+  status:
+    cmd: |
+      git --no-optional-locks status --porcelain=v1 | jq -R -s '
+        split("\n")
+        | map(select(length > 0)
+          | .[0:2] as $code
+          | {
+              change: (if $code == "??" then "untracked"
+                elif ($code | test("R")) then "renamed"
+                elif ($code | test("A")) then "added"
+                elif ($code | test("D")) then "deleted"
+                else "modified" end),
+              staged: (if ($code[0:1] | test("[MADRC]")) then "yes" else "" end),
+              path: .[3:]
+            })'
+    every: 5s
+    parse: json
+  branches:
+    cmd: |
+      git for-each-ref refs/heads --sort=-committerdate --count=12 \
+        --format='%(refname:short)%09%(committerdate:relative)%09%(upstream:track)' \
+        | jq -R -s '
+          split("\n")
+          | map(select(length > 0) | split("\t")
+            | {branch: .[0], updated: .[1], tracking: (if .[2] == "" then "in sync" else .[2] end)})'
+    every: 30s
+    parse: json
+  commits:
+    cmd: |
+      git log -n 15 --format='%h%x09%s%x09%an%x09%ar' \
+        | jq -R -s '
+          split("\n")
+          | map(select(length > 0) | split("\t")
+            | {hash: .[0], subject: .[1], author: .[2], when: .[3]})'
+    every: 15s
+    parse: json
+  activity:
+    cmd: |
+      for day in $(seq 13 -1 0); do
+        git log --oneline --since="$((day + 1)) days ago" --until="$day days ago" | wc -l
+      done | jq -s .
+    every: 5m
+    parse: json
+layout:
+  - stats: { bind: summary }
+  - sparkline: { bind: activity, label: Commits per day over the last 14 days }
+  - columns:
+      - card:
+          title: Working tree
+          children:
+            - table:
+                bind: status
+                limit: 20
+                columns: [change, staged, path]
+      - card:
+          title: Branches
+          children:
+            - table:
+                bind: branches
+                columns: [branch, updated, tracking]
+  - card:
+      title: Recent commits
+      children:
+        - table:
+            bind: commits
+            columns: [hash, subject, author, { key: when, align: right }]

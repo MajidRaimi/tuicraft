@@ -1,0 +1,68 @@
+title: Deploy watch
+description: Follows a Kubernetes rollout of deployment/api in the current kubectl context. Shows rollout progress, replica counts, pod restarts and live logs, and asks before rolling back. Change "api" and the app=api label to your deployment. Needs kubectl and jq.
+sources:
+  rollout:
+    cmd: |
+      kubectl get deployment api -o json | jq '
+        (.spec.replicas // 1) as $desired
+        | (.status.updatedReplicas // 0) as $updated
+        | (.status.readyReplicas // 0) as $ready
+        | (.status.unavailableReplicas // 0) as $unavailable
+        | {
+            progress: (([$updated, $ready] | min) / $desired | if . > 1 then 1 else . end),
+            image: (.spec.template.spec.containers[0].image // "unknown"),
+            stats: [
+              {label: "Desired", value: $desired},
+              {label: "Updated", value: $updated, tone: "info"},
+              {label: "Ready", value: $ready, tone: (if $ready >= $desired then "success" else "warning" end)},
+              {label: "Unavailable", value: $unavailable, tone: (if $unavailable > 0 then "danger" else "neutral" end)}
+            ]
+          }'
+    every: 3s
+    parse: json
+  pods:
+    cmd: |
+      kubectl get pods -l app=api -o json | jq '[.items[] | {
+        pod: .metadata.name,
+        phase: .status.phase,
+        ready: ([.status.containerStatuses[]?.ready] | all | if . then "yes" else "no" end),
+        restarts: ([.status.containerStatuses[]?.restartCount] | add // 0)
+      }]'
+    every: 5s
+    parse: json
+  history:
+    cmd: kubectl rollout history deployment/api
+    every: 30s
+    parse: text
+  logs:
+    stream: kubectl logs -f -l app=api --all-containers --prefix --since=5m --max-log-requests=20
+    parse: lines
+    keep: 2000
+layout:
+  - columns:
+      - card:
+          title: Rollout
+          children:
+            - text: { bind: rollout, path: image }
+            - progress: { bind: rollout, path: progress, label: Replicas on the new version }
+            - stats: { bind: rollout, path: stats }
+      - card:
+          title: Pods
+          children:
+            - table:
+                bind: pods
+                columns: [pod, phase, ready, { key: restarts, align: right }]
+  - card:
+      title: Logs
+      children:
+        - log: { bind: logs, lines: 16 }
+  - card:
+      title: Revisions
+      children:
+        - code: { bind: history }
+  - approve:
+      prompt: Roll back deployment/api to the previous revision?
+      send: Roll back deployment/api now with kubectl rollout undo deployment/api, watch it until every replica is ready, then tell me the result.
+      reject: Keep the rollout going. Tell me if restarts or errors keep climbing.
+      approveLabel: Roll back
+      rejectLabel: Keep going

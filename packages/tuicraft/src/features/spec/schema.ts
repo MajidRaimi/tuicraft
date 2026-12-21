@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const DURATION = /^(\d+)(ms|s|m|h)$/;
+export const SOURCE_NAME = /^[a-zA-Z][\w-]*$/;
 
 const duration = z.string().regex(DURATION, "use a duration like 500ms, 10s, 2m or 1h");
 const parse = z.enum(["json", "text", "lines", "json-lines"]);
@@ -27,6 +28,7 @@ export const httpSource = z.strictObject({
   every: duration.optional(),
   parse: parse.optional(),
   headers: z.record(z.string(), z.string()).optional(),
+  timeout: duration.optional(),
 });
 
 export const streamSource = z.strictObject({
@@ -37,6 +39,17 @@ export const streamSource = z.strictObject({
 });
 
 export const sourceSpec = z.union([cmdSource, pushSource, fileSource, httpSource, streamSource]);
+
+export const sourceKinds = {
+  cmd: cmdSource,
+  push: pushSource,
+  file: fileSource,
+  http: httpSource,
+  stream: streamSource,
+} as const;
+
+export type SourceKind = keyof typeof sourceKinds;
+export const SOURCE_KINDS = Object.keys(sourceKinds) as SourceKind[];
 
 const binding = {
   bind: z.string().min(1).optional(),
@@ -143,7 +156,11 @@ export const leafProps = {
   choose: z.strictObject({ prompt: z.string(), options: z.array(option).min(1), send: z.string() }),
   multiselect: z.strictObject({ prompt: z.string(), options: z.array(option).min(1), send: z.string() }),
   input: z.strictObject({ prompt: z.string(), placeholder: z.string().optional(), send: z.string() }),
-  custom: z.strictObject({ file: z.string().min(1), props: z.record(z.string(), z.unknown()).optional() }),
+  custom: z.strictObject({
+    file: z.string().min(1),
+    props: z.record(z.string(), z.unknown()).optional(),
+    ...binding,
+  }),
 } as const;
 
 export type LeafType = keyof typeof leafProps;
@@ -170,16 +187,20 @@ export type BlockNode =
   | { kind: "tabs"; type: "tabs"; tabs: { title: string; children: BlockNode[] }[]; id: string };
 
 export const appMeta = z.strictObject({
-  title: z.string().min(1),
+  title: z.string({ error: "an app needs a title, for example `title: Deploy watch`" }).min(1),
   description: z.string().optional(),
   theme: z.string().optional(),
-  sources: z
-    .record(z.string().regex(/^[a-zA-Z][\w-]*$/, "source names use letters, digits, - and _"), sourceSpec)
-    .optional(),
-  layout: z.array(z.unknown()).min(1, "an app needs at least one block in layout"),
+  sources: z.record(z.string(), z.unknown()).optional(),
+  layout: z
+    .array(z.unknown(), { error: "an app needs a layout: a list of blocks" })
+    .min(1, "an app needs at least one block in layout"),
 });
 
 export type SourceSpec = z.infer<typeof sourceSpec>;
+export type CmdSourceSpec = z.infer<typeof cmdSource>;
+export type FileSourceSpec = z.infer<typeof fileSource>;
+export type HttpSourceSpec = z.infer<typeof httpSource>;
+export type StreamSourceSpec = z.infer<typeof streamSource>;
 
 export interface AppSpec {
   title: string;

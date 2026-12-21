@@ -1,0 +1,109 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`multiselect block renders at 40 columns in light 1`] = `
+"╭──────────────────────────────────────╮
+│ Which checks should run?             │
+│ ❯ [x] lint                           │
+│   [ ] Unit tests                     │
+│   [ ] e2e                            │
+│ ↑↓ move · space toggle · enter send  │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`multiselect block renders at 80 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Which checks should run?                                                     │
+│ ❯ [x] lint                                                                   │
+│   [ ] Unit tests                                                             │
+│   [ ] e2e                                                                    │
+│ ↑↓ move · space toggle · enter send                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`multiselect block renders at 120 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Which checks should run?                                                                                             │
+│ ❯ [x] lint                                                                                                           │
+│   [ ] Unit tests                                                                                                     │
+│   [ ] e2e                                                                                                            │
+│ ↑↓ move · space toggle · enter send                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`multiselect block renders at 40 columns in dark 1`] = `
+"╭──────────────────────────────────────╮
+│ Which checks should run?             │
+│ ❯ [x] lint                           │
+│   [ ] Unit tests                     │
+│   [ ] e2e                            │
+│ ↑↓ move · space toggle · enter send  │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`multiselect block renders at 80 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Which checks should run?                                                     │
+│ ❯ [x] lint                                                                   │
+│   [ ] Unit tests                                                             │
+│   [ ] e2e                                                                    │
+│ ↑↓ move · space toggle · enter send                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`multiselect block renders at 120 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Which checks should run?                                                                                             │
+│ ❯ [x] lint                                                                                                           │
+│   [ ] Unit tests                                                                                                     │
+│   [ ] e2e                                                                                                            │
+│ ↑↓ move · space toggle · enter send                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Which checks should run?" accent "│"
+2: accent "│" accent "❯ [x]" accent "lint" accent "│"
+3: accent "│" textFaint "  [ ]" text "Unit tests" accent "│"
+4: accent "│" textFaint "  [ ]" text "e2e" accent "│"
+5: accent "│" textFaint "↑↓ move · space toggle · enter send" accent "│"
+6: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;

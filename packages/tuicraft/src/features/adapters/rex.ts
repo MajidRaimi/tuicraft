@@ -1,48 +1,52 @@
-import { landed, settle, singleLine } from "./deliver.ts";
+import { SIDECAR_WIDTH_PERCENT } from "./constants.ts";
+import { failureText, settle, typeAndConfirm } from "./deliver.ts";
 import type { AdapterFactory } from "./types.ts";
 
-export const createRexAdapter: AdapterFactory = (exec) => ({
-  name: "rex",
-  detect: (env) => Boolean(env.REX_BLOCK),
-  originPane: (env) => env.REX_BLOCK ?? null,
-  async openSplit({ command, cwd, origin, label }) {
-    const result = await exec("rex", [
-      "split",
-      "-s",
-      origin,
-      "-b",
-      origin,
-      "--split=right",
-      "--ratio",
-      "42",
-      "--label",
-      label,
-      "--focus=false",
-      "--cwd",
-      cwd,
-      "--",
-      ...command,
-    ]);
-    const pane = result.stdout.trim().split("\n").pop() ?? "";
-    if (result.code !== 0 || !pane.startsWith("block:")) {
-      throw new Error(`rex could not open a split: ${result.stderr.trim() || result.stdout.trim()}`);
-    }
-    return pane;
-  },
-  async isAlive(pane) {
-    return (await exec("rex", ["block", "inspect", "-s", pane, pane])).code === 0;
-  },
-  async focus(pane) {
-    await exec("rex", ["focus", "-s", pane, pane]);
-  },
-  async sendText(pane, text) {
-    const line = singleLine(text);
-    const typed = await exec("rex", ["send", "-s", pane, "-b", pane, "--", line]);
-    if (typed.code !== 0) return { sent: false, confirmed: false, detail: typed.stderr.trim() };
-    await settle();
-    const enter = await exec("rex", ["send-key", "-s", pane, "-b", pane, "Enter"]);
-    await settle();
-    const screen = await exec("rex", ["capture", "-s", pane, "-b", pane, "--trim"]);
-    return { sent: enter.code === 0, confirmed: landed(screen.stdout, line) };
-  },
-});
+export const createRexAdapter: AdapterFactory = (exec, wait = settle) => {
+  const rex = (args: string[]) => exec("rex", args);
+  return {
+    name: "rex",
+    detect: (env) => Boolean(env.REX_BLOCK),
+    originPane: (env) => env.REX_BLOCK ?? null,
+    async openSplit({ command, cwd, origin, label }) {
+      const result = await rex([
+        "split",
+        "-s",
+        origin,
+        "-b",
+        origin,
+        "--split=right",
+        "--ratio",
+        String(SIDECAR_WIDTH_PERCENT),
+        "--label",
+        label,
+        "--focus=false",
+        "--cwd",
+        cwd,
+        "--",
+        ...command,
+      ]);
+      const pane = result.stdout.trim().split("\n").pop() ?? "";
+      if (result.code !== 0 || !pane.startsWith("block:")) {
+        throw new Error(`rex could not open a split: ${failureText(result)}`);
+      }
+      return pane;
+    },
+    async isAlive(pane) {
+      return (await rex(["block", "inspect", "-s", pane, pane])).code === 0;
+    },
+    async focus(pane) {
+      await rex(["focus", "-s", pane, pane]);
+    },
+    sendText: (pane, text) =>
+      typeAndConfirm(
+        {
+          type: (line) => rex(["send", "-s", pane, "-b", pane, "--", line]),
+          enter: () => rex(["send-key", "-s", pane, "-b", pane, "Enter"]),
+          capture: () => rex(["capture", "-s", pane, "-b", pane, "--trim"]),
+        },
+        text,
+        wait,
+      ),
+  };
+};

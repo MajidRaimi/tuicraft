@@ -5,8 +5,10 @@ import type { SidecarStore } from "./store.ts";
 
 function handle(store: SidecarStore, request: Request): Response {
   switch (request.type) {
-    case "ping":
-      return { id: request.id, ok: true, detail: "pong" };
+    case "ping": {
+      const count = store.getState().apps.length;
+      return { id: request.id, ok: true, detail: `${count} app${count === 1 ? "" : "s"} open` };
+    }
     case "open":
       return { id: request.id, ok: true, detail: store.open(request.name, request.app, request.cwd) };
     case "push": {

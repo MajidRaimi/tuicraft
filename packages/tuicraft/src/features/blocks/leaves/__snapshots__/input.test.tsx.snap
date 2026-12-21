@@ -1,0 +1,85 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`input block renders at 40 columns in light 1`] = `
+"╭──────────────────────────────────────╮
+│ Name the release branch              │
+│ release/x.y                          │
+│ enter send                           │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`input block renders at 80 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Name the release branch                                                      │
+│ release/x.y                                                                  │
+│ enter send                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`input block renders at 120 columns in light 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Name the release branch                                                                                              │
+│ release/x.y                                                                                                          │
+│ enter send                                                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`input block renders at 40 columns in dark 1`] = `
+"╭──────────────────────────────────────╮
+│ Name the release branch              │
+│ release/x.y                          │
+│ enter send                           │
+╰──────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────╯""
+`;
+
+exports[`input block renders at 80 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────╮
+│ Name the release branch                                                      │
+│ release/x.y                                                                  │
+│ enter send                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+`;
+
+exports[`input block renders at 120 columns in dark 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Name the release branch                                                                                              │
+│ release/x.y                                                                                                          │
+│ enter send                                                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+--- colours ---
+0: accent "╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"
+1: accent "│" textStrong "Name the release branch" accent "│"
+2: accent "│" textFaint/raised "release/x.y" /raised accent "│"
+3: accent "│" textFaint "enter send" accent "│"
+4: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+`;

@@ -9,6 +9,10 @@ import {
   LEAF_TYPES,
   type LeafType,
   leafProps,
+  SOURCE_KINDS,
+  SOURCE_NAME,
+  type SourceSpec,
+  sourceKinds,
 } from "./schema.ts";
 
 export interface SpecIssue {
@@ -119,6 +123,46 @@ function parseBlock(entry: unknown, path: string, issues: SpecIssue[]): BlockNod
   return { kind: "leaf", type, props: result.data, id: path } as BlockNode;
 }
 
+const KNOWN_SOURCE_KINDS = SOURCE_KINDS.join(", ");
+
+function parseSource(name: string, body: unknown, issues: SpecIssue[]): SourceSpec | null {
+  const path = `sources.${name}`;
+  if (!SOURCE_NAME.test(name)) {
+    issues.push({ path, message: "source names start with a letter and use letters, digits, - and _" });
+    return null;
+  }
+  if (!isRecord(body)) {
+    issues.push({ path, message: `a source is an object with one of ${KNOWN_SOURCE_KINDS}` });
+    return null;
+  }
+  const kinds = SOURCE_KINDS.filter((kind) => kind in body);
+  const kind = kinds[0];
+  if (kinds.length !== 1 || kind === undefined) {
+    issues.push({
+      path,
+      message: kinds.length
+        ? `a source has exactly one of ${KNOWN_SOURCE_KINDS}; found ${kinds.join(" and ")}`
+        : `a source needs one of ${KNOWN_SOURCE_KINDS}`,
+    });
+    return null;
+  }
+  const result = sourceKinds[kind].safeParse(body);
+  if (!result.success) {
+    issues.push(...zodIssues(result.error, path));
+    return null;
+  }
+  return result.data;
+}
+
+function parseSources(input: Record<string, unknown>, issues: SpecIssue[]): Record<string, SourceSpec> {
+  const sources: Record<string, SourceSpec> = {};
+  for (const [name, body] of Object.entries(input)) {
+    const source = parseSource(name, body, issues);
+    if (source) sources[name] = source;
+  }
+  return sources;
+}
+
 function collectBindings(nodes: BlockNode[], into: Array<{ name: string; path: string }>) {
   for (const node of nodes) {
     if (node.kind === "leaf") {
@@ -136,16 +180,16 @@ export function parseApp(input: unknown): ParseResult {
   const meta = appMeta.safeParse(input);
   if (!meta.success) return { ok: false, issues: zodIssues(meta.error, "") };
   const issues: SpecIssue[] = [];
+  const sources = parseSources(meta.data.sources ?? {}, issues);
   const layout = parseChildren(meta.data.layout, "layout", issues);
-  const sources = meta.data.sources ?? {};
+  const declared = Object.keys(meta.data.sources ?? {});
   const bindings: Array<{ name: string; path: string }> = [];
   collectBindings(layout, bindings);
   for (const { name, path } of bindings) {
-    if (!(name in sources)) {
-      const known = Object.keys(sources);
+    if (!declared.includes(name)) {
       issues.push({
         path,
-        message: `no source named "${name}"${known.length ? `; sources are ${known.join(", ")}` : ""}`,
+        message: `no source named "${name}"${declared.length ? `; sources are ${declared.join(", ")}` : ""}`,
       });
     }
   }

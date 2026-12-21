@@ -1,6 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { join } from "node:path";
-import { stateDir } from "../../shared/paths.ts";
+import { actionLogPath } from "../../shared/paths.ts";
 import type { Delivery, PaneAdapter } from "../adapters/types.ts";
 
 export interface ActionRecord {
@@ -23,6 +22,6 @@ export async function deliver(
     delivery = { sent: false, confirmed: false, detail: (error as Error).message };
   }
   const record = { at: new Date().toISOString(), app, text, delivery };
-  appendFileSync(join(stateDir(), "actions.jsonl"), `${JSON.stringify(record)}\n`, { mode: 0o600 });
+  appendFileSync(actionLogPath(), `${JSON.stringify(record)}\n`, { mode: 0o600 });
   return record;
 }

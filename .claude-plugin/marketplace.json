@@ -1,0 +1,17 @@
+{
+  "name": "tuicraft",
+  "owner": {
+    "name": "Majid Al-Raimi",
+    "url": "https://github.com/MajidRaimi"
+  },
+  "description": "The tuicraft plugin: live terminal apps that open next to your agent session.",
+  "plugins": [
+    {
+      "name": "tuicraft",
+      "source": "./plugin",
+      "description": "Open live terminal apps next to the agent: plans, dashboards, walkthroughs and two-way decisions.",
+      "category": "productivity",
+      "tags": ["tui", "terminal", "sidecar", "dashboard"]
+    }
+  ]
+}

@@ -6,3 +6,7 @@ coverage/
 .env.*
 .DS_Store
 .tuicraft/trust.json
+.turbo/
+.next/
+out/
+next-env.d.ts

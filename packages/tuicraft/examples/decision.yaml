@@ -1,0 +1,52 @@
+title: Pick a job queue
+description: The agent lays out the options for a background job queue with their trade-offs and asks you to choose before it writes any code.
+layout:
+  - callout:
+      tone: info
+      title: Decision needed
+      text: Emails, exports and webhooks need to move off the request path. Three queues fit this stack. Nothing is built until you choose.
+  - table:
+      columns:
+        - option
+        - { key: store, label: runs on }
+        - { key: ops, label: new infrastructure }
+        - { key: rate, label: throughput, align: right }
+        - { key: risk, label: main risk }
+      rows:
+        - option: pg-boss
+          store: Postgres
+          ops: none
+          rate: 1k jobs/s
+          risk: adds write load to the main database
+        - option: BullMQ
+          store: Redis
+          ops: a Redis instance
+          rate: 10k jobs/s
+          risk: jobs live in memory unless Redis persistence is on
+        - option: Amazon SQS
+          store: AWS
+          ops: IAM and a queue per job type
+          rate: near unlimited
+          risk: local development needs an emulator
+  - columns:
+      - card:
+          title: Recommended
+          children:
+            - text:
+                text: pg-boss. Postgres already runs here, volume is under 50 jobs per minute, and jobs commit in the same transaction as the data they belong to.
+      - card:
+          title: Revisit when
+          children:
+            - text:
+                text: Volume passes about 500 jobs per second, or jobs need to fan out to other services.
+  - choose:
+      prompt: Which queue should I build on?
+      options:
+        - { label: pg-boss on Postgres, value: pg-boss }
+        - { label: BullMQ on Redis, value: BullMQ }
+        - { label: Amazon SQS, value: Amazon SQS }
+      send: "Use {value} for background jobs. Go ahead with the plan for it."
+  - input:
+      prompt: Or name another option
+      placeholder: Temporal, we already run it
+      send: "For background jobs, consider this instead: {text}"

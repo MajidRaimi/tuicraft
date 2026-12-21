@@ -1,0 +1,46 @@
+title: Test watch
+description: Runs bun test in watch mode, streams its output, and summarizes the latest JUnit report into counts, per-test durations and a list of failures. Works with any runner that writes JUnit XML; change the stream command and keep the report path. Open it from the project root. Needs jq.
+sources:
+  run:
+    stream: mkdir -p .tuicraft && bun test --watch --reporter=junit --reporter-outfile=.tuicraft/junit.xml 2>&1
+    parse: lines
+    keep: 1000
+  report:
+    cmd: |
+      jq -R -s '
+        def count(pattern): [scan(pattern)] | length;
+        count("<testcase\\b") as $total
+        | (count("<failure\\b") + count("<error\\b")) as $failed
+        | count("<skipped\\b") as $skipped
+        | {
+            stats: [
+              {label: "Passed", value: ($total - $failed - $skipped), tone: "success"},
+              {label: "Failed", value: $failed, tone: (if $failed > 0 then "danger" else "neutral" end)},
+              {label: "Skipped", value: $skipped},
+              {label: "Total", value: $total}
+            ],
+            durations: [scan("<testcase\\b[^>]*\\btime=\"([0-9.]+)\"") | .[0] | tonumber * 1000 | round],
+            failures: [
+              scan("<testcase\\b([^>]*)>\\s*<(?:failure|error)\\b[^>]*\\bmessage=\"([^\"]*)\"")
+              | {
+                  test: (.[0] | capture("\\bname=\"(?<name>[^\"]*)\"").name),
+                  message: (.[1] | gsub("&#10;"; " ") | .[0:140])
+                }
+            ]
+          }' .tuicraft/junit.xml
+    every: 3s
+    parse: json
+layout:
+  - stats: { bind: report, path: stats }
+  - sparkline: { bind: report, path: durations, label: "Test durations in ms, in file order" }
+  - card:
+      title: Failures
+      children:
+        - table:
+            bind: report
+            path: failures
+            columns: [test, message]
+  - card:
+      title: Output
+      children:
+        - log: { bind: run, lines: 18 }
