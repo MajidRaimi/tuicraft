@@ -3,6 +3,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { findNode, focusOrder } from "../blocks/focus.ts";
 import { Layout } from "../blocks/layout.tsx";
 import { resolveTheme } from "../themes/registry.ts";
+import { Footer } from "./footer.tsx";
 import type { SidecarStore } from "./store.ts";
 import { TrustScreen } from "./trust-screen.tsx";
 import { usePaneWidth } from "./use-pane-width.ts";
@@ -102,11 +103,12 @@ export function SidecarApp({ store, send }: SidecarAppProps) {
           ) : null}
         </box>
       </scrollbox>
-      <box flexDirection="row" flexShrink={0}>
-        <text fg={statusColor}>{state.status?.text ?? ""}</text>
-        <box flexGrow={1} />
-        <text fg={tokens.textFaint}>tab focus · [ ] apps · ctrl+w close</text>
-      </box>
+      <Footer
+        status={state.status?.text ?? ""}
+        statusColor={statusColor}
+        width={terminal.width - 2}
+        tokens={tokens}
+      />
     </box>
   );
 }

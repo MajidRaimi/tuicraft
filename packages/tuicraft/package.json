@@ -1,6 +1,6 @@
 {
   "name": "tuicraft",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Build any live terminal app and open it next to your agent session",
   "license": "MIT",
   "type": "module",
