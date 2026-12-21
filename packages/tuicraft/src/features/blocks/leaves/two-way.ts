@@ -1,6 +1,12 @@
 import { useKeyboard } from "@opentui/react";
 import { useCallback, useRef, useState } from "react";
+import { agentText } from "../../../shared/agent-text.ts";
 import type { LeafProps } from "../../spec/schema.ts";
+import { fill } from "../resolve.ts";
+
+export function agentMessage(template: string, values: Record<string, string>): string {
+  return agentText(fill(template, values));
+}
 
 export interface Sent<T> {
   value: T;
@@ -19,8 +25,9 @@ export function useSendOnce<T>(send: (text: string) => void): SendOnce<T> {
     (value: T, text: string) => {
       if (locked.current) return;
       locked.current = true;
-      setSent({ value, text });
-      send(text);
+      const exact = agentText(text);
+      setSent({ value, text: exact });
+      send(exact);
     },
     [send],
   );

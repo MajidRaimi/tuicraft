@@ -82,5 +82,8 @@ exports[`checklist block moves, toggles and sends when focused 1`] = `
   [✓] Backfill refresh tokens for every active account in
       production
   [✓] Update the runbook
+sends: Checked: Backfill refresh tokens for every active
+account in production, Update the runbook. Still open: Write
+the session migration
 ↑↓ move · space toggle · enter send"
 `;

@@ -6,16 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/node_modules",
-      "!**/dist",
-      "!**/out",
-      "!**/.next",
-      "!spikes",
-      "!brand",
-      "!**/*.snap"
-    ]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/out", "!**/.next", "!brand", "!**/*.snap"]
   },
   "formatter": {
     "enabled": true,

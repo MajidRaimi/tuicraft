@@ -1,9 +1,8 @@
+import { agentText } from "../../shared/agent-text.ts";
 import { SETTLE_MS } from "./constants.ts";
 import type { Delivery, ExecResult, Wait } from "./types.ts";
 
-export function singleLine(text: string): string {
-  return text.replace(/\s*\n\s*/g, " ").trim();
-}
+export const singleLine = agentText;
 
 export function landed(screen: string, text: string): boolean {
   const probe = singleLine(text).slice(0, 24);

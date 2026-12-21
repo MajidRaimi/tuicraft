@@ -13,10 +13,10 @@ export const sidecarCommand: CommandRun = async (args) => {
     origin: { type: "string" },
   });
   const { runSidecar } = await import("../../sidecar/main.tsx");
-  await runSidecar({
+  const started = await runSidecar({
     key: required(values.key, "key"),
     adapter: required(values.adapter, "adapter"),
     origin: required(values.origin, "origin"),
   });
-  return -1;
+  return started ? -1 : 0;
 };

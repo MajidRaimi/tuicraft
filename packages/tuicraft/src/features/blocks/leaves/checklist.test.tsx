@@ -114,6 +114,19 @@ describe("checklist block", () => {
     expect(block.frame()).toContain("sent: Checked:");
   });
 
+  test("shows the exact cleaned text it sends for labels from bound data", async () => {
+    const send = mock((_text: string) => undefined);
+    const context = blockContext({ width: 80, focused: true, send });
+    const data = [{ label: "lint\recho INJECTED\u001b[31m", checked: true }];
+    const block = await renderBlock(
+      <Checklist props={{ send: "Done: {checked}" }} data={data} source={undefined} context={context} />,
+      { width: 80, tokens: context.theme.tokens },
+    );
+    expect(block.frame()).toContain("sends: Done: lint echo INJECTED");
+    await block.press("RETURN");
+    expect(send.mock.calls[0]?.[0]).toBe("Done: lint echo INJECTED");
+  });
+
   test("ignores keys when not focused", async () => {
     const send = mock((_text: string) => undefined);
     const context = blockContext({ width: 60, send });

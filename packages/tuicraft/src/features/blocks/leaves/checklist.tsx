@@ -1,8 +1,10 @@
 import { useKeyboard } from "@opentui/react";
 import { useReducer } from "react";
+import { agentText } from "../../../shared/agent-text.ts";
 import type { ThemeTokens } from "../../themes/types.ts";
 import { asList, fill, isRecord, placeholderText, truncate } from "../resolve.ts";
 import type { BlockContext, LeafBlock } from "../types.ts";
+import { MessagePreview } from "./prompt-card.tsx";
 
 export interface ChecklistItem {
   label: string;
@@ -63,6 +65,7 @@ const INITIAL_EDITS: ChecklistEdits = { overrides: {}, cursor: 0, sent: undefine
 export interface ChecklistState {
   items: ChecklistItem[];
   cursor: number;
+  message: string | undefined;
   sent: string | undefined;
 }
 
@@ -75,10 +78,10 @@ export function useChecklist(
   const items = baseItems.map((item) => ({ ...item, checked: edits.overrides[item.label] ?? item.checked }));
   const cursor = clampCursor(edits.cursor, items.length);
   const current = items[cursor];
+  const message = send ? agentText(checklistMessage(send, items)) : undefined;
 
   const submit = () => {
-    if (!send) return;
-    const message = checklistMessage(send, items);
+    if (message === undefined) return;
     context.actions.send(message);
     dispatch({ type: "sent", message });
   };
@@ -91,7 +94,7 @@ export function useChecklist(
     else if (key.name === "return") submit();
   });
 
-  return { items, cursor, sent: edits.sent };
+  return { items, cursor, message, sent: edits.sent };
 }
 
 interface RowProps {
@@ -127,7 +130,11 @@ function keyHint(send: string | undefined): string {
 
 export const Checklist: LeafBlock<"checklist"> = ({ props, data, source, context }) => {
   const { tokens } = context.theme;
-  const { items, cursor, sent } = useChecklist(asChecklistItems(props.items ?? data), props.send, context);
+  const { items, cursor, message, sent } = useChecklist(
+    asChecklistItems(props.items ?? data),
+    props.send,
+    context,
+  );
   const done = items.filter((item) => item.checked).length;
   return (
     <box flexDirection="column">
@@ -146,7 +153,12 @@ export const Checklist: LeafBlock<"checklist"> = ({ props, data, source, context
           tokens={tokens}
         />
       ))}
-      {sent ? <text fg={tokens.success}>{truncate(`sent: ${sent}`, context.width)}</text> : null}
+      {sent ? (
+        <text fg={tokens.success} wrapMode="word">
+          {`sent: ${sent}`}
+        </text>
+      ) : null}
+      {context.focused && message ? <MessagePreview text={message} tokens={tokens} /> : null}
       {context.focused ? (
         <text fg={tokens.textFaint}>{truncate(keyHint(props.send), context.width)}</text>
       ) : null}

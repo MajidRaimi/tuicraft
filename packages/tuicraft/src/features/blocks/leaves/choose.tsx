@@ -1,8 +1,8 @@
 import type { ThemeTokens } from "../../themes/types.ts";
-import { fill } from "../resolve.ts";
 import type { LeafBlock } from "../types.ts";
 import { OptionLine, type OptionLook, PromptCard, settledLook } from "./prompt-card.tsx";
 import {
+  agentMessage,
   bindAll,
   cursorKeys,
   type Sent,
@@ -33,9 +33,10 @@ export const Choose: LeafBlock<"choose"> = ({ props, context }) => {
   const cursor = useCursor(options.length);
   const { sent, sendOnce } = useSendOnce<number>(context.actions.send);
   const active = context.focused && !sent;
+  const option = options[cursor.index];
+  const message = option ? agentMessage(props.send, { value: option.value, label: option.label }) : "";
   const choose = () => {
-    const option = options[cursor.index];
-    if (option) sendOnce(cursor.index, fill(props.send, { value: option.value, label: option.label }));
+    if (option) sendOnce(cursor.index, message);
   };
   useBlockKeys(active, { ...cursorKeys(cursor), ...bindAll(SUBMIT_KEYS, choose) });
   return (
@@ -44,6 +45,7 @@ export const Choose: LeafBlock<"choose"> = ({ props, context }) => {
       tokens={tokens}
       active={active}
       sent={sent?.text}
+      preview={message}
       hint="↑↓ move · enter choose"
     >
       {options.map((option, index) => (

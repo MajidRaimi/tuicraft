@@ -80,7 +80,7 @@ function Leaf({ node, hub, context, focusedId }: BranchProps & { node: NodeOf<"l
   const Block = leafFor(node.type) as (input: LeafBlockProps<LeafType>) => ReactNode;
   const failure = sourceFailure(bind, source);
   return (
-    <box flexDirection="column">
+    <box flexDirection="column" width="100%">
       {failure ? (
         <text fg={context.theme.tokens.danger} wrapMode="word">
           {failure}
@@ -102,7 +102,7 @@ function Columns({ node, ...branch }: BranchProps & { node: NodeOf<"columns"> })
   const widths = stacked ? node.children.map(() => width) : splitWidth(width, node.children.length);
   const columns = node.children.map((child, index) => ({ child, width: widths[index] ?? width }));
   return (
-    <box flexDirection={stacked ? "column" : "row"} gap={stacked ? STACK_GAP : COLUMN_GAP}>
+    <box flexDirection={stacked ? "column" : "row"} gap={stacked ? STACK_GAP : COLUMN_GAP} width="100%">
       {columns.map((column) => (
         <box key={column.child.id} width={column.width} flexDirection="column">
           <Node node={column.child} {...branch} context={{ ...branch.context, width: column.width }} />
@@ -123,6 +123,7 @@ function Card({ node, ...branch }: BranchProps & { node: NodeOf<"card"> }) {
       titleColor={tokens.textMuted}
       paddingX={1}
       flexDirection="column"
+      width="100%"
       {...(node.title ? { title: ` ${truncate(node.title, inner - 2)} ` } : {})}
     >
       <Stack nodes={node.children} {...branch} context={{ ...branch.context, width: inner }} />
@@ -177,7 +178,7 @@ function Tabs({ node, ...branch }: BranchProps & { node: NodeOf<"tabs"> }) {
     visible: index === active,
   }));
   return (
-    <box flexDirection="column">
+    <box flexDirection="column" width="100%">
       <TabBar
         titles={node.tabs.map((tab) => tab.title)}
         active={active}
@@ -185,7 +186,7 @@ function Tabs({ node, ...branch }: BranchProps & { node: NodeOf<"tabs"> }) {
         tokens={branch.context.theme.tokens}
       />
       {panes.map((pane) => (
-        <box key={pane.key} visible={pane.visible} flexDirection="column" marginTop={1}>
+        <box key={pane.key} visible={pane.visible} flexDirection="column" marginTop={1} width="100%">
           <Stack
             nodes={pane.tab.children}
             {...branch}
@@ -214,7 +215,7 @@ function Node({ node, ...branch }: BranchProps & { node: BlockNode }) {
 
 function Stack({ nodes, ...branch }: BranchProps & { nodes: BlockNode[] }) {
   return (
-    <box flexDirection="column" gap={STACK_GAP}>
+    <box flexDirection="column" gap={STACK_GAP} width="100%">
       {nodes.map((node) => (
         <Node key={node.id} node={node} {...branch} />
       ))}

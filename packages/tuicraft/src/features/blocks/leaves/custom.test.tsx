@@ -1,12 +1,13 @@
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { act, useSyncExternalStore } from "react";
 import { blockContext, destroyRendered, renderBlock } from "../../../../test/block-harness.tsx";
 import type { BlockContext } from "../types.ts";
 import { Custom } from "./custom.tsx";
-import { preloadCustomBlock, resolveBlockPath } from "./custom-loader.ts";
+import { bundleCustomBlock, resolveBlockPath, stageCustomBundles } from "./custom-bundle.ts";
+import { preloadCustomBlock } from "./custom-loader.ts";
 
 const FIXTURES: Record<string, string> = {
   "lib/format.tsx": `
@@ -39,6 +40,7 @@ export default function Burndown({ data, props, theme, send }: {
   "broken.tsx": "export default function Broken( { return <text>; }\n",
   "number.ts": "export default 42;\n",
   "version.tsx": "export default function Version() { return <text>first</text>; }\n",
+  "deleted.tsx": "export default function Deleted() { return <text>approved</text>; }\n",
   "throws.tsx": `
 export default function Throws(): never {
   throw new Error("burndown exploded");
@@ -57,11 +59,15 @@ beforeAll(() => {
 });
 
 afterAll(() => rmSync(directory, { recursive: true, force: true }));
+
+async function approveBlock(path: string, revision: string): Promise<void> {
+  stageCustomBundles(revision, new Map([[path, await bundleCustomBlock(path)]]));
+}
+
 afterEach(destroyRendered);
 
-async function renderCustom(file: string, send = mock((_text: string) => undefined)) {
-  const path = join(directory, file);
-  const context = blockContext({ width: 60, send });
+async function renderCustomAt(path: string, revision: string, send = mock((_text: string) => undefined)) {
+  const context = { ...blockContext({ width: 60, send }), appRevision: revision };
   const block = await renderBlock(
     <Custom
       props={{ file: path, props: { title: "Sprint 4" } }}
@@ -72,10 +78,16 @@ async function renderCustom(file: string, send = mock((_text: string) => undefin
     { width: 60, tokens: context.theme.tokens },
   );
   await act(async () => {
-    await preloadCustomBlock(path, context.appRevision);
+    await preloadCustomBlock(path, revision);
   });
   await block.setup.renderOnce();
   return { block, send };
+}
+
+async function renderCustom(file: string) {
+  const path = join(directory, file);
+  await approveBlock(path, path);
+  return renderCustomAt(path, path);
 }
 
 function createCounter() {
@@ -150,6 +162,7 @@ describe("custom block", () => {
 
   test("hands the user block a stable send across host re-renders", async () => {
     const path = join(directory, "burndown.tsx");
+    await approveBlock(path, "test");
     await preloadCustomBlock(path, "test");
     const counter = createCounter();
     const sent: string[] = [];
@@ -170,13 +183,29 @@ describe("custom block", () => {
 
   test("keeps the approved code until the app is approved again", async () => {
     const path = join(directory, "version.tsx");
+    await approveBlock(path, "approval-1");
     const approved = await preloadCustomBlock(path, "approval-1");
     writeFileSync(path, "export default function Version() { return <text>second</text>; }\n");
     const unchanged = await preloadCustomBlock(path, "approval-1");
+    await approveBlock(path, "approval-2");
     const reapproved = await preloadCustomBlock(path, "approval-2");
     expect(unchanged).toBe(approved);
     expect(reapproved).not.toBe(approved);
     expect(reapproved.status).toBe("ready");
+  });
+
+  test("runs the approved bundle without building the file again", async () => {
+    const path = join(directory, "deleted.tsx");
+    await approveBlock(path, "deleted-approval");
+    unlinkSync(path);
+    const { block } = await renderCustomAt(path, "deleted-approval");
+    expect(block.frame()).toBe("approved");
+  });
+
+  test("refuses a block that was never approved", async () => {
+    const path = join(directory, "burndown.tsx");
+    const state = await preloadCustomBlock(path, "never-approved");
+    expect(state).toEqual({ status: "error", message: "this custom block was not part of the approved app" });
   });
 
   test("resolves relative paths against the working directory", () => {

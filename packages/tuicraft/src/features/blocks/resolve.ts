@@ -17,8 +17,20 @@ export function atPath(value: unknown, path: string | undefined): unknown {
   return current;
 }
 
+export const MAX_FILL_VALUE_LENGTH = 240;
+
+function boundedValue(value: string): string {
+  const characters = [...value];
+  return characters.length > MAX_FILL_VALUE_LENGTH
+    ? `${characters.slice(0, MAX_FILL_VALUE_LENGTH - 1).join("")}…`
+    : value;
+}
+
 export function fill(template: string, values: Record<string, string>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => {
+    const value = values[key];
+    return value === undefined ? match : boundedValue(value);
+  });
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {

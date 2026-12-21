@@ -55,6 +55,15 @@ describe("input block", () => {
     expect(block.frame()).toContain("✓ sent: Create branch release/2.4");
   });
 
+  test("shows the exact text it will send while typing", async () => {
+    const { block, send, type } = await renderInput(true);
+    expect(block.frame()).not.toContain("sends:");
+    await type("release/2.4");
+    expect(block.frame()).toContain("sends: Create branch release/2.4");
+    await block.press("RETURN");
+    expect(send).toHaveBeenCalledWith("Create branch release/2.4");
+  });
+
   test("does nothing when the input is empty or blank", async () => {
     const { block, send, type } = await renderInput(true);
     await block.press("RETURN");
