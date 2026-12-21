@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
 import type { ThemeTokens } from "../../themes/types.ts";
-import { fill } from "../resolve.ts";
 import type { LeafBlock } from "../types.ts";
 import { OptionLine, type OptionLook, PromptCard, settledLook } from "./prompt-card.tsx";
 import {
+  agentMessage,
   bindAll,
   cursorKeys,
   type Sent,
@@ -56,15 +56,19 @@ export const MultiSelect: LeafBlock<"multiselect"> = ({ props, context }) => {
   const { picked, toggle } = usePicks();
   const { sent, sendOnce } = useSendOnce<readonly number[]>(context.actions.send);
   const active = context.focused && !sent;
+  const chosen = options.flatMap((option, index) => (picked.has(index) ? [{ option, index }] : []));
+  const message = chosen.length
+    ? agentMessage(props.send, {
+        values: chosen.map(({ option }) => option.value).join(", "),
+        labels: chosen.map(({ option }) => option.label).join(", "),
+      })
+    : "";
   const submit = () => {
-    const chosen = options.flatMap((option, index) => (picked.has(index) ? [{ option, index }] : []));
-    if (chosen.length === 0) return;
-    const values = chosen.map(({ option }) => option.value).join(", ");
-    const labels = chosen.map(({ option }) => option.label).join(", ");
-    sendOnce(
-      chosen.map(({ index }) => index),
-      fill(props.send, { values, labels }),
-    );
+    if (chosen.length)
+      sendOnce(
+        chosen.map(({ index }) => index),
+        message,
+      );
   };
   useBlockKeys(active, {
     ...cursorKeys(cursor),
@@ -77,6 +81,7 @@ export const MultiSelect: LeafBlock<"multiselect"> = ({ props, context }) => {
       tokens={tokens}
       active={active}
       sent={sent?.text}
+      preview={message}
       hint="↑↓ move · space toggle · enter send"
     >
       {options.map((option, index) => (

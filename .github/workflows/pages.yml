@@ -6,6 +6,9 @@ on:
     paths:
       - "apps/web/**"
       - "docs/**"
+      - "brand/**"
+      - "packages/tuicraft/examples/**"
+      - "packages/tuicraft/src/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

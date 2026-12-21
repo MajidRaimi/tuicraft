@@ -118,6 +118,10 @@ async function run(): Promise<void> {
   const sidecar = sidecarPane(origin);
   if (!sidecar) throw new Error("no sidecar pane was opened");
   await waitUntil("sidecar shows the trust screen", () => capture(sidecar).includes('Allow "Auth rollout"?'));
+  tmux(["send-keys", "-t", sidecar, "y"]);
+  await Bun.sleep(300);
+  if (trustApproved()) throw new Error("a key pressed as the trust screen appeared approved the app");
+  await waitUntil("trust screen accepts keys", () => capture(sidecar).includes("Y allow and run"));
 
   tmux(["send-keys", "-t", sidecar, "y"]);
   await waitUntil("trust approval was stored", trustApproved);

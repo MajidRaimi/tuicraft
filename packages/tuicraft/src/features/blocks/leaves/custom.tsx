@@ -1,7 +1,8 @@
 import { Component, type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import type { ThemeTokens } from "../../themes/types.ts";
 import type { LeafBlock } from "../types.ts";
-import { describeError, resolveBlockPath, useCustomBlock } from "./custom-loader.ts";
+import { resolveBlockPath } from "./custom-bundle.ts";
+import { describeError, useCustomBlock } from "./custom-loader.ts";
 
 interface FailureProps {
   file: string;

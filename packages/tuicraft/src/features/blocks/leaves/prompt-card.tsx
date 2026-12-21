@@ -6,23 +6,41 @@ interface PromptCardProps {
   tokens: ThemeTokens;
   active: boolean;
   sent: string | undefined;
+  preview?: string | undefined;
   hint: string;
   children: ReactNode;
 }
 
-function Footer({ tokens, active, sent, hint }: Omit<PromptCardProps, "prompt" | "children">) {
+type FooterProps = Omit<PromptCardProps, "prompt" | "children">;
+
+export function MessagePreview({ text, tokens }: { text: string; tokens: ThemeTokens }) {
+  return (
+    <text fg={tokens.textFaint} wrapMode="word">
+      {"sends: "}
+      <span fg={tokens.text}>{text}</span>
+    </text>
+  );
+}
+
+function Footer({ tokens, active, sent, preview, hint }: FooterProps) {
   if (sent !== undefined) {
     return (
-      <text fg={tokens.success}>
+      <text fg={tokens.success} wrapMode="word">
         {"✓ sent: "}
         <span fg={tokens.textMuted}>{sent}</span>
       </text>
     );
   }
-  return active ? <text fg={tokens.textFaint}>{hint}</text> : null;
+  if (!active) return null;
+  return (
+    <>
+      {preview ? <MessagePreview text={preview} tokens={tokens} /> : null}
+      <text fg={tokens.textFaint}>{hint}</text>
+    </>
+  );
 }
 
-export function PromptCard({ prompt, tokens, active, sent, hint, children }: PromptCardProps) {
+export function PromptCard({ prompt, tokens, active, sent, preview, hint, children }: PromptCardProps) {
   return (
     <box
       flexDirection="column"
@@ -30,12 +48,13 @@ export function PromptCard({ prompt, tokens, active, sent, hint, children }: Pro
       borderStyle="rounded"
       borderColor={active ? tokens.accent : tokens.border}
       paddingX={1}
+      width="100%"
     >
       <text fg={tokens.textStrong}>
         <strong>{prompt}</strong>
       </text>
       {children}
-      <Footer tokens={tokens} active={active} sent={sent} hint={hint} />
+      <Footer tokens={tokens} active={active} sent={sent} preview={preview} hint={hint} />
     </box>
   );
 }

@@ -1,4 +1,5 @@
 import { appendFileSync } from "node:fs";
+import { agentText } from "../../shared/agent-text.ts";
 import { actionLogPath } from "../../shared/paths.ts";
 import type { Delivery, PaneAdapter } from "../adapters/types.ts";
 
@@ -13,8 +14,9 @@ export async function deliver(
   adapter: PaneAdapter,
   origin: string,
   app: string,
-  text: string,
+  rawText: string,
 ): Promise<ActionRecord> {
+  const text = agentText(rawText);
   let delivery: Delivery;
   try {
     delivery = await adapter.sendText(origin, text);

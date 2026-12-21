@@ -1,5 +1,6 @@
 import { createCliRenderer } from "@opentui/core";
 import { createRoot } from "@opentui/react";
+import { agentText } from "../../shared/agent-text.ts";
 import { exec } from "../../shared/exec.ts";
 import { socketPath } from "../../shared/paths.ts";
 import { adapterByName } from "../adapters/detect.ts";
@@ -14,16 +15,18 @@ export interface SidecarOptions {
   origin: string;
 }
 
-export async function runSidecar({ key, adapter: adapterName, origin }: SidecarOptions): Promise<void> {
+export async function runSidecar({ key, adapter: adapterName, origin }: SidecarOptions): Promise<boolean> {
   const adapter = adapterByName(adapterName, exec);
   if (!adapter) throw new Error(`unknown adapter "${adapterName}"`);
   const store = createSidecarStore();
-  const server = listen(socketPath(key), store);
+  const server = await listen(socketPath(key), store);
+  if (!server) return false;
   const renderer = await createCliRenderer({ exitOnCtrlC: true });
 
-  const send = (app: string, text: string) => {
-    store.setStatus({ text: `sending: ${text}`, tone: "info" });
-    void deliver(adapter, origin, app, text).then((record) => {
+  const send = (app: string, rawText: string) => {
+    store.setStatus({ text: `sending: ${agentText(rawText)}`, tone: "info" });
+    void deliver(adapter, origin, app, rawText).then((record) => {
+      const { text } = record;
       const { sent, confirmed } = record.delivery;
       store.setStatus(
         confirmed
@@ -40,4 +43,5 @@ export async function runSidecar({ key, adapter: adapterName, origin }: SidecarO
     server.close();
   });
   createRoot(renderer).render(<SidecarApp store={store} send={send} />);
+  return true;
 }

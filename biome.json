@@ -12,7 +12,6 @@
       "!**/dist",
       "!**/out",
       "!**/.next",
-      "!spikes",
       "!brand",
       "!**/*.snap"
     ]
@@ -38,7 +37,9 @@
         "noConsole": {
           "level": "error",
           "options": {
-            "allow": ["error"]
+            "allow": [
+              "error"
+            ]
           }
         }
       },

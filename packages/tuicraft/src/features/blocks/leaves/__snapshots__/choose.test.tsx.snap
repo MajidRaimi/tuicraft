@@ -6,6 +6,7 @@ exports[`choose block renders at 40 columns in light 1`] = `
 │ ❯ Postgres                           │
 │   SQLite (local only)                │
 │   MySQL                              │
+│ sends: Use Postgres for the store    │
 │ ↑↓ move · enter choose               │
 ╰──────────────────────────────────────╯
 --- colours ---
@@ -14,8 +15,9 @@ exports[`choose block renders at 40 columns in light 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────╯""
 `;
 
 exports[`choose block renders at 80 columns in light 1`] = `
@@ -24,6 +26,7 @@ exports[`choose block renders at 80 columns in light 1`] = `
 │ ❯ Postgres                                                                   │
 │   SQLite (local only)                                                        │
 │   MySQL                                                                      │
+│ sends: Use Postgres for the store                                            │
 │ ↑↓ move · enter choose                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 --- colours ---
@@ -32,8 +35,9 @@ exports[`choose block renders at 80 columns in light 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
 `;
 
 exports[`choose block renders at 120 columns in light 1`] = `
@@ -42,6 +46,7 @@ exports[`choose block renders at 120 columns in light 1`] = `
 │ ❯ Postgres                                                                                                           │
 │   SQLite (local only)                                                                                                │
 │   MySQL                                                                                                              │
+│ sends: Use Postgres for the store                                                                                    │
 │ ↑↓ move · enter choose                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 --- colours ---
@@ -50,8 +55,9 @@ exports[`choose block renders at 120 columns in light 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
 `;
 
 exports[`choose block renders at 40 columns in dark 1`] = `
@@ -60,6 +66,7 @@ exports[`choose block renders at 40 columns in dark 1`] = `
 │ ❯ Postgres                           │
 │   SQLite (local only)                │
 │   MySQL                              │
+│ sends: Use Postgres for the store    │
 │ ↑↓ move · enter choose               │
 ╰──────────────────────────────────────╯
 --- colours ---
@@ -68,8 +75,9 @@ exports[`choose block renders at 40 columns in dark 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────╯""
 `;
 
 exports[`choose block renders at 80 columns in dark 1`] = `
@@ -78,6 +86,7 @@ exports[`choose block renders at 80 columns in dark 1`] = `
 │ ❯ Postgres                                                                   │
 │   SQLite (local only)                                                        │
 │   MySQL                                                                      │
+│ sends: Use Postgres for the store                                            │
 │ ↑↓ move · enter choose                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 --- colours ---
@@ -86,8 +95,9 @@ exports[`choose block renders at 80 columns in dark 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────────────────────────────────────────────╯""
 `;
 
 exports[`choose block renders at 120 columns in dark 1`] = `
@@ -96,6 +106,7 @@ exports[`choose block renders at 120 columns in dark 1`] = `
 │ ❯ Postgres                                                                                                           │
 │   SQLite (local only)                                                                                                │
 │   MySQL                                                                                                              │
+│ sends: Use Postgres for the store                                                                                    │
 │ ↑↓ move · enter choose                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 --- colours ---
@@ -104,6 +115,7 @@ exports[`choose block renders at 120 columns in dark 1`] = `
 2: accent "│" accent "❯" accent "Postgres" accent "│"
 3: accent "│" text "SQLite (local only)" accent "│"
 4: accent "│" text "MySQL" accent "│"
-5: accent "│" textFaint "↑↓ move · enter choose" accent "│"
-6: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
+5: accent "│" textFaint "sends:" text "Use Postgres for the store" accent "│"
+6: accent "│" textFaint "↑↓ move · enter choose" accent "│"
+7: accent "╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯""
 `;
