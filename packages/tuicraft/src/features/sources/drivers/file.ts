@@ -32,13 +32,18 @@ export const fileDriver: SourceDriver<FileSourceSpec> = (spec, context) => {
   const path = resolve(context.cwd, spec.file);
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let lastFailure: string | undefined;
 
   const read = async () => {
     try {
       const value = decode(await readFile(path, "utf8"), spec.parse);
+      lastFailure = undefined;
       if (!stopped) context.emit(value);
     } catch (error) {
-      if (!stopped) context.fail(describeReadError(error, spec.file));
+      const message = describeReadError(error, spec.file);
+      if (stopped || message === lastFailure) return;
+      lastFailure = message;
+      context.fail(message);
     }
   };
 
