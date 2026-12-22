@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["bun"],
+    "jsx": "react-jsx",
+    "plugins": []
+  },
+  "include": ["./**/*.ts"],
+  "exclude": ["capture/fixtures"]
+}

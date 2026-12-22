@@ -32,7 +32,7 @@ No. tuicraft itself makes no network calls. Network traffic only comes from `htt
 
 ## Which agents does it work with?
 
-Claude Code, OpenCode and Pi are tested end to end: each opened a plan, received the approval typed into its prompt, and did the work. Claude Code and Pi also ticked the plan steps live; OpenCode did not. Other agents the skills CLI supports (Codex, Gemini CLI, Cursor, Amp and more) should work, because tuicraft is driven by shell commands and answers are typed into the agent's pane like keyboard input, but they are not yet tested. See [Agents](./agents.md).
+Claude Code, OpenCode and Pi are tested end to end: each opened a plan, received the approval typed into its prompt, and did the work. Claude Code and Pi ticked the plan steps live; OpenCode ticked them in one of two runs. Other agents the skills CLI supports (Codex, Gemini CLI, Cursor, Amp and more) should work, because tuicraft is driven by shell commands and answers are typed into the agent's pane like keyboard input, but they are not yet tested. See [Agents](./agents.md).
 
 ## Can I write apps by hand?
 

@@ -15,8 +15,10 @@ Tested end to end on 2026-12-22 with tuicraft 0.1.0 from npm and the skill insta
 | Agent                         | Opened plan and approve block | Received the approval | Ticked plan steps with `tuicraft push` |
 | ----------------------------- | ----------------------------- | --------------------- | -------------------------------------- |
 | Claude Code                   | Yes                           | Yes                   | Yes, live as it worked                 |
-| OpenCode                      | Yes                           | Yes                   | No, the steps were not updated         |
+| OpenCode                      | Yes                           | Yes                   | In one of two runs                     |
 | Pi ([pi.dev](https://pi.dev)) | Yes                           | Yes                   | Yes, live as it worked                 |
+
+OpenCode skipped the step updates in its first run and ticked every step in the recorded run. Ticking is up to the agent, so treat it as likely rather than guaranteed.
 
 ## Other agents
 

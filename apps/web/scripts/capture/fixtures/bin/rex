@@ -1,0 +1,26 @@
+#!/bin/sh
+args="$*"
+case "$args" in
+  "ls --json")
+    echo '{"sessions":[{"session_id":"s1","label":"storefront"},{"session_id":"s2","label":"billing-api"},{"session_id":"s3","label":"docs-site"}]}'
+    ;;
+  "window ls -s s1 --json")
+    echo '{"windows":[{"window_id":"w1","label":"checkout redesign","layers":[{"blocks":[{"block_id":"b1","label":"claude"},{"block_id":"b2","label":"dev server"}]}]},{"window_id":"w2","label":"flaky e2e","layers":[{"blocks":[{"block_id":"b3","label":"codex"}]}]}]}'
+    ;;
+  "window ls -s s2 --json")
+    echo '{"windows":[{"window_id":"w3","label":"invoice export","layers":[{"blocks":[{"block_id":"b4","label":"claude"}]}]},{"window_id":"w4","label":"stripe webhooks","layers":[{"blocks":[{"block_id":"b5","label":"claude"}]}]}]}'
+    ;;
+  "window ls -s s3 --json")
+    echo '{"windows":[{"window_id":"w5","label":"api reference","layers":[{"blocks":[{"block_id":"b6","label":"codex"}]}]}]}'
+    ;;
+  *"-b b1 program_status"*) echo '{"records":[{"state":"working","app":"claude","msg":"editing CartSummary.tsx","updated_at":"2026-12-22T09:14:00Z"}]}' ;;
+  *"-b b2 program_status"*) echo '{"records":[{"state":"idle","app":"bun","updated_at":"2026-12-22T09:02:00Z"}]}' ;;
+  *"-b b3 program_status"*) echo '{"records":[{"state":"blocked","app":"codex","msg":"asks to rerun the suite with tracing","updated_at":"2026-12-22T09:12:00Z"}]}' ;;
+  *"-b b4 program_status"*) echo '{"records":[{"state":"done","app":"claude","msg":"CSV export merged","updated_at":"2026-12-22T08:40:00Z"}]}' ;;
+  *"-b b5 program_status"*) echo '{"records":[{"state":"error","app":"claude","msg":"signature check fails in staging","updated_at":"2026-12-22T09:10:00Z"}]}' ;;
+  *"-b b6 program_status"*) echo '{"records":[{"state":"working","app":"codex","msg":"writing the pagination page","updated_at":"2026-12-22T09:13:00Z"}]}' ;;
+  *)
+    echo "rex stub: unsupported call: $args" >&2
+    exit 1
+    ;;
+esac

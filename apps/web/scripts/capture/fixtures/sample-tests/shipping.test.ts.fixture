@@ -1,0 +1,26 @@
+import { describe, expect, test } from "bun:test";
+
+const shipping = (grams: number, country: string) => {
+  if (country === "SA") return grams > 2000 ? 3500 : 2000;
+  return grams > 2000 ? 6000 : 4200;
+};
+
+describe("shipping", () => {
+  test("domestic light parcel", () => {
+    expect(shipping(800, "SA")).toBe(2000);
+  });
+  test("domestic heavy parcel", async () => {
+    await Bun.sleep(120);
+    expect(shipping(2600, "SA")).toBe(3500);
+  });
+  test("international heavy parcel", () => {
+    expect(shipping(2600, "DE")).toBe(5800);
+  });
+  test("international light parcel", async () => {
+    await Bun.sleep(65);
+    expect(shipping(500, "DE")).toBe(4200);
+  });
+  test.skip("express rates", () => {
+    expect(shipping(500, "AE")).toBe(0);
+  });
+});

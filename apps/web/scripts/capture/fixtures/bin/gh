@@ -1,0 +1,52 @@
+#!/bin/sh
+args="$*"
+case "$args" in
+  *"pr view --json number,title,author"*)
+    echo "#214 Rate limit the public API by client key by lena-park"
+    ;;
+  *"pr view --json additions"*)
+    echo '[{"label":"Files","value":6},{"label":"Added","value":184,"tone":"success"},{"label":"Removed","value":37,"tone":"danger"},{"label":"Review","value":"review_required","tone":"neutral"},{"label":"Draft","value":"no"}]'
+    ;;
+  *"pr checks"*)
+    echo '[{"name":"typecheck","state":"SUCCESS","workflow":"CI"},{"name":"unit tests","state":"SUCCESS","workflow":"CI"},{"name":"integration tests","state":"IN_PROGRESS","workflow":"CI"},{"name":"lint","state":"SUCCESS","workflow":"CI"},{"name":"preview deploy","state":"PENDING","workflow":"Preview"}]'
+    ;;
+  *"pr view --json files"*)
+    echo '[{"path":"src/api/middleware/rate-limit.ts","added":96,"removed":0},{"path":"src/api/middleware/rate-limit.test.ts","added":58,"removed":0},{"path":"src/api/server.ts","added":9,"removed":3},{"path":"src/config/limits.ts","added":14,"removed":0},{"path":"src/api/routes/public.ts","added":5,"removed":32},{"path":"CHANGELOG.md","added":2,"removed":2}]'
+    ;;
+  *"pr diff"*)
+    cat <<'DIFF'
+diff --git a/src/api/server.ts b/src/api/server.ts
+index 4f1c2a9..b7d03e1 100644
+--- a/src/api/server.ts
++++ b/src/api/server.ts
+@@ -12,9 +12,15 @@ import { publicRoutes } from "./routes/public";
+ import { logger } from "../shared/logger";
++import { rateLimit } from "./middleware/rate-limit";
++import { limits } from "../config/limits";
+ 
+ export function createServer(): Server {
+   const app = new Server({ logger });
+-  app.use(publicRoutes);
++  app.use(
++    rateLimit({ window: limits.window, max: limits.perKey, key: (req) => req.apiKey }),
++  );
++  app.use(publicRoutes);
+   return app;
+ }
+diff --git a/src/config/limits.ts b/src/config/limits.ts
+new file mode 100644
+--- /dev/null
++++ b/src/config/limits.ts
+@@ -0,0 +1,5 @@
++export const limits = {
++  window: 60_000,
++  perKey: 600,
++  burst: 50,
++};
+DIFF
+    ;;
+  *)
+    echo "gh stub: unsupported call: $args" >&2
+    exit 1
+    ;;
+esac
