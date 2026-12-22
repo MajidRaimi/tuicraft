@@ -1,7 +1,7 @@
 ---
 title: FAQ
 description: Short answers about installing, terminals, privacy, writing apps and controlling the agent.
-order: 12
+order: 13
 ---
 
 # FAQ
@@ -10,9 +10,13 @@ order: 12
 
 Yes. `bunx tuicraft` runs it without installing, and `bun add -g tuicraft` puts it on your `PATH`. Both need Bun 1.3 or later. See [Getting started](./getting-started.md#install-the-cli).
 
+## How do I install the skill?
+
+Run `npx skills add MajidRaimi/tuicraft`. The open skills CLI installs it for your agents (`-a <agent>` to pick them, `-g` to install globally instead of into the project). OpenCode and Pi read it from `.agents/skills`. In Claude Code you can install the plugin instead: `/plugin marketplace add MajidRaimi/tuicraft`, then `/plugin install tuicraft@tuicraft`. See [Getting started](./getting-started.md#install-the-skill).
+
 ## Which terminals work?
 
-Rex and tmux work today. WezTerm, Kitty and Zellij are in progress. See [Terminals](./terminals.md).
+Rex and tmux work today. WezTerm, Kitty and Zellij are in beta. See [Terminals](./terminals.md).
 
 ## I am not in tmux or Rex. Can I still use it?
 
@@ -28,7 +32,7 @@ No. tuicraft itself makes no network calls. Network traffic only comes from `htt
 
 ## Which agents does it work with?
 
-Anything that runs in a terminal pane. Answers are typed into the agent's pane like keyboard input, so Claude Code, Codex, other coding agents and plain shells all receive them. The skill installs as a Claude Code plugin, and the same skill folder works in other harnesses that read Agent Skills.
+Claude Code, OpenCode and Pi are tested end to end: each opened a plan, received the approval typed into its prompt, and did the work. Claude Code and Pi also ticked the plan steps live; OpenCode did not. Other agents the skills CLI supports (Codex, Gemini CLI, Cursor, Amp and more) should work, because tuicraft is driven by shell commands and answers are typed into the agent's pane like keyboard input, but they are not yet tested. See [Agents](./agents.md).
 
 ## Can I write apps by hand?
 
@@ -36,7 +40,7 @@ Yes. An app is a YAML or JSON file. Run `tuicraft new <name>` for a starter in `
 
 ## How do I stop the agent from opening apps on its own?
 
-Set `TUICRAFT_TRIGGER=on-request` in your shell profile or in Claude Code's `settings.json` under `env`. The agent then opens apps only when you ask. See [Two-way](./two-way.md#only-open-on-request).
+Set `TUICRAFT_TRIGGER=on-request` in the agent's environment. Your shell profile works for every agent; Claude Code can also take it from `settings.json` under `env`. The agent then opens apps only when you ask. See [Two-way](./two-way.md#only-open-on-request).
 
 ## Why does an app ask for approval every time the agent changes it?
 

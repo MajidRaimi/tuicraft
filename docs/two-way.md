@@ -1,12 +1,12 @@
 ---
 title: Two-way
 description: How approve, choose, multiselect, input and checklist send your answer back to the agent, and how to control when the agent opens apps.
-order: 8
+order: 9
 ---
 
 # Two-way
 
-Some blocks are questions. When you answer one in the sidecar, tuicraft types a message into the agent's pane and presses Enter. The agent receives it as if you had typed it yourself, so it works with any agent that reads its terminal: Claude Code, Codex, a shell, anything.
+Some blocks are questions. When you answer one in the sidecar, tuicraft types a message into the agent's pane and presses Enter. The agent receives it as if you had typed it yourself, so it works with any agent that accepts typed input in its terminal, and with a plain shell. Claude Code, OpenCode and Pi are tested; see [Agents](./agents.md).
 
 ## The blocks
 
@@ -84,7 +84,7 @@ By default the agent opens apps when they help: plans for multi-step work, long 
 export TUICRAFT_TRIGGER=on-request
 ```
 
-The skill reads this variable before opening anything; the CLI itself does not. Put it in your shell profile, or in Claude Code's `settings.json`:
+The skill reads this variable before opening anything; the CLI itself does not. Put it in your shell profile, which works for every agent started from that shell. Claude Code can also take it from the `env` section of its `settings.json`:
 
 ```json
 {

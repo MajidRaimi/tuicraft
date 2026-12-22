@@ -1,7 +1,7 @@
 ---
 title: How it works
 description: The CLI, the sidecar pane, sources, blocks, and how an answer travels back to the agent.
-order: 2
+order: 3
 ---
 
 # How it works
