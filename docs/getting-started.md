@@ -30,22 +30,20 @@ The plugin adds the `tuicraft` skill. Other agents that read Agent Skills can us
 
 ## Install the CLI
 
-The CLI is coming soon to npm. Once it is published, run it with:
+The CLI is on npm and needs [Bun](https://bun.sh) 1.3 or later. Run it without installing:
 
 ```bash
 bunx tuicraft --version
 ```
 
-Until then, run it from a clone:
+Or install it so `tuicraft` is on your `PATH`:
 
 ```bash
-git clone https://github.com/MajidRaimi/tuicraft
-cd tuicraft
-bun install
-bun packages/tuicraft/src/cli.ts --version
+bun add -g tuicraft
+tuicraft --version
 ```
 
-The examples on this site use `tuicraft` as the command. Substitute `bunx tuicraft` or the path above.
+The examples on this site use `tuicraft` as the command. Substitute `bunx tuicraft` if you did not install it.
 
 ## Check your setup
 

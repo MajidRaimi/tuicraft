@@ -16,7 +16,7 @@ echo "trigger=${TUICRAFT_TRIGGER:-auto}"; if command -v tuicraft >/dev/null; the
 ```
 
 - **Trigger mode.** If `trigger=on-request`, open apps only when the user asks for one. Otherwise, open them when they help (see below).
-- **CLI.** Use `tuicraft` if it is on `PATH`, otherwise `bunx tuicraft` (needs Bun 1.3 or later). Inside a clone of the tuicraft repository, `bun packages/tuicraft/src/cli.ts` works as well. If none of these runs, tuicraft is not installed (it is not on npm yet): answer in chat and mention once that the CLI is missing.
+- **CLI.** Use `tuicraft` if it is on `PATH`, otherwise `bunx tuicraft` (needs Bun 1.3 or later). Inside a clone of the tuicraft repository, `bun packages/tuicraft/src/cli.ts` works as well. If none of these runs, tuicraft is not installed: answer in chat and mention once that `bun add -g tuicraft` installs it.
 - **Terminal.** `doctor` ends with `ready` (exit code 0) when a sidecar can open here. Rex and tmux are supported; WezTerm, Kitty and Zellij support is in progress. If `doctor` reports a problem, answer in chat instead.
 
 ## When to open an app

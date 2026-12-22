@@ -30,7 +30,7 @@ On Claude Code 2.1.275 or later, one line does both: `/plugin install tuicraft -
 bunx tuicraft --version
 ```
 
-The package is coming soon to npm. Until then, run it from a clone: `bun packages/tuicraft/src/cli.ts`.
+Or install it globally with `bun add -g tuicraft` so `tuicraft` is on your `PATH`.
 
 ## Quick start
 
