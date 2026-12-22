@@ -23,7 +23,7 @@ An app is a YAML or JSON document. tuicraft validates it before anything opens; 
 
 | Key           | Type   | Required | Notes                                                                                            |
 | ------------- | ------ | -------- | ------------------------------------------------------------------------------------------------ |
-| `title`       | string | yes      | Shown in the sidecar's tab bar and on the trust screen.                                          |
+| `title`       | string | yes      | Names the app on the trust screen and in CLI output. For a title in the pane, add a `heading`.   |
 | `description` | string | no       | One sentence on what the app is for.                                                             |
 | `theme`       | string | no       | A theme id such as `tokyo-night`. Unknown ids fall back to `neutral`. See [Themes](./themes.md). |
 | `sources`     | map    | no       | Source name to source. Names start with a letter and use letters, digits, `-` and `_`.           |

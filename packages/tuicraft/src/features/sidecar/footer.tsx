@@ -1,7 +1,8 @@
 import { cellWidth, clipCells } from "../blocks/grid/width.ts";
 import type { ThemeTokens } from "../themes/types.ts";
 
-export const FOOTER_HINT = "tab focus · [ ] apps · ctrl+w close";
+export const KEY_HINT = "tab focus · ctrl+w close";
+export const SWITCH_HINT = "[ ] apps";
 
 const GAP = 2;
 
@@ -10,23 +11,29 @@ export interface FooterLayout {
   hint: string;
 }
 
-export function footerLayout(status: string, width: number): FooterLayout {
+export function footerHint(count: number, active: number): string {
+  if (count < 2) return KEY_HINT;
+  return `${active + 1}/${count} ${SWITCH_HINT} · ${KEY_HINT}`;
+}
+
+export function footerLayout(status: string, hint: string, width: number): FooterLayout {
   const usable = Math.max(0, width);
-  if (!status) return { status: "", hint: clipCells(FOOTER_HINT, usable) };
-  const withHint = usable - cellWidth(FOOTER_HINT) - GAP;
-  if (cellWidth(status) <= withHint) return { status, hint: FOOTER_HINT };
+  if (!status) return { status: "", hint: clipCells(hint, usable) };
+  const withHint = usable - cellWidth(hint) - GAP;
+  if (cellWidth(status) <= withHint) return { status, hint };
   return { status: clipCells(status, usable), hint: "" };
 }
 
 interface FooterProps {
   status: string;
   statusColor: string;
+  hint: string;
   width: number;
   tokens: ThemeTokens;
 }
 
-export function Footer({ status, statusColor, width, tokens }: FooterProps) {
-  const layout = footerLayout(status, width);
+export function Footer({ status, statusColor, hint, width, tokens }: FooterProps) {
+  const layout = footerLayout(status, hint, width);
   return (
     <box flexDirection="row" flexShrink={0}>
       <text fg={statusColor}>{layout.status}</text>

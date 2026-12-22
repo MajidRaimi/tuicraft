@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { SidecarApp } from "../../src/features/sidecar/app.tsx";
+import { footerHint } from "../../src/features/sidecar/footer.tsx";
 import { createSidecarStore, type SidecarStore, TRUST_ARM_MS } from "../../src/features/sidecar/store.ts";
 import { parseApp } from "../../src/features/spec/parse.ts";
 import { resolveTheme } from "../../src/features/themes/registry.ts";
@@ -99,15 +100,23 @@ describe("sidecar layout", () => {
     });
   }
 
-  test("the header shows the mark and app tabs without the theme label", async () => {
+  test("the app starts on the first row with no header above it", async () => {
     const { view, store } = await renderSidecar(80);
-    const header =
-      view
-        .frame()
-        .split("\n")
-        .find((line) => line.includes("tuicraft")) ?? "";
+    await view.settle(() => view.frame().includes("Phase 2"));
+    const frame = view.frame();
     store.stopAll();
-    expect(header.trim()).toBe("tuicraft [1 Rollout]");
+    expect(frame.split("\n")[0]?.trim()).toBe("Phase 2");
+    expect(frame).not.toContain("tuicraft");
+    expect(frame).not.toContain("[ ] apps");
+  });
+
+  test("the footer shows the position and switch keys once a second app opens", async () => {
+    const { view, store } = await renderSidecar(80);
+    await store.open("notes", rolloutApp({ title: "Notes" }), tempDir("app-layout-second"));
+    await view.rerender();
+    const footer = view.frame().trimEnd().split("\n").at(-1) ?? "";
+    store.stopAll();
+    expect(footer.trim()).toBe(footerHint(2, 1));
   });
 
   test("the trust screen ignores y until it unlocks, then approves", async () => {

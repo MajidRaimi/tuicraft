@@ -11,7 +11,7 @@ An app is a YAML (or JSON) file with a title, named **sources** of live data, an
 ```text
  agent pane                         sidecar pane
 +-----------------------------+    +--------------------------+
-| > tuicraft open plan        |    | tuicraft [1 Auth rollout] |
+| > tuicraft open plan        |    | Auth rollout              |
 | opened "Auth rollout"       |    |  ├─ ✓ Read the auth flow  |
 |                             |    |  ├─ ⠋ Add the provider    |
 | > Approved phase 2, go ahead|<---|  ╰─ ○ Migrate sessions    |
@@ -25,7 +25,7 @@ An app is a YAML (or JSON) file with a title, named **sources** of live data, an
 
 **Session.** tuicraft works out which pane the agent runs in from the terminal's environment (`REX_BLOCK` in Rex, `TMUX_PANE` in tmux). That pane is the _origin_: answers are typed there. Each origin pane gets its own sidecar and its own socket.
 
-**Sidecar.** The first `open` or `show` in a session splits the origin pane to the right (about 42 percent of the width) without moving focus, and starts the sidecar process there. Later commands reuse it. The sidecar holds every open app as a tab. Opening an app with a name that is already open replaces that tab and restarts its sources.
+**Sidecar.** The first `open` or `show` in a session splits the origin pane to the right (about 42 percent of the width) without moving focus, and starts the sidecar process there. Later commands reuse it. The sidecar holds every open app as a tab and gives the whole pane to the active one. With more than one app open, the footer shows which one you are on, and `[` and `]` switch between them. Opening an app with a name that is already open replaces that tab and restarts its sources.
 
 **Sources.** Each source is a live value: a command run on a timer (`cmd`), a value the agent pushes (`push`), a file that is watched (`file`), a URL that is polled (`http`), or the lines of a long-running command (`stream`). See [Sources](./sources.md).
 

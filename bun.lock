@@ -14,7 +14,7 @@
     },
     "apps/web": {
       "name": "web",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@tabler/icons-react": "3.61.0",
         "gray-matter": "4.0.3",
@@ -42,7 +42,7 @@
     },
     "packages/tuicraft": {
       "name": "tuicraft",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "bin": {
         "tuicraft": "dist/cli.js",
       },

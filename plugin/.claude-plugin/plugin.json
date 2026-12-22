@@ -1,6 +1,6 @@
 {
   "name": "tuicraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Teaches your agent to open live terminal apps next to its session: plans it ticks off as it works, dashboards, walkthroughs, and decisions you answer from a sidecar pane.",
   "author": {
     "name": "Majid Al-Raimi",
