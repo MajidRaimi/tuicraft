@@ -1,5 +1,6 @@
 import type { ColorMode } from "../../src/shared/terminal/types";
-import { pressKey, typeLine } from "./tmux";
+import { TRUST_MARKERS } from "../frames/terminal-text";
+import { plainPane, pressKey, waitUntil } from "./tmux";
 
 export interface Panes {
   agent: string;
@@ -10,7 +11,9 @@ export interface Step {
   caption: string;
   settle: number;
   hold: number;
-  action?: (panes: Panes) => void;
+  trust?: boolean | undefined;
+  expect?: string | undefined;
+  action?: ((panes: Panes) => void | Promise<void>) | undefined;
 }
 
 export interface Workspace {
@@ -36,42 +39,16 @@ export interface Scenario {
   steps: Step[];
 }
 
-const approveTrust = ({ sidecar }: Panes) => pressKey(sidecar, "y");
+const TRUST_CLEARED_TIMEOUT_MS = 10_000;
 
-const PUSHED_STEPS = JSON.stringify([
-  { title: "Read the current auth flow", status: "done" },
-  { title: "Add the OAuth provider", status: "done" },
-  { title: "Migrate existing sessions", status: "active" },
-]);
-
-export function heroSteps(): Step[] {
-  return [
-    {
-      caption: "The agent runs tuicraft open. The sidecar lists what the app will run and asks once.",
-      settle: 900,
-      hold: 3200,
-    },
-    {
-      caption: "You press Y. Sources start: the clock runs date every second.",
-      settle: 1600,
-      hold: 1300,
-      action: approveTrust,
-    },
-    { caption: "You press Y. Sources start: the clock runs date every second.", settle: 1000, hold: 1300 },
-    {
-      caption: "The agent runs tuicraft push. The plan updates in place.",
-      settle: 1800,
-      hold: 1600,
-      action: ({ agent }) => typeLine(agent, `tuicraft push steps '${PUSHED_STEPS}'`),
-    },
-    { caption: "The agent runs tuicraft push. The plan updates in place.", settle: 1000, hold: 1600 },
-    {
-      caption: "You press Y on the approve block. The answer is typed into the agent's pane.",
-      settle: 1800,
-      hold: 4200,
-      action: ({ sidecar }) => pressKey(sidecar, "y"),
-    },
-  ];
+export async function approveTrust({ sidecar }: Panes): Promise<void> {
+  if (!plainPane(sidecar).includes('Allow "')) return;
+  pressKey(sidecar, "y");
+  await waitUntil(
+    () => !TRUST_MARKERS.some((marker) => plainPane(sidecar).includes(marker)),
+    TRUST_CLEARED_TIMEOUT_MS,
+    "the trust screen to close after Y",
+  );
 }
 
 export function galleryStep(settle: number): Step[] {

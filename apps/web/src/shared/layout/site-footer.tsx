@@ -1,74 +1,81 @@
 import Image from "next/image";
 import Link from "next/link";
-import { REPO_URL } from "../site";
+import { REPO_URL, SECURITY_POLICY_URL, SITE_TAGLINE } from "../site";
 
-const FOOTER_LINKS = [
-  { href: "/docs/getting-started/", label: "Getting started" },
-  { href: "/docs/spec-reference/", label: "Spec reference" },
+interface FooterLink {
+  href: string;
+  label: string;
+}
+
+const PRODUCT_LINKS: readonly FooterLink[] = [
+  { href: "/docs/getting-started/", label: "Docs" },
   { href: "/examples/", label: "Examples" },
-  { href: "/docs/trust-and-security/", label: "Trust and security" },
-] as const;
+  { href: "/#install", label: "Install" },
+  { href: "/docs/trust-and-security/", label: "Security" },
+];
 
-const REPO_LINKS = [
-  { href: REPO_URL, label: "Source on GitHub" },
-  { href: `${REPO_URL}/issues`, label: "Issues" },
-  { href: `${REPO_URL}/blob/main/LICENSE`, label: "MIT license" },
-] as const;
+const PROJECT_LINKS: readonly FooterLink[] = [
+  { href: REPO_URL, label: "GitHub" },
+  { href: `${REPO_URL}/blob/main/LICENSE`, label: "License (MIT)" },
+  { href: SECURITY_POLICY_URL, label: "Report a vulnerability" },
+];
+
+const TRADEMARK_NOTICE =
+  "MIT licensed. Rendered in the terminal with OpenTUI. Product names and logos are trademarks of their respective owners. tuicraft is an independent open-source project and is not affiliated with, sponsored by, or endorsed by them.";
+
+const LOGO_CREDITS =
+  "tmux logo Copyright (c) 2015 Jason Long (ISC licence). kitty logo by Kovid Goyal (GPL-3.0).";
+
+function FooterColumn({ title, links }: { title: string; links: readonly FooterLink[] }) {
+  return (
+    <nav className="foot-col" aria-label={title}>
+      <p>{title}</p>
+      {links.map((link) =>
+        link.href.startsWith("http") ? (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ) : (
+          <Link key={link.href} href={link.href}>
+            {link.label}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-[84rem] gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1fr_auto_auto] md:gap-16">
-        <div className="max-w-sm">
+    <footer className="foot">
+      <div className="wrap foot-grid">
+        <div className="foot-brand">
           <Image
             src="/brand/wordmark-light.svg"
             alt="tuicraft"
             width={112}
             height={20}
-            className="when-light h-5 w-auto"
+            className="when-light"
           />
           <Image
             src="/brand/wordmark-dark.svg"
             alt="tuicraft"
             width={112}
             height={20}
-            className="when-dark h-5 w-auto"
+            className="when-dark"
           />
-          <p className="mt-4 leading-relaxed text-muted">
-            Live terminal apps next to your agent session. Open source under the MIT license.
-          </p>
+          <p>{SITE_TAGLINE}</p>
         </div>
-        <FooterColumn title="Docs" links={FOOTER_LINKS} />
-        <FooterColumn title="Project" links={REPO_LINKS} />
+        <FooterColumn title="Product" links={PRODUCT_LINKS} />
+        <FooterColumn title="Project" links={PROJECT_LINKS} />
+      </div>
+      <div className="wrap">
+        <div className="foot-legal">
+          <p>{TRADEMARK_NOTICE}</p>
+          <p>{LOGO_CREDITS}</p>
+          <p>© 2026 Majid Al-Raimi</p>
+        </div>
       </div>
     </footer>
-  );
-}
-
-interface FooterColumnProps {
-  title: string;
-  links: readonly { href: string; label: string }[];
-}
-
-function FooterColumn({ title, links }: FooterColumnProps) {
-  return (
-    <div>
-      <h2 className="font-bold text-ink">{title}</h2>
-      <ul className="mt-3 space-y-2">
-        {links.map((link) => (
-          <li key={link.href}>
-            {link.href.startsWith("http") ? (
-              <a href={link.href} className="text-muted transition-colors hover:text-ink">
-                {link.label}
-              </a>
-            ) : (
-              <Link href={link.href} className="text-muted transition-colors hover:text-ink">
-                {link.label}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

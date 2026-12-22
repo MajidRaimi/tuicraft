@@ -1,34 +1,22 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import Markdown, { type Components } from "react-markdown";
-import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { CodeBlock } from "@/shared/ui/code-block";
+import { KEYBOARD_SCROLL_TAB_INDEX } from "@/shared/ui/keyboard-scroll";
 import { isExternal, resolveDocHref } from "../links";
+import { type HastNode, hastText, rehypeHeadingIds } from "../outline/rehype-heading-ids";
+import { DocCode } from "./doc-code";
 
-interface HastText {
-  type: string;
-  value?: string;
-  children?: HastText[];
-  properties?: { className?: unknown };
-}
-
-function textOf(node: HastText | undefined): string {
-  if (!node) return "";
-  if (node.type === "text") return node.value ?? "";
-  return (node.children ?? []).map(textOf).join("");
-}
-
-function languageOf(node: HastText | undefined): string | undefined {
+function languageOf(node: HastNode | undefined): string | undefined {
   const classes = node?.properties?.className;
   const list = Array.isArray(classes) ? classes : [];
   const match = list.find((name): name is string => typeof name === "string" && name.startsWith("language-"));
   return match?.slice("language-".length);
 }
 
-function Pre({ node }: ComponentProps<"pre"> & { node?: HastText | undefined }) {
+function Pre({ node }: ComponentProps<"pre"> & { node?: HastNode | undefined }) {
   const code = node?.children?.find((child) => child.type === "element");
-  return <CodeBlock code={textOf(code)} language={languageOf(code)} />;
+  return <DocCode code={hastText(code)} language={languageOf(code)} />;
 }
 
 function Anchor({ href, children }: ComponentProps<"a">) {
@@ -38,15 +26,24 @@ function Anchor({ href, children }: ComponentProps<"a">) {
   return <Link href={target}>{children}</Link>;
 }
 
+function Table({ children }: ComponentProps<"table">) {
+  return (
+    <div className="doc-table" tabIndex={KEYBOARD_SCROLL_TAB_INDEX}>
+      <table>{children}</table>
+    </div>
+  );
+}
+
 const COMPONENTS: Components = {
   pre: Pre,
   a: Anchor,
+  table: Table,
 };
 
 export function MarkdownContent({ source }: { source: string }) {
   return (
-    <div className="prose-doc">
-      <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]} components={COMPONENTS}>
+    <div className="doc-prose">
+      <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHeadingIds]} components={COMPONENTS}>
         {source}
       </Markdown>
     </div>

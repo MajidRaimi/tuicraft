@@ -1,0 +1,23 @@
+import { describe, expect, test } from "bun:test";
+import { type CartLine, shippingFor, subtotal, total } from "./cart";
+
+const mug: CartLine = { sku: "mug-ceramic", unitPrice: 1450, quantity: 2 };
+const beans: CartLine = { sku: "beans-1kg", unitPrice: 2200, quantity: 1 };
+
+describe("cart", () => {
+  test("adds line totals", () => {
+    expect(subtotal([mug, beans])).toBe(5100);
+  });
+
+  test("charges flat shipping on a non-empty cart", () => {
+    expect(shippingFor([mug])).toBe(599);
+  });
+
+  test("ships an empty cart for free", () => {
+    expect(shippingFor([])).toBe(0);
+  });
+
+  test("totals subtotal and shipping", () => {
+    expect(total([mug])).toBe(3499);
+  });
+});

@@ -3,11 +3,11 @@
   "root": false,
   "extends": "//",
   "files": {
-    "includes": ["**", "!content/frames", "!content/catalog.json"]
+    "includes": ["**", "!content/frames", "!public/logos"]
   },
   "overrides": [
     {
-      "includes": ["src/shared/seo/json-ld.tsx"],
+      "includes": ["src/shared/seo/json-ld.tsx", "src/shared/ui/raw-html.tsx"],
       "linter": {
         "rules": {
           "security": {

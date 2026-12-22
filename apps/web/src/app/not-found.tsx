@@ -9,24 +9,28 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-[84rem] px-5 py-24 sm:px-8">
-      <h1 className="text-3xl font-bold tracking-[-0.03em]">No page at this address</h1>
-      <p className="mt-4 max-w-[56ch] leading-relaxed text-soft">
-        The link may point to a page that moved. Start from the docs or the examples.
-      </p>
-      <div className="mt-8 flex gap-4 text-sm">
-        <Link
-          href="/docs/"
-          className="font-medium underline decoration-spark decoration-[1.5px] underline-offset-4"
-        >
-          Docs
-        </Link>
-        <Link
-          href="/examples/"
-          className="font-medium underline decoration-spark decoration-[1.5px] underline-offset-4"
-        >
-          Examples
-        </Link>
+    <div className="wrap">
+      <div className="mx-auto flex max-w-[44rem] flex-col items-start py-28 sm:py-36">
+        <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-muted uppercase">
+          <bdi>404</bdi> · not found
+        </p>
+        <h1 className="mt-6 text-[clamp(40px,6vw,72px)] leading-[0.98] font-medium tracking-[-0.045em] text-balance">
+          No page at this address. <span className="text-muted">It may have moved.</span>
+        </h1>
+        <p className="mt-6 max-w-[52ch] text-[18px] leading-[1.6] text-soft">
+          Start from the docs or the examples, or go back to the home page.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-2.5">
+          <Link href="/docs/getting-started/" className="btn">
+            Read the docs
+          </Link>
+          <Link href="/examples/" className="btn btn-quiet">
+            See the examples
+          </Link>
+          <Link href="/" className="btn btn-quiet">
+            Home
+          </Link>
+        </div>
       </div>
     </div>
   );

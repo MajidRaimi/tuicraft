@@ -1,55 +1,48 @@
-import { IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
-import type { Doc } from "../docs";
+import type { DocGroup } from "../docs-nav";
 
 interface DocSidebarProps {
-  docs: Doc[];
+  groups: DocGroup[];
   active?: string | undefined;
 }
 
-function DocLinks({ docs, active }: DocSidebarProps) {
+function DocLinks({ groups, active }: DocSidebarProps) {
   return (
-    <ul className="space-y-0.5">
-      {docs.map((doc) => (
-        <li key={doc.slug}>
-          <Link
-            href={`/docs/${doc.slug}/`}
-            aria-current={doc.slug === active ? "page" : undefined}
-            className={`block rounded-md border-l-2 px-3 py-1.5 text-sm transition-colors ${
-              doc.slug === active
-                ? "border-spark bg-surface font-bold text-ink"
-                : "border-transparent text-soft hover:bg-surface hover:text-ink"
-            }`}
-          >
-            {doc.title}
-          </Link>
-        </li>
+    <div className="doc-nav-groups">
+      {groups.map((group) => (
+        <div key={group.title} className="doc-nav-group">
+          <p className="doc-nav-title">{group.title}</p>
+          <ul>
+            {group.docs.map((doc) => (
+              <li key={doc.slug}>
+                <Link href={`/docs/${doc.slug}/`} aria-current={doc.slug === active ? "page" : undefined}>
+                  {doc.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
-export function DocSidebar({ docs, active }: DocSidebarProps) {
-  const current = docs.find((doc) => doc.slug === active);
+export function DocSidebar({ groups, active }: DocSidebarProps) {
+  const current = groups.flatMap((group) => group.docs).find((doc) => doc.slug === active);
   return (
     <>
-      <details className="group rounded-[10px] border border-line lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
-          {current ? current.title : "All docs"}
-          <IconChevronDown
-            size={16}
-            stroke={2}
-            className="transition-transform group-open:rotate-180"
-            aria-hidden
-          />
+      <details className="doc-nav-compact">
+        <summary>
+          <span className="doc-nav-title">Docs</span>
+          <span className="doc-nav-current">{current ? current.title : "All pages"}</span>
+          <span className="doc-nav-chevron" aria-hidden="true" />
         </summary>
-        <nav aria-label="Docs" className="border-t border-line p-2">
-          <DocLinks docs={docs} active={active} />
+        <nav aria-label="Docs">
+          <DocLinks groups={groups} active={active} />
         </nav>
       </details>
-      <nav aria-label="Docs" className="hidden lg:block">
-        <p className="mb-3 px-3 text-xs font-bold text-muted">Documentation</p>
-        <DocLinks docs={docs} active={active} />
+      <nav aria-label="Docs" className="doc-nav-full">
+        <DocLinks groups={groups} active={active} />
       </nav>
     </>
   );

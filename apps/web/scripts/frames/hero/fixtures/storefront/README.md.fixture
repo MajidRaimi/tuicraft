@@ -1,0 +1,5 @@
+# storefront
+
+Cart and checkout logic for the shop. Prices are integers in cents.
+
+Run the tests with `bun test`.

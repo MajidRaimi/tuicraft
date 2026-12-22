@@ -1,37 +1,26 @@
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
-import type { DocNeighbours } from "../docs";
+import type { DocNeighbours } from "../docs-nav";
 
 export function DocPager({ previous, next }: DocNeighbours) {
+  if (!previous && !next) return null;
   return (
-    <nav
-      aria-label="Previous and next page"
-      className="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2"
-    >
+    <nav aria-label="Previous and next page" className="doc-pager">
       {previous ? (
-        <Link
-          href={`/docs/${previous.slug}/`}
-          className="group rounded-[10px] border border-line px-4 py-3 transition-colors hover:border-ink"
-        >
-          <span className="flex items-center gap-1.5 text-xs text-muted">
-            <IconArrowLeft size={14} stroke={2} aria-hidden />
-            Previous
+        <Link href={`/docs/${previous.slug}/`} className="doc-pager-link" rel="prev">
+          <span className="doc-pager-dir">
+            <span aria-hidden="true">←</span> Previous
           </span>
-          <span className="mt-1 block font-bold">{previous.title}</span>
+          <span className="doc-pager-title">{previous.title}</span>
         </Link>
       ) : (
         <span />
       )}
       {next ? (
-        <Link
-          href={`/docs/${next.slug}/`}
-          className="group rounded-[10px] border border-line px-4 py-3 text-right transition-colors hover:border-ink"
-        >
-          <span className="flex items-center justify-end gap-1.5 text-xs text-muted">
-            Next
-            <IconArrowRight size={14} stroke={2} aria-hidden />
+        <Link href={`/docs/${next.slug}/`} className="doc-pager-link doc-pager-next" rel="next">
+          <span className="doc-pager-dir">
+            Next <span aria-hidden="true">→</span>
           </span>
-          <span className="mt-1 block font-bold">{next.title}</span>
+          <span className="doc-pager-title">{next.title}</span>
         </Link>
       ) : null}
     </nav>

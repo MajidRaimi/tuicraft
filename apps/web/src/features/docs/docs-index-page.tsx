@@ -1,30 +1,41 @@
+import "./styles/docs.css";
 import Link from "next/link";
 import { DocsShell } from "./components/docs-shell";
-import { listDocs } from "./docs";
+import { docGroups } from "./docs-nav";
+
+const groupId = (title: string) => `docs-${title.toLowerCase().replace(/\s+/g, "-")}`;
 
 export function DocsIndexPage() {
-  const docs = listDocs();
+  const groups = docGroups();
   return (
-    <DocsShell docs={docs}>
-      <h1 className="text-[clamp(1.75rem,1.4rem+1.2vw,2.25rem)] leading-[1.15] font-bold tracking-[-0.03em]">
-        Documentation
-      </h1>
-      <p className="mt-4 max-w-[60ch] leading-relaxed text-soft">
-        How to install tuicraft, write an app, feed it live data and get answers back to your agent.
-      </p>
-      {docs.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">The docs folder is empty in this build.</p>
+    <DocsShell groups={groups}>
+      <header className="doc-head">
+        <h1>
+          Documentation. <span className="doc-tone">Install it, write an app, get answers back.</span>
+        </h1>
+      </header>
+      {groups.length === 0 ? (
+        <p className="doc-empty">The docs folder is empty in this build.</p>
       ) : (
-        <ul className="mt-10 divide-y divide-line border-y border-line">
-          {docs.map((doc) => (
-            <li key={doc.slug}>
-              <Link href={`/docs/${doc.slug}/`} className="group block py-4">
-                <span className="font-bold group-hover:text-spark-text">{doc.title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-soft">{doc.description}</span>
-              </Link>
-            </li>
+        <div className="doc-index">
+          {groups.map((group) => (
+            <section key={group.title} className="doc-index-group" aria-labelledby={groupId(group.title)}>
+              <h2 id={groupId(group.title)} className="doc-nav-title">
+                {group.title}
+              </h2>
+              <ul>
+                {group.docs.map((doc) => (
+                  <li key={doc.slug}>
+                    <Link href={`/docs/${doc.slug}/`} className="doc-index-link">
+                      <span className="doc-index-title">{doc.title}</span>
+                      <span className="doc-index-desc">{doc.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </DocsShell>
   );

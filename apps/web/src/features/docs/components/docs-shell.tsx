@@ -1,20 +1,26 @@
 import type { ReactNode } from "react";
-import type { Doc } from "../docs";
+import type { DocGroup } from "../docs-nav";
 import { DocSidebar } from "./doc-sidebar";
 
 interface DocsShellProps {
-  docs: Doc[];
+  groups: DocGroup[];
   active?: string | undefined;
+  aside?: ReactNode;
   children: ReactNode;
 }
 
-export function DocsShell({ docs, active, children }: DocsShellProps) {
+export function DocsShell({ groups, active, aside, children }: DocsShellProps) {
   return (
-    <div className="mx-auto grid max-w-[84rem] gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14 lg:py-14">
-      <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
-        <DocSidebar docs={docs} active={active} />
+    <div className="docs" data-has-aside={aside ? "" : undefined}>
+      <aside className="docs-side" aria-label="Docs navigation">
+        <DocSidebar groups={groups} active={active} />
       </aside>
-      <div className="min-w-0 max-w-[46rem]">{children}</div>
+      <div className="docs-main">{children}</div>
+      {aside ? (
+        <aside className="docs-aside" aria-label="On this page">
+          {aside}
+        </aside>
+      ) : null}
     </div>
   );
 }

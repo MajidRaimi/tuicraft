@@ -1,0 +1,21 @@
+import type { Cents } from "./money";
+
+export interface CartLine {
+  sku: string;
+  unitPrice: Cents;
+  quantity: number;
+}
+
+export const FLAT_SHIPPING: Cents = 599;
+
+export function subtotal(lines: CartLine[]): Cents {
+  return lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
+}
+
+export function shippingFor(lines: CartLine[]): Cents {
+  return lines.length === 0 ? 0 : FLAT_SHIPPING;
+}
+
+export function total(lines: CartLine[]): Cents {
+  return subtotal(lines) + shippingFor(lines);
+}

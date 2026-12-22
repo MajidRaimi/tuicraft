@@ -1,0 +1,16 @@
+import { type CartLine, shippingFor, subtotal, total } from "./cart";
+import { formatCents } from "./money";
+
+export interface Receipt {
+  subtotal: string;
+  shipping: string;
+  total: string;
+}
+
+export function receipt(lines: CartLine[]): Receipt {
+  return {
+    subtotal: formatCents(subtotal(lines)),
+    shipping: formatCents(shippingFor(lines)),
+    total: formatCents(total(lines)),
+  };
+}

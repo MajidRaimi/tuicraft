@@ -167,7 +167,3 @@ export function parseAnsi(source: string): TerminalLine[] {
   }
   return lines;
 }
-
-export function lineWidth(line: TerminalLine): number {
-  return line.reduce((width, span) => width + [...span.text].length, 0);
-}

@@ -12,8 +12,9 @@ import { join, resolve } from "node:path";
 import { presets } from "../../../../packages/tuicraft/src/features/themes/presets/catalog.ts";
 import { parseAnsi } from "../../src/shared/terminal/ansi";
 import type { CapturedFrame, ColorMode, FrameSet } from "../../src/shared/terminal/types";
+import { isTrustScreen, plainText, THEME_LABEL } from "../frames/terminal-text";
 import { startIncidentServer } from "./incident-server";
-import { galleryStep, heroSteps, type Panes, type Scenario, twoFrames, type Workspace } from "./scenarios";
+import { galleryStep, type Panes, type Scenario, twoFrames, type Workspace } from "./scenarios";
 import {
   CaptureError,
   capturePane,
@@ -22,6 +23,7 @@ import {
   plainPane,
   resizePane,
   startSession,
+  tmux,
   typeLine,
   waitUntil,
 } from "./tmux";
@@ -33,6 +35,16 @@ const FIXTURES = join(import.meta.dirname, "fixtures");
 const OUT = join(WEB, "content/frames");
 const MODES: ColorMode[] = ["dark", "light"];
 const THEME_SHOWCASE_EXAMPLE = "plan";
+const DEMO_ROOT = "/tmp/tuicraft-demo";
+
+function demoDir(name: string): string {
+  return join(DEMO_ROOT, name);
+}
+
+function resetDir(dir: string): void {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+}
 
 function write(text: string): void {
   process.stdout.write(`${text}\n`);
@@ -145,12 +157,13 @@ function gallery(workspace: Workspace, mode: ColorMode): Scenario[] {
       ...base,
       id: `test-watch-${mode}`,
       example: "test-watch",
-      cwd: scratch("sample-tests"),
+      cwd: demoDir("storefront"),
       spec: "examples/test-watch.yaml",
       sample: "Runs against a small sample project with one failing test.",
       prepare: () => {
-        stageSampleTests(scratch("sample-tests"));
-        stageExample(scratch("sample-tests"), "test-watch");
+        resetDir(demoDir("storefront"));
+        stageSampleTests(demoDir("storefront"));
+        stageExample(demoDir("storefront"), "test-watch");
       },
       steps: galleryStep(7000),
     },
@@ -219,20 +232,8 @@ function themeShowcase(workspace: Workspace, mode: ColorMode): Scenario[] {
   });
 }
 
-function heroes(workspace: Workspace, mode: ColorMode): Scenario[] {
-  const shared = { example: "plan", mode, cwd: workspace.pkg, spec: "examples/plan.yaml", rows: 26 };
-  return [
-    { ...shared, id: `hero-${mode}`, cols: 84, agentCols: 62, withAgent: true, steps: heroSteps() },
-    { ...shared, id: `hero-narrow-${mode}`, cols: 50, agentCols: 40, withAgent: false, steps: heroSteps() },
-  ];
-}
-
 function scenarioList(workspace: Workspace): Scenario[] {
-  return MODES.flatMap((mode) => [
-    ...heroes(workspace, mode),
-    ...gallery(workspace, mode),
-    ...themeShowcase(workspace, mode),
-  ]);
+  return MODES.flatMap((mode) => [...gallery(workspace, mode), ...themeShowcase(workspace, mode)]);
 }
 
 function sessionEnv(workspace: Workspace, scenario: Scenario): Record<string, string> {
@@ -260,6 +261,22 @@ function validate(ansi: string, id: string): string {
   return ansi;
 }
 
+type SidecarState = "armed" | "below-fold" | "app" | "waiting";
+
+const TRUST_ARM_MARGIN_MS = 1200;
+
+function sidecarState(text: string): SidecarState {
+  if (text.includes("Keys unlock in a moment")) return "waiting";
+  if (text.includes("allow and run")) return "armed";
+  if (text.includes('Allow "')) return "below-fold";
+  if (text.includes("Waiting for an app")) return "waiting";
+  return text.split("\n").filter((line) => line.trim() !== "").length > 4 ? "app" : "waiting";
+}
+
+function paneWidth(pane: string): number {
+  return Number(tmux(["display-message", "-p", "-t", pane, "#{pane_width}"]).trim());
+}
+
 async function openSidecar(scenario: Scenario, agent: string): Promise<Panes> {
   typeLine(agent, "clear");
   await Bun.sleep(200);
@@ -271,18 +288,35 @@ async function openSidecar(scenario: Scenario, agent: string): Promise<Panes> {
   );
   const sidecar = paneIds().find((pane) => pane !== agent) ?? "";
   resizePane(sidecar, scenario.cols);
+  const width = paneWidth(sidecar);
+  if (width !== scenario.cols)
+    throw new CaptureError(`${scenario.id}: sidecar is ${width} columns, expected ${scenario.cols}`);
   await waitUntil(
-    () => /Allow "|allow and run/.test(plainPane(sidecar)),
+    () => sidecarState(plainPane(sidecar)) !== "waiting",
     15_000,
-    `${scenario.id} trust prompt`,
-  );
+    `${scenario.id} armed trust screen or app`,
+  ).catch((error: unknown) => {
+    throw new CaptureError(`${String(error)}\n${plainPane(sidecar)}`);
+  });
+  if (sidecarState(plainPane(sidecar)) === "below-fold") await Bun.sleep(TRUST_ARM_MARGIN_MS);
   return { agent, sidecar };
 }
 
-function assertHeader(scenario: Scenario, sidecar: string): void {
-  const expected = `${themeById(scenario.theme ?? "neutral").name} · ${scenario.mode}`;
-  const header = plainPane(sidecar).split("\n").slice(0, 3).join("\n");
-  if (!header.includes(expected)) throw new CaptureError(`${scenario.id}: header lacks "${expected}"`);
+function assertFrames(scenario: Scenario, frames: CapturedFrame[]): void {
+  frames.forEach((frame, index) => {
+    const step = scenario.steps[index];
+    const panes = [frame.sidecar, frame.agent ?? ""];
+    const text = panes.map(plainText).join("\n");
+    const label = THEME_LABEL.exec(text);
+    if (label) throw new CaptureError(`${scenario.id} frame ${index}: theme label "${label[0]}" in frame`);
+    const trust = isTrustScreen(frame.sidecar);
+    if (trust && !step?.trust)
+      throw new CaptureError(`${scenario.id} frame ${index}: unexpected trust screen`);
+    if (step?.expect && !plainText(frame.sidecar).includes(step.expect))
+      throw new CaptureError(`${scenario.id} frame ${index}: expected "${step.expect}" in the sidecar`);
+    if (step?.trust && !plainText(frame.sidecar).includes("allow and run"))
+      throw new CaptureError(`${scenario.id} frame ${index}: expected the armed trust screen`);
+  });
 }
 
 async function runScenario(scenario: Scenario, workspace: Workspace): Promise<FrameSet> {
@@ -296,7 +330,7 @@ async function runScenario(scenario: Scenario, workspace: Workspace): Promise<Fr
   const panes = await openSidecar(scenario, agent);
   const frames: CapturedFrame[] = [];
   for (const step of scenario.steps) {
-    step.action?.(panes);
+    await step.action?.(panes);
     await Bun.sleep(step.settle);
     frames.push({
       caption: step.caption,
@@ -305,8 +339,8 @@ async function runScenario(scenario: Scenario, workspace: Workspace): Promise<Fr
       ...(scenario.withAgent ? { agent: validate(capturePane(panes.agent), scenario.id) } : {}),
     });
   }
-  assertHeader(scenario, panes.sidecar);
   killServer();
+  assertFrames(scenario, frames);
   const theme = themeById(scenario.theme ?? "neutral");
   const tokens = theme[scenario.mode];
   return {
@@ -355,6 +389,7 @@ async function main(): Promise<void> {
     killServer();
     server.stop(true);
     rmSync(workspace.scratch, { recursive: true, force: true });
+    rmSync(DEMO_ROOT, { recursive: true, force: true });
   }
   write(`captured ${selected.length} frame sets into ${OUT}`);
 }

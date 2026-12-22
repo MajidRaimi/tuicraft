@@ -1,14 +1,16 @@
+import "./styles/home.css";
+import "./styles/machine.css";
 import { JsonLd } from "@/shared/seo/json-ld";
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/shared/site";
-import { BlocksOverview } from "./components/blocks-overview";
-import { Faq } from "./components/faq";
-import { Hero } from "./components/hero";
-import { HowItWorks } from "./components/how-it-works";
-import { Install } from "./components/install";
-import { Terminals } from "./components/terminals";
-import { ThemesShowcase } from "./components/themes-showcase";
-import { Trust } from "./components/trust";
-import { UseCases } from "./components/use-cases";
+import { FinalCall } from "./final/final-call";
+import { Hero } from "./hero/hero";
+import { HowItWorks } from "./how/how-it-works";
+import { Install } from "./install/install";
+import { Moment } from "./moment/moment";
+import { Problem } from "./problem/problem";
+import { Scenes } from "./scenes/scenes";
+import { Trust } from "./trust/trust";
+import { WorksWith } from "./works/works-with";
 
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
@@ -29,14 +31,14 @@ export function HomePage() {
     <>
       <JsonLd data={SOFTWARE_SCHEMA} />
       <Hero />
+      <Problem />
+      <Moment />
       <HowItWorks />
-      <UseCases />
-      <BlocksOverview />
       <Trust />
-      <ThemesShowcase />
-      <Terminals />
+      <Scenes />
+      <WorksWith />
       <Install />
-      <Faq />
+      <FinalCall />
     </>
   );
 }

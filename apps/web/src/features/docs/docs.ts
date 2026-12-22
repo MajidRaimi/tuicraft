@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
+import { type OutlineEntry, outlineOf, withoutLeadingTitle } from "./outline/outline";
 
 const DOCS_DIR = join(process.cwd(), "..", "..", "docs");
 const FALLBACK_ORDER = 1000;
@@ -16,17 +17,20 @@ export interface Doc {
   description: string;
   order: number;
   content: string;
+  sections: OutlineEntry[];
 }
 
 function readDoc(file: string): Doc {
   const { data, content } = matter(readFileSync(join(DOCS_DIR, file), "utf8"));
   const slug = basename(file, ".md");
+  const body = withoutLeadingTitle(content);
   return {
     slug,
     title: typeof data.title === "string" ? data.title : slug,
     description: typeof data.description === "string" ? data.description : "",
     order: typeof data.order === "number" ? data.order : FALLBACK_ORDER,
-    content,
+    content: body,
+    sections: outlineOf(body).filter((entry) => entry.depth === 2),
   };
 }
 
@@ -40,15 +44,4 @@ export const listDocs = cache((): Doc[] => {
 
 export function findDoc(slug: string): Doc | undefined {
   return listDocs().find((doc) => doc.slug === slug);
-}
-
-export interface DocNeighbours {
-  previous?: Doc | undefined;
-  next?: Doc | undefined;
-}
-
-export function neighbours(slug: string): DocNeighbours {
-  const docs = listDocs();
-  const index = docs.findIndex((doc) => doc.slug === slug);
-  return { previous: docs[index - 1], next: index >= 0 ? docs[index + 1] : undefined };
 }
