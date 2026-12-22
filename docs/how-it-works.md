@@ -1,6 +1,6 @@
 ---
 title: How it works
-description: The CLI, the sidecar pane, sources, blocks, and how an answer travels back to the agent.
+description: The CLI, the sidecar pane, sources and blocks, what happens when an app opens, and how your answer travels back to the agent's prompt.
 order: 3
 ---
 

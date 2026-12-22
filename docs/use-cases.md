@@ -1,6 +1,6 @@
 ---
 title: Use cases
-description: Nine concrete ways to use tuicraft, each with a ready-made example app you can open today.
+description: Nine concrete ways to use tuicraft beside your coding agent, from live plans and PR reviews to deploys and incidents, each with a ready-made example app.
 order: 12
 ---
 

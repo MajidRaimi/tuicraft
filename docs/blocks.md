@@ -1,6 +1,6 @@
 ---
 title: Blocks
-description: A tour of the built-in blocks and containers, grouped by what you use them for.
+description: A tour of the built-in blocks and containers, grouped by what you use them for, from content and progress to graphs, two-way answers, layout and custom code.
 order: 5
 ---
 

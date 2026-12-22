@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install the CLI and the skill for your agent, open your first app next to it, and update it live.
+description: Install the tuicraft CLI and the skill for your coding agent, open your first app in a pane next to it, and update it live.
 order: 1
 ---
 
