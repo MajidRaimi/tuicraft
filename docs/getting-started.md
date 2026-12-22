@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install the plugin and the CLI, open your first app next to your agent, and update it live.
+description: Install the CLI and the skill for your agent, open your first app next to it, and update it live.
 order: 1
 ---
 
@@ -8,25 +8,14 @@ order: 1
 
 tuicraft has two parts:
 
-- **A skill** that teaches your agent when to open an app and how to write one. In Claude Code it ships as a plugin.
+- **A skill** that teaches your agent when to open an app and how to write one. It installs into any agent the open skills CLI supports, and Claude Code can also load it as a plugin.
 - **A CLI** (`tuicraft`) that validates an app, opens a sidecar pane next to the agent, and keeps the app's data live.
 
 ## Requirements
 
 - [Bun](https://bun.sh) 1.3 or newer. The package declares 1.3.14 as its minimum.
-- A terminal that tuicraft can split: **Rex** or **tmux** today. WezTerm, Kitty and Zellij support is in progress. See [Terminals](./terminals.md).
+- A terminal that tuicraft can split: **Rex** or **tmux** today. WezTerm, Kitty and Zellij are in beta. In Ghostty, run tmux (or Zellij) inside it. See [Terminals](./terminals.md).
 - macOS or Linux.
-
-## Install the Claude Code plugin
-
-In a Claude Code session:
-
-```text
-/plugin marketplace add MajidRaimi/tuicraft
-/plugin install tuicraft@tuicraft
-```
-
-The plugin adds the `tuicraft` skill. Other agents that read Agent Skills can use the same skill folder, `plugin/skills/tuicraft/`, from the repository.
 
 ## Install the CLI
 
@@ -44,6 +33,28 @@ tuicraft --version
 ```
 
 The examples on this site use `tuicraft` as the command. Substitute `bunx tuicraft` if you did not install it.
+
+## Install the skill
+
+Install the skill for your agent with the open [skills CLI](https://skills.sh):
+
+```bash
+npx skills add MajidRaimi/tuicraft
+```
+
+It finds the `tuicraft` skill in the repository and installs it for your agents. Add `-a <agent>` to pick the agents, and `-g` to install globally instead of into the current project.
+
+- **Claude Code** gets it in `.claude/skills`. You can use the plugin instead, in a Claude Code session:
+
+  ```text
+  /plugin marketplace add MajidRaimi/tuicraft
+  /plugin install tuicraft@tuicraft
+  ```
+
+- **OpenCode** and **Pi** pick it up from `.agents/skills`.
+- **Other agents** (Codex, Gemini CLI, Cursor, Amp and more) install it the same way. They are not yet tested.
+
+[Agents](./agents.md) lists what was tested with each agent and how answers reach it.
 
 ## Check your setup
 
@@ -95,7 +106,7 @@ Showing the same `--name` again replaces that tab.
 
 ## Let the agent do it
 
-With the plugin installed, you rarely write specs yourself. Ask for what you want:
+With the skill installed, you rarely write specs yourself. Ask for what you want:
 
 - "Plan this refactor and keep the plan open next to us."
 - "Open a dashboard of this repo's branches and recent commits."
@@ -105,6 +116,7 @@ The agent writes the spec, opens it, ticks the plan as it works, and reads your 
 
 ## Next
 
+- [Agents](./agents.md): tested agents, how each loads the skill, and the on-request switch.
 - [How it works](./how-it-works.md): the CLI, the sidecar, and the path an answer takes back to the agent.
 - [Spec reference](./spec-reference.md): every block and source.
 - [Use cases](./use-cases.md): ready-made apps you can open today.

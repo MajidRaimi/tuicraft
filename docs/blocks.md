@@ -1,7 +1,7 @@
 ---
 title: Blocks
 description: A tour of the built-in blocks and containers, grouped by what you use them for.
-order: 4
+order: 5
 ---
 
 # Blocks

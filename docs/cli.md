@@ -1,7 +1,7 @@
 ---
 title: CLI
 description: Every tuicraft command, its options and examples.
-order: 10
+order: 11
 ---
 
 # CLI
@@ -10,7 +10,7 @@ order: 10
 tuicraft <command> [options]
 ```
 
-Run it as `bunx tuicraft` (Bun 1.3 or newer), or install it with `bun add -g tuicraft`. `tuicraft help <command>` prints the details of one command, and `--help` after any command does the same.
+Run it as `bunx tuicraft` (Bun 1.3 or newer), or install it with `bun add -g tuicraft`. The agent skill that drives these commands installs separately with `npx skills add MajidRaimi/tuicraft` (`-a <agent>` to pick agents, `-g` to install globally). OpenCode and Pi read it from `.agents/skills`, other agents get it the same way (not yet tested), and Claude Code can load it as a plugin instead. See [Getting started](./getting-started.md#install-the-skill) and [Agents](./agents.md). `tuicraft help <command>` prints the details of one command, and `--help` after any command does the same.
 
 | Command             | What it does                                    |
 | ------------------- | ----------------------------------------------- |
