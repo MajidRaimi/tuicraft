@@ -1,6 +1,6 @@
 ---
 title: Trust and security
-description: What runs when you open an app, when tuicraft asks first, and where it stores data.
+description: What runs when you open an app, the trust screen that asks you first, what tuicraft never does, and where it keeps its data on your machine.
 order: 10
 ---
 

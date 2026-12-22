@@ -1,6 +1,6 @@
 ---
 title: CLI
-description: Every tuicraft command, its options and examples.
+description: Every tuicraft command (open, show, push, new, list, themes and doctor) with its options, exit codes, environment variables and examples.
 order: 11
 ---
 

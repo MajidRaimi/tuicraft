@@ -13,6 +13,7 @@ export class MissingDocsError extends Error {
 
 export interface Doc {
   slug: string;
+  path: string;
   title: string;
   description: string;
   order: number;
@@ -26,6 +27,7 @@ function readDoc(file: string): Doc {
   const body = withoutLeadingTitle(content);
   return {
     slug,
+    path: `docs/${file}`,
     title: typeof data.title === "string" ? data.title : slug,
     description: typeof data.description === "string" ? data.description : "",
     order: typeof data.order === "number" ? data.order : FALLBACK_ORDER,

@@ -1,6 +1,6 @@
 ---
 title: Sources
-description: Feed blocks with live data from commands, agent pushes, files, URLs and log streams.
+description: Feed blocks with live data from commands, agent pushes, files, URLs and log streams, and shape that data into what each block expects.
 order: 6
 ---
 

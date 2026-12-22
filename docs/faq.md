@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Short answers about installing, terminals, privacy, writing apps and controlling the agent.
+description: Short answers about installing tuicraft, supported terminals and agents, privacy, writing apps and controlling when the agent opens them.
 order: 13
 ---
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { REPO_URL, SECURITY_POLICY_URL, SITE_TAGLINE } from "../site";
+import { REPO_URL, repoFileUrl, SECURITY_POLICY_URL, SITE_TAGLINE } from "../site";
 
 interface FooterLink {
   href: string;
@@ -16,9 +16,16 @@ const PRODUCT_LINKS: readonly FooterLink[] = [
 
 const PROJECT_LINKS: readonly FooterLink[] = [
   { href: REPO_URL, label: "GitHub" },
-  { href: `${REPO_URL}/blob/main/LICENSE`, label: "License (MIT)" },
+  { href: repoFileUrl("LICENSE"), label: "License (MIT)" },
   { href: SECURITY_POLICY_URL, label: "Report a vulnerability" },
+  { href: "/llms.txt", label: "llms.txt" },
 ];
+
+const FILE_EXTENSION = /\.\w+$/;
+
+function isPageRoute(href: string): boolean {
+  return href.startsWith("/") && !FILE_EXTENSION.test(href);
+}
 
 const TRADEMARK_NOTICE =
   "MIT licensed. Rendered in the terminal with OpenTUI. Product names and logos are trademarks of their respective owners. tuicraft is an independent open-source project and is not affiliated with, sponsored by, or endorsed by them.";
@@ -31,14 +38,14 @@ function FooterColumn({ title, links }: { title: string; links: readonly FooterL
     <nav className="foot-col" aria-label={title}>
       <p>{title}</p>
       {links.map((link) =>
-        link.href.startsWith("http") ? (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ) : (
+        isPageRoute(link.href) ? (
           <Link key={link.href} href={link.href}>
             {link.label}
           </Link>
+        ) : (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
         ),
       )}
     </nav>

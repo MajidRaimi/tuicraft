@@ -1,5 +1,5 @@
 import "./styles/docs.css";
-import { REPO_URL } from "@/shared/site";
+import { repoFileUrl } from "@/shared/site";
 import { DocPager } from "./components/doc-pager";
 import { DocToc } from "./components/doc-toc";
 import { DocsShell } from "./components/docs-shell";
@@ -18,7 +18,7 @@ export function DocPage({ doc }: { doc: Doc }) {
         <MarkdownContent source={doc.content} />
       </article>
       <footer className="doc-foot">
-        <a href={`${REPO_URL}/blob/main/docs/${doc.slug}.md`} className="doc-edit">
+        <a href={repoFileUrl(doc.path)} className="doc-edit">
           Edit this page on GitHub
         </a>
         <DocPager {...neighbours(doc.slug)} />

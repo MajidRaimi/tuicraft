@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { docPath } from "../doc-paths";
 import type { DocNeighbours } from "../docs-nav";
 
 export function DocPager({ previous, next }: DocNeighbours) {
@@ -6,7 +7,7 @@ export function DocPager({ previous, next }: DocNeighbours) {
   return (
     <nav aria-label="Previous and next page" className="doc-pager">
       {previous ? (
-        <Link href={`/docs/${previous.slug}/`} className="doc-pager-link" rel="prev">
+        <Link href={docPath(previous.slug)} className="doc-pager-link" rel="prev">
           <span className="doc-pager-dir">
             <span aria-hidden="true">←</span> Previous
           </span>
@@ -16,7 +17,7 @@ export function DocPager({ previous, next }: DocNeighbours) {
         <span />
       )}
       {next ? (
-        <Link href={`/docs/${next.slug}/`} className="doc-pager-link doc-pager-next" rel="next">
+        <Link href={docPath(next.slug)} className="doc-pager-link doc-pager-next" rel="next">
           <span className="doc-pager-dir">
             Next <span aria-hidden="true">→</span>
           </span>
