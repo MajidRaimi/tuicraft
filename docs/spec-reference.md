@@ -1,7 +1,7 @@
 ---
 title: Spec reference
 description: The complete app format. Every top-level key, block, container and source, with props tables and examples.
-order: 3
+order: 4
 ---
 
 # Spec reference

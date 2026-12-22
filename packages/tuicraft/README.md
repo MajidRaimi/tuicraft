@@ -4,12 +4,12 @@ Build any live terminal app and open it next to your agent session.
 
 tuicraft is a CLI and an agent skill. An app is a YAML spec of blocks (steps, tables, stats, logs, trees, diffs, code, progress bars, sparklines) bound to live data sources (shell commands, files, HTTP endpoints, log streams, values the agent pushes). tuicraft renders it with [OpenTUI](https://github.com/anomalyco/opentui) in a sidecar pane beside your agent, follows the terminal's light or dark mode, and types answers from two-way blocks (approve, choose, multi-select, input, checklist) into the agent's pane.
 
-> Coming soon to npm. Until it is published, run the CLI from a clone of [the repository](https://github.com/MajidRaimi/tuicraft).
+> Needs [Bun](https://bun.sh) 1.3 or later. Run it with `bunx tuicraft`, or install it with `bun add -g tuicraft`.
 
 ## Requirements
 
 - [Bun](https://bun.sh) 1.3 or later.
-- Rex or tmux. WezTerm, Kitty and Zellij support is in progress.
+- Rex or tmux. WezTerm, Kitty and Zellij are in beta.
 
 ## Usage
 
@@ -70,16 +70,23 @@ The package ships ready-made apps in `examples/`: `plan`, `pr-review`, `deploy-w
 
 ## Agent skill
 
-The Claude Code plugin teaches your agent when to open an app and how to write a valid spec:
+The tuicraft skill teaches your agent when to open an app and how to write a valid spec. Install it for any agent with the open [skills CLI](https://skills.sh):
 
-```text
-/plugin marketplace add MajidRaimi/tuicraft
-/plugin install tuicraft@tuicraft
+```bash
+npx skills add MajidRaimi/tuicraft
 ```
+
+`-a <agent>` picks the agents, and `-g` installs globally instead of into the current project.
+
+- **Claude Code** can use the plugin instead: `/plugin marketplace add MajidRaimi/tuicraft`, then `/plugin install tuicraft@tuicraft`.
+- **OpenCode** and **Pi** pick the skill up from `.agents/skills`.
+- **Other agents** (Codex, Gemini CLI, Cursor, Amp and more) install it the same way. They are not yet tested.
+
+Claude Code, OpenCode and Pi are tested end to end (OpenCode did not tick the plan steps in that test). See [agents](https://github.com/MajidRaimi/tuicraft/blob/main/docs/agents.md).
 
 ## Docs
 
-Full documentation: [spec reference](https://github.com/MajidRaimi/tuicraft/blob/main/docs/spec-reference.md), [CLI](https://github.com/MajidRaimi/tuicraft/blob/main/docs/cli.md), [two-way blocks](https://github.com/MajidRaimi/tuicraft/blob/main/docs/two-way.md), [trust and security](https://github.com/MajidRaimi/tuicraft/blob/main/docs/trust-and-security.md), and more in [docs/](https://github.com/MajidRaimi/tuicraft/tree/main/docs). Site: [tuicraft.xyz](https://tuicraft.xyz).
+Full documentation: [agents](https://github.com/MajidRaimi/tuicraft/blob/main/docs/agents.md), [spec reference](https://github.com/MajidRaimi/tuicraft/blob/main/docs/spec-reference.md), [CLI](https://github.com/MajidRaimi/tuicraft/blob/main/docs/cli.md), [two-way blocks](https://github.com/MajidRaimi/tuicraft/blob/main/docs/two-way.md), [trust and security](https://github.com/MajidRaimi/tuicraft/blob/main/docs/trust-and-security.md), and more in [docs/](https://github.com/MajidRaimi/tuicraft/tree/main/docs). Site: [tuicraft.xyz](https://tuicraft.xyz).
 
 ## License
 

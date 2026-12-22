@@ -15,22 +15,29 @@ Typical uses:
 
 ## Install
 
-**Claude Code plugin** (the skill that teaches the agent when and how to open apps):
+Two steps, the same for every agent.
 
-```text
-/plugin marketplace add MajidRaimi/tuicraft
-/plugin install tuicraft@tuicraft
-```
-
-On Claude Code 2.1.275 or later, one line does both: `/plugin install tuicraft --marketplace MajidRaimi/tuicraft`. The skill in [`plugin/skills/tuicraft`](plugin/skills/tuicraft) also works in other harnesses that read Agent Skills.
-
-**CLI** (requires [Bun](https://bun.sh) 1.3 or later):
+**1. The CLI** (requires [Bun](https://bun.sh) 1.3 or later):
 
 ```bash
 bunx tuicraft --version
 ```
 
-The package is coming soon to npm. Until then, run it from a clone: `bun packages/tuicraft/src/cli.ts`.
+Or install it globally with `bun add -g tuicraft` so `tuicraft` is on your `PATH`.
+
+**2. The skill** (teaches the agent when and how to open apps), with the open [skills CLI](https://skills.sh):
+
+```bash
+npx skills add MajidRaimi/tuicraft
+```
+
+`-a <agent>` picks the agents to install for, and `-g` installs globally instead of into the current project.
+
+- **Claude Code** can use the plugin instead: `/plugin marketplace add MajidRaimi/tuicraft`, then `/plugin install tuicraft@tuicraft`. On Claude Code 2.1.275 or later, one line does both: `/plugin install tuicraft --marketplace MajidRaimi/tuicraft`.
+- **OpenCode** and **Pi** pick the skill up from `.agents/skills`.
+- **Other agents** (Codex, Gemini CLI, Cursor, Amp and more) install it the same way through the skills CLI. They are not yet tested.
+
+Claude Code, OpenCode and Pi are tested end to end (OpenCode did not tick the plan steps in that test). See [Agents](docs/agents.md) for what was tested and how answers reach each agent.
 
 ## Quick start
 
@@ -62,17 +69,19 @@ bunx tuicraft push steps '[{"title":"Read the current flow","status":"done"},{"t
 
 In the sidecar, press `Y` on the approve block and `echo shipped` is typed into the pane you started from, followed by Enter. In a plain shell it runs as a command, which is why this demo sends `echo`. In an agent session, the same text arrives as your next message to the agent.
 
-With the plugin installed, you do not write any of this. Ask the agent for a plan, a dashboard or a decision, and it writes and opens the app.
+With the skill installed, you do not write any of this. Ask the agent for a plan, a dashboard or a decision, and it writes and opens the app.
 
 ## Terminals
 
-| Terminal | Status      |
-| -------- | ----------- |
-| Rex      | Works       |
-| tmux     | Works       |
-| WezTerm  | In progress |
-| Kitty    | In progress |
-| Zellij   | In progress |
+| Terminal | Status |
+| -------- | ------ |
+| Rex      | Works  |
+| tmux     | Works  |
+| WezTerm  | Beta   |
+| Kitty    | Beta   |
+| Zellij   | Beta   |
+
+In Ghostty, run tmux (or Zellij, beta) inside it. See [Terminals](docs/terminals.md).
 
 ## Examples
 
@@ -85,6 +94,7 @@ cd packages/tuicraft/examples && bunx tuicraft open git-dashboard
 ## Docs
 
 - [Getting started](docs/getting-started.md)
+- [Agents](docs/agents.md): tested agents and how each loads the skill
 - [How it works](docs/how-it-works.md)
 - [Spec reference](docs/spec-reference.md): every block and source
 - [Blocks](docs/blocks.md) and [sources](docs/sources.md)

@@ -1,7 +1,7 @@
 ---
 title: Trust and security
 description: What runs when you open an app, when tuicraft asks first, and where it stores data.
-order: 9
+order: 10
 ---
 
 # Trust and security

@@ -16,8 +16,8 @@ echo "trigger=${TUICRAFT_TRIGGER:-auto}"; if command -v tuicraft >/dev/null; the
 ```
 
 - **Trigger mode.** If `trigger=on-request`, open apps only when the user asks for one. Otherwise, open them when they help (see below).
-- **CLI.** Use `tuicraft` if it is on `PATH`, otherwise `bunx tuicraft` (needs Bun 1.3 or later). Inside a clone of the tuicraft repository, `bun packages/tuicraft/src/cli.ts` works as well. If none of these runs, tuicraft is not installed (it is not on npm yet): answer in chat and mention once that the CLI is missing.
-- **Terminal.** `doctor` ends with `ready` (exit code 0) when a sidecar can open here. Rex and tmux are supported; WezTerm, Kitty and Zellij support is in progress. If `doctor` reports a problem, answer in chat instead.
+- **CLI.** Use `tuicraft` if it is on `PATH`, otherwise `bunx tuicraft` (needs Bun 1.3 or later). Inside a clone of the tuicraft repository, `bun packages/tuicraft/src/cli.ts` works as well. If none of these runs, tuicraft is not installed: answer in chat and mention once that `bun add -g tuicraft` installs it.
+- **Terminal.** `doctor` ends with `ready` (exit code 0) when a sidecar can open here. Rex and tmux are supported; WezTerm, Kitty and Zellij are in beta. If `doctor` reports a problem, answer in chat instead.
 
 ## When to open an app
 
@@ -90,14 +90,17 @@ JSON
 
 Step statuses: `todo`, `active`, `done`, `failed`, `skipped`. Keep titles identical between pushes and add `detail` for a short note. Push whenever a step changes (marking one `done` and the next `active` is one push), not only at the end. When the work is finished, leave the plan open with every step `done` or `failed` and give a short summary in chat; the user closes the tab.
 
+**After the user approves a plan, keep it live. This is required, not optional.** Before touching any file, push the first unfinished step as `active`. Push again as each step starts and as each one finishes or fails. Push the final state (every step `done`, `failed` or `skipped`) before you report back in chat. Never finish the work with the plan still showing the starting statuses.
+
 ## Two-way blocks
 
 `approve`, `choose`, `multiselect`, `input` and `checklist` send text into this session. The text is flattened to one line and typed into the agent pane followed by Enter, so the user's answer arrives as a normal user message.
 
 - Write `send` as the instruction you want to receive, for example `send: "Use {value} for the job queue. Go ahead with that plan."`.
 - Placeholders differ per block: `choose` fills `{value}` and `{label}` of the chosen option; `multiselect` fills `{values}` and `{labels}` (joined with `, `); `input` fills `{text}`; `checklist` fills `{checked}` and `{unchecked}` (labels joined with `, `). An unknown placeholder is sent as written.
-- For `approve`, `send` is the approval message and `reject` the refusal.
+- For `approve`, `send` is the approval message and `reject` the refusal. When it approves a plan, word `send` so it restates the rule, for example `send: Approved. Go ahead, and push each plan step as it starts and finishes.`
 - After opening a two-way block, tell the user in one line what is waiting for them, then end your turn. Do not continue as if they had answered.
+- When the approval of a plan arrives, continue that plan: the same tab, the same step titles, updated with `tuicraft push` as you work.
 
 ## Trust screen
 

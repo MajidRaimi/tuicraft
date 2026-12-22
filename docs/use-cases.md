@@ -1,7 +1,7 @@
 ---
 title: Use cases
 description: Nine concrete ways to use tuicraft, each with a ready-made example app you can open today.
-order: 11
+order: 12
 ---
 
 # Use cases

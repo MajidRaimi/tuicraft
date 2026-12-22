@@ -1,7 +1,7 @@
 ---
 title: Terminals
 description: Which terminals and multiplexers tuicraft can split and type into, and how it finds the agent's pane.
-order: 7
+order: 8
 ---
 
 # Terminals
@@ -10,15 +10,15 @@ tuicraft needs two things from the terminal: a way to **open a split** next to t
 
 ## Support
 
-| Terminal | Status      | Agent pane from   | Open split                                 | Send by pane id                       |
-| -------- | ----------- | ----------------- | ------------------------------------------ | ------------------------------------- |
-| Rex      | Works       | `REX_BLOCK`       | `rex split --split=right`                  | `rex send` and `rex send-key`         |
-| tmux     | Works       | `TMUX_PANE`       | `tmux split-window -h -d`                  | `tmux send-keys -l`                   |
-| WezTerm  | In progress | `WEZTERM_PANE`    | `wezterm cli split-pane --right`           | `wezterm cli send-text --no-paste`    |
-| Kitty    | In progress | `KITTY_WINDOW_ID` | `kitten @ launch --location=vsplit`        | `kitten @ send-text`                  |
-| Zellij   | In progress | `ZELLIJ_PANE_ID`  | `zellij action new-pane --direction right` | `zellij action write-chars --pane-id` |
+| Terminal | Status | Agent pane from   | Open split                                 | Send by pane id                       |
+| -------- | ------ | ----------------- | ------------------------------------------ | ------------------------------------- |
+| Rex      | Works  | `REX_BLOCK`       | `rex split --split=right`                  | `rex send` and `rex send-key`         |
+| tmux     | Works  | `TMUX_PANE`       | `tmux split-window -h -d`                  | `tmux send-keys -l`                   |
+| WezTerm  | Beta   | `WEZTERM_PANE`    | `wezterm cli split-pane --right`           | `wezterm cli send-text --no-paste`    |
+| Kitty    | Beta   | `KITTY_WINDOW_ID` | `kitten @ launch --location=vsplit`        | `kitten @ send-text`                  |
+| Zellij   | Beta   | `ZELLIJ_PANE_ID`  | `zellij action new-pane --direction right` | `zellij action write-chars --pane-id` |
 
-"In progress" means the adapter is written but not yet verified end to end. Known requirements so far:
+"Beta" means the adapter is written from the terminal's official docs and unit tested, but not yet run end to end against the real app. Known requirements so far:
 
 - **Kitty** needs remote control: add `allow_remote_control yes` and `enabled_layouts splits,stack` to `kitty.conf`, then restart Kitty.
 - **Zellij** needs 0.44 or newer to type into a pane by id.

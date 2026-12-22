@@ -1,7 +1,7 @@
 ---
 title: Themes
 description: Six built-in themes, each with a light and a dark variant that follows your terminal, plus the format for your own.
-order: 6
+order: 7
 ---
 
 # Themes
@@ -28,7 +28,7 @@ layout:
   - callout: { tone: accent, text: Rendered with Tokyo Night. }
 ```
 
-An unknown id falls back to `neutral`, so a typo never stops an app from opening. The sidecar's top-right corner shows the active theme and mode, for example `Tokyo Night · dark`.
+An unknown id falls back to `neutral`, so a typo never stops an app from opening.
 
 To see every theme with swatches of its accent, success, warning and danger colors in both variants:
 
