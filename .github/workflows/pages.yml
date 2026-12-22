@@ -35,6 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Look for apps/web
         id: site
@@ -52,7 +53,7 @@ jobs:
 
       - name: Build
         if: steps.site.outputs.present == 'true'
-        run: bun run build --filter=web
+        run: bun run build --filter=web --force
 
       - name: Upload the site
         if: steps.site.outputs.present == 'true'
