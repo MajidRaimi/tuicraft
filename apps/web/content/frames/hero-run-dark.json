@@ -75,6 +75,23 @@
       "frame": 8
     }
   ],
+  "observed": {
+    "happened": [
+      "writes-plan",
+      "sidecar-opens",
+      "user-presses-y",
+      "answer-lands",
+      "steps-tick"
+    ],
+    "ticked": true,
+    "doneCounts": [
+      "0/4",
+      "2/4",
+      "4/4"
+    ],
+    "answerSeenInPrompt": true,
+    "notes": "Recorded from a real Claude Code run with the tuicraft plugin loaded from the tuicraft repository. The approval text was seen in the agent prompt. Claude Code ticked the plan steps with tuicraft push (counts seen: 0/4, 2/4, 4/4)."
+  },
   "frames": [
     {
       "caption": "You ask for a change. Claude writes the plan as a tuicraft app.",

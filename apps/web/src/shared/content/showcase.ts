@@ -14,7 +14,8 @@ export const SHOWCASE: readonly ShowcaseEntry[] = [
   {
     name: "plan",
     label: "Live plan",
-    summary: "The agent ticks steps off with tuicraft push as it works, then asks before it ships.",
+    summary:
+      "The skill asks the agent to tick steps off with tuicraft push as it works, then ask before it ships.",
     needs: "nothing extra",
     frames: "hero",
     frame: 4,

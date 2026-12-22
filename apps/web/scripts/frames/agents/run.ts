@@ -21,7 +21,8 @@ const { values } = parseArgs({
     "pass-env": { type: "string", default: "" },
   },
 });
-if (!values.agent || !values.model) throw new FramesError("pass --agent <opencode|pi> and --model <provider/model>");
+if (!values.agent || !values.model)
+  throw new FramesError("pass --agent <opencode|pi> and --model <provider/model>");
 const raw = join(tmpdir(), `tuicraft-agent-raw-${values.agent}`);
 step([
   join(HERE, "record.ts"),

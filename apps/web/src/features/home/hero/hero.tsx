@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { PLUGIN_COMMANDS } from "@/shared/site";
-import { CommandChip } from "@/shared/ui/command-chip";
+import { AGENTS_DOC_HREF, SKILL_COMMAND } from "@/shared/site";
+import { CommandStack } from "../install/command-stack";
 import { Logo } from "../logos/logo";
 import type { LogoKey } from "../logos/logos";
 import { HeroPlayer } from "./hero-player";
-import { loadHeroReel } from "./hero-source";
+import { loadHeroRuns } from "./hero-source";
 
 const OPENS_IN: readonly { id: LogoKey; label: string }[] = [
   { id: "rex", label: "Rex" },
@@ -13,14 +13,14 @@ const OPENS_IN: readonly { id: LogoKey; label: string }[] = [
 ];
 
 export function Hero() {
-  const reel = loadHeroReel();
+  const runs = loadHeroRuns();
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="eyebrow-mark" aria-hidden="true" />
-            Open source skill and CLI
+            Open source skill and CLI for coding agents
           </p>
           <h1 id="hero-title">
             The pane your agent was missing.
@@ -34,28 +34,22 @@ export function Hero() {
             an option, and your answer reaches the session as your next message.
           </p>
           <div className="actions">
-            <Link className="btn" href="#install">
-              Add it to Claude Code
-            </Link>
+            <a className="btn" href="#install">
+              Install tuicraft
+            </a>
             <Link className="btn btn-quiet" href="/docs/getting-started/">
               Read the docs
             </Link>
           </div>
-          <CommandChip commands={PLUGIN_COMMANDS} label="Plugin install commands" />
-          <p className="fine">Open source, MIT. Needs Bun 1.3 or newer and Rex or tmux.</p>
+          <CommandStack commands={[SKILL_COMMAND]} label="Skill install command" />
+          <p className="fine">
+            Tested with Claude Code, OpenCode and Pi. The CLI runs with <code>bunx tuicraft</code> on Bun 1.3
+            or newer, in Rex or tmux. <Link href={AGENTS_DOC_HREF}>See agents</Link>
+          </p>
         </div>
       </div>
       <div className="wrap">
-        <HeroPlayer
-          reel={reel}
-          caption={
-            <>
-              Recorded in tmux from a real {reel.agentLabel} run: {reel.agentLabel} on the left, the tuicraft
-              sidecar on the right. Long waits are shortened; the frames and their order are real. It starts
-              and ends on the last frame, with every step done.
-            </>
-          }
-        />
+        <HeroPlayer runs={runs} />
         <div className="opens">
           <span className="opens-label">Opens beside your agent in</span>
           <ul className="opens-list">

@@ -60,6 +60,10 @@
   color: var(--ink);
 }
 
+[data-theme="dark"] :is(.hero, .moment, .how, .trust, .scenes, .works, .install, .final) :not(pre) > code {
+  background: var(--line-soft);
+}
+
 .eyebrow,
 .cap-index,
 .pc,
@@ -172,6 +176,177 @@
   margin-top: 16px;
   font-size: 13.5px;
   color: var(--muted);
+}
+
+.hero .lede {
+  max-width: 600px;
+  margin: 0 0 26px;
+}
+
+.fine a,
+.pick-note a,
+.install-steps a,
+.agent-links a,
+.term-card a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--spark) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-underline-offset 0.2s var(--ease);
+}
+
+.fine a:hover,
+.pick-note a:hover,
+.install-steps a:hover,
+.agent-links a:hover,
+.term-card a:hover {
+  text-underline-offset: 6px;
+}
+
+.cmd-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.cmd-stack .chip {
+  min-width: 0;
+  margin-top: 0;
+  padding: 8px 8px 8px 14px;
+  align-items: center;
+}
+
+.cmd-stack .chip-code {
+  font-size: 13px;
+}
+
+.hero-side .cmd-stack {
+  margin-top: 18px;
+}
+
+.pick-tabs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.pick-tabs button,
+.run-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 13px / 1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.pick-tabs button {
+  justify-content: center;
+}
+
+[data-theme="dark"] .pick-tabs {
+  background: var(--line-soft);
+}
+
+.pick-tabs button:hover,
+.run-tabs button:hover {
+  color: var(--ink);
+}
+
+.pick-tabs button[aria-selected="true"],
+.run-tabs button[aria-selected="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.pick-logo,
+.run-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.pick-logo img,
+.run-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pick-panel {
+  min-width: 0;
+}
+
+.install-steps .cmd-stack,
+.install-steps .pick {
+  margin-top: 16px;
+}
+
+.install-steps .pick-tabs {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pick-title {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pick-note {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pick-note code {
+  font-size: 0.88em;
+}
+
+.hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.run-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.run-tabs button {
+  border-radius: 999px;
+  padding: 0 14px 0 11px;
 }
 
 .window {
@@ -350,8 +525,18 @@
 
 .hero-caption {
   display: grid;
-  gap: 14px;
   margin-top: 16px;
+}
+
+.hero-caption-run {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.hero-caption-run:not([data-active]) {
+  visibility: hidden;
 }
 
 .hero-controls {
@@ -1177,27 +1362,23 @@
   color: var(--muted);
 }
 
-.agents {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 16px;
+.works-group + .works-group {
+  margin-top: 56px;
+}
+
+.works-group .agents-label {
+  margin: 0 0 8px;
+}
+
+.group-note {
+  max-width: 720px;
+  margin-bottom: 20px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.agent-cli {
   margin-top: 16px;
-  align-items: stretch;
-}
-
-.agents-label {
-  grid-column: 1 / -1;
-  margin: 24px 0 0;
-}
-
-.claude-lockup {
-  display: block;
-  width: 190px;
-}
-
-.claude-lockup img {
-  width: 100%;
-  height: auto;
 }
 
 .agent-cli .tc-head h3 {
@@ -1205,32 +1386,29 @@
   letter-spacing: -0.01em;
 }
 
-.agent-logos {
+.agent-names {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 22px;
+  gap: 10px 22px;
   margin: 0 0 16px;
   padding: 0;
   list-style: none;
-}
-
-.agent-logos li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
   font-size: 15px;
   font-weight: 500;
+  color: var(--soft);
 }
 
-.agent-logos img {
-  width: auto;
-  height: 22px;
+.agent-names .agent-more {
+  color: var(--muted);
+  font-weight: 400;
 }
 
-.agent-logos li[data-wordmark] img {
-  height: 30px;
+.agent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 14px;
+  font-size: 15px;
 }
 
 .fallback {
@@ -1386,8 +1564,7 @@
   }
 
   .steps,
-  .terms,
-  .agents {
+  .terms {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1415,28 +1592,34 @@
 @media (max-width: 1023px) {
   .pane-switch {
     display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    margin-bottom: 12px;
-    border-radius: 999px;
-    background: var(--surface);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .pane-switch button {
     height: 32px;
-    padding: 0 14px;
+    padding: 0;
     border: 0;
-    border-radius: 999px;
+    border-bottom: 1.5px solid transparent;
     background: transparent;
     color: var(--muted);
-    font: 500 13px / 1 var(--font-mono);
+    font: 500 12px / 1 var(--font-mono);
+    letter-spacing: 0.04em;
     cursor: pointer;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .pane-switch button:hover {
+    color: var(--ink);
   }
 
   .pane-switch button[aria-pressed="true"] {
-    background: var(--card);
     color: var(--ink);
-    box-shadow: 0 0 0 1px var(--line);
+    border-bottom-color: var(--spark);
   }
 
   .split {
@@ -1645,6 +1828,21 @@
   .needs {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .cmd-stack .chip {
+    flex-wrap: nowrap;
+  }
+
+  .cmd-stack .chip-code {
+    flex-basis: auto;
+  }
+
+  .pick-tabs,
+  .install-steps .pick-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    width: auto;
   }
 }
 

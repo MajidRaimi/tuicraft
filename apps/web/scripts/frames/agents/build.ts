@@ -34,18 +34,9 @@ interface Candidate {
   signature: string;
 }
 
-interface Observed {
-  happened: HeroBeatId[];
-  ticked: boolean;
-  doneCounts: string[];
-  answerSeenInPrompt: boolean;
-  notes: string;
-}
-
 interface AgentSequenceFrameSet extends SequenceFrameSet {
   agentId: string;
   tuicraft: string;
-  observed: Observed;
 }
 
 const OUT = resolve(import.meta.dirname, "../../../content/frames");
@@ -103,7 +94,11 @@ function marker(meta: AgentRawMeta, name: Marker): number {
   return at;
 }
 
-function firstAt(samples: RawSample[], from: number, test: (sample: RawSample) => boolean): number | undefined {
+function firstAt(
+  samples: RawSample[],
+  from: number,
+  test: (sample: RawSample) => boolean,
+): number | undefined {
   return samples.find((sample) => sample.at >= from && test(sample))?.at;
 }
 
@@ -184,8 +179,12 @@ function withoutFinalNewline(ansi: string): string {
 function redact(sample: RawSample, profile: AgentProfile, extra: RegExp[]): Redacted {
   const [agent, sidecar] = sample.panes;
   return {
-    agent: emitLines(redactAgentLines(parsePane(withoutFinalNewline(agent?.ansi ?? "")), profile, agent?.width ?? 0, extra)),
-    sidecar: sidecar ? emitLines(redactSidecarLines(parsePane(withoutFinalNewline(sidecar.ansi)), extra)) : "",
+    agent: emitLines(
+      redactAgentLines(parsePane(withoutFinalNewline(agent?.ansi ?? "")), profile, agent?.width ?? 0, extra),
+    ),
+    sidecar: sidecar
+      ? emitLines(redactSidecarLines(parsePane(withoutFinalNewline(sidecar.ansi)), extra))
+      : "",
   };
 }
 
@@ -331,7 +330,8 @@ function verify(set: AgentSequenceFrameSet, profile: AgentProfile, extra: RegExp
   if (leak) throw new BuildError(`the set metadata still matches ${leak}`);
   if (set.observed.ticked) {
     const final = doneOf(plainText(frames.at(-1)?.sidecar ?? ""));
-    if (!final || final.done === 0) throw new BuildError("the run ticked steps but the final frame shows none");
+    if (!final || final.done === 0)
+      throw new BuildError("the run ticked steps but the final frame shows none");
   }
 }
 
@@ -377,9 +377,7 @@ function main(): void {
     beats,
     keypresses: keypressesFor(frames, beats),
     observed: {
-      happened: plans
-        .map((plan) => plan.id)
-        .filter((beatId) => beatId !== "steps-tick" || line.ticked),
+      happened: plans.map((plan) => plan.id).filter((beatId) => beatId !== "steps-tick" || line.ticked),
       ticked: line.ticked,
       doneCounts: line.doneCounts,
       answerSeenInPrompt: line.answerSeenInPrompt,

@@ -10,11 +10,12 @@ export function FinalCall() {
         <Image className="final-mark when-dark" src="/brand/mark-dark.svg" alt="" width={72} height={72} />
         <h2 id="final-title">Put the plan where you can see it.</h2>
         <p>
-          Add the skill, run <code>bunx tuicraft doctor</code> in Rex or tmux, and ask your agent for a plan.
+          Install the CLI and the skill, run <code>bunx tuicraft doctor</code> in Rex or tmux, and ask your
+          agent for a plan.
         </p>
         <div className="actions actions-center">
           <Link className="btn" href="#install">
-            Add it to Claude Code
+            Install tuicraft
           </Link>
           <a className="btn btn-quiet" href={REPO_URL}>
             Star on GitHub

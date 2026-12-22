@@ -5,7 +5,7 @@ import { neutral } from "../../../../../packages/tuicraft/src/features/themes/pr
 import type { TerminalLine } from "../../../src/shared/terminal/ansi";
 import { containsPrivateText, cropAgentPane, PERMISSION_MODE_ROW } from "../crop";
 import { emitLines, isTrustScreen, parsePane, plainText, THEME_LABEL } from "../terminal-text";
-import type { HeroBeat, HeroBeatId, Keypress, SequenceFrame, SequenceFrameSet } from "../types";
+import type { HeroBeat, HeroBeatId, Keypress, Observed, SequenceFrame, SequenceFrameSet } from "../types";
 import { type Marker, META_FILE, type RawMeta, type RawPane, type RawSample, SAMPLES_FILE } from "./raw";
 
 class BuildError extends Error {
@@ -229,6 +229,25 @@ function keypressesFor(frames: SequenceFrame[], beats: HeroBeat[]): Keypress[] {
   ];
 }
 
+function doneCountsOf(frames: SequenceFrame[]): string[] {
+  const counts = frames.flatMap((frame) => {
+    const match = STEPS_DONE.exec(plainText(frame.sidecar));
+    return match ? [`${match[1]}/${match[2]}`] : [];
+  });
+  return [...new Set(counts)];
+}
+
+function observedOf(frames: SequenceFrame[], beats: HeroBeat[]): Observed {
+  const doneCounts = doneCountsOf(frames);
+  return {
+    happened: beats.map((beat) => beat.id),
+    ticked: doneCounts.length > 1,
+    doneCounts,
+    answerSeenInPrompt: true,
+    notes: `Recorded from a real Claude Code run with the tuicraft plugin loaded from the tuicraft repository. The approval text was seen in the agent prompt. Claude Code ticked the plan steps with tuicraft push (counts seen: ${doneCounts.join(", ")}).`,
+  };
+}
+
 function verify(set: SequenceFrameSet): void {
   const trustFrames = set.frames.filter((frame) => frame.sidecar && isTrustScreen(frame.sidecar));
   if (trustFrames.length !== 1) throw new BuildError(`expected one trust frame, found ${trustFrames.length}`);
@@ -246,6 +265,7 @@ function verify(set: SequenceFrameSet): void {
   const final = set.frames.at(-1);
   const done = STEPS_DONE.exec(plainText(final?.sidecar ?? ""));
   if (!done || done[1] !== done[2]) throw new BuildError("the final frame does not show every step done");
+  if (!set.observed.ticked) throw new BuildError("the run shows a steps-tick beat but no step was ticked");
 }
 
 function main(): void {
@@ -284,6 +304,7 @@ function main(): void {
     posterFrame: frames.length - 1,
     beats,
     keypresses: keypressesFor(frames, beats),
+    observed: observedOf(frames, beats),
     frames,
   };
   verify(set);

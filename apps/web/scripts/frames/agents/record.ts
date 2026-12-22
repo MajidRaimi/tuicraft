@@ -7,7 +7,14 @@ import { type Marker, META_FILE, type RawSample, SAMPLES_FILE } from "../hero/ra
 import { RecordError, startTmuxSession, type TmuxSession, waitFor } from "../hero/session";
 import { type AgentProfile, profileFor } from "./profiles";
 import type { AgentRawMeta } from "./raw";
-import { agentCommand, installSkill, stageAgentEnv, stageAgentTmuxConfig, stageReleaseWrapper, TUICRAFT_RELEASE } from "./stage";
+import {
+  agentCommand,
+  installSkill,
+  stageAgentEnv,
+  stageAgentTmuxConfig,
+  stageReleaseWrapper,
+  TUICRAFT_RELEASE,
+} from "./stage";
 
 const COLS = 200;
 const ROWS = 48;
@@ -58,7 +65,10 @@ function options(): Options {
   return {
     profile,
     model: values.model,
-    passEnv: (values["pass-env"] ?? "").split(",").map((name) => name.trim()).filter(Boolean),
+    passEnv: (values["pass-env"] ?? "")
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean),
     raw: values.raw ?? join(tmpdir(), `tuicraft-agent-raw-${profile.id}`),
   };
 }
@@ -117,19 +127,6 @@ function lastScreens(recorder: Recorder): string {
   } catch (error) {
     return `the tmux session had already ended: ${String(error)}`;
   }
-}
-
-async function waitIdle(recorder: Recorder, checks: number, timeoutMs: number, what: string): Promise<void> {
-  let quiet = 0;
-  await waitFor(
-    () => {
-      quiet = busy(recorder) ? 0 : quiet + 1;
-      return quiet >= checks;
-    },
-    timeoutMs,
-    what,
-    500,
-  );
 }
 
 async function passAgentTrust(recorder: Recorder): Promise<void> {

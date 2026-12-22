@@ -37,6 +37,7 @@ Everything in the scene shape is present and means the same thing, plus:
 | `posterFrame` | number                       | Index of the frame to show at rest, before play starts and after it ends. It is the real final frame.                                       |
 | `beats`       | `HeroBeat[]`                 | The story in order: `{ id, caption, start, end }`, where `start` and `end` are inclusive frame indexes.                                     |
 | `keypresses`  | `Keypress[]`                 | `{ key, pane, frame }`: the key the user pressed as that frame ends. Use it to draw a keycap.                                               |
+| `observed`    | `Observed`                   | What the recorder saw: `{ happened, ticked, doneCounts, answerSeenInPrompt, notes }`. The site refuses a set whose beats it does not back.  |
 
 Each frame adds:
 

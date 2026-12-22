@@ -8,7 +8,7 @@ tuicraft is an agent skill and a CLI. Your agent (or you) describes an app in YA
 
 Typical uses:
 
-- A live plan the agent ticks off with `tuicraft push` as it works.
+- A live plan the skill asks the agent to tick off with `tuicraft push` as it works.
 - A decision laid out as a table of trade-offs, answered with one key press instead of a chat round trip.
 - A PR review, deploy watch, test watcher or git dashboard that keeps itself up to date.
 - A walkthrough of a codebase with a module tree, a flow diagram and real source files.
@@ -37,7 +37,7 @@ npx skills add MajidRaimi/tuicraft
 - **OpenCode** and **Pi** pick the skill up from `.agents/skills`.
 - **Other agents** (Codex, Gemini CLI, Cursor, Amp and more) install it the same way through the skills CLI. They are not yet tested.
 
-Claude Code, OpenCode and Pi are tested end to end (OpenCode did not tick the plan steps in that test). See [Agents](docs/agents.md) for what was tested and how answers reach each agent.
+Claude Code, OpenCode and Pi are tested end to end: each read the skill, opened a plan with an approve block, received the approval typed into its prompt and made the change. Ticking the plan steps is up to the agent and is not guaranteed. All three ticked them in the recorded runs, and OpenCode did not in an earlier test. See [Agents](docs/agents.md) for what was tested and how answers reach each agent.
 
 ## Quick start
 

@@ -6,7 +6,7 @@ export interface DocGroup {
 }
 
 const GROUPS: readonly { title: string; slugs: readonly string[] }[] = [
-  { title: "Start", slugs: ["getting-started", "how-it-works", "use-cases"] },
+  { title: "Start", slugs: ["getting-started", "agents", "how-it-works", "use-cases"] },
   { title: "Write apps", slugs: ["spec-reference", "blocks", "sources", "two-way", "themes"] },
   { title: "Run them", slugs: ["terminals", "trust-and-security", "cli", "faq"] },
 ];

@@ -28,6 +28,14 @@ export interface SequenceFrame extends CapturedFrame {
   sidecarCols: number;
 }
 
+export interface Observed {
+  happened: HeroBeatId[];
+  ticked: boolean;
+  doneCounts: string[];
+  answerSeenInPrompt: boolean;
+  notes: string;
+}
+
 export interface SequenceFrameSet extends FrameSet {
   kind: "sequence";
   agentCols: number;
@@ -39,5 +47,6 @@ export interface SequenceFrameSet extends FrameSet {
   posterFrame: number;
   beats: HeroBeat[];
   keypresses: Keypress[];
+  observed: Observed;
   frames: SequenceFrame[];
 }

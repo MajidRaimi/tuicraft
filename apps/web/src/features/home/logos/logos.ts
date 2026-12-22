@@ -28,26 +28,12 @@ export const LOGOS = {
     light: file("claude-code-lockup-on-light.svg", 14552, 2000),
     dark: file("claude-code-lockup-on-dark.svg", 8192, 2000),
   },
-  codex: {
-    name: "Codex",
-    light: file("codex-lockup-on-light.svg", 1638, 611),
-    dark: file("codex-lockup-on-dark.svg", 1638, 611),
-  },
-  geminiCli: { name: "Gemini CLI", light: file("gemini-cli.svg", 24, 24) },
+  claudeSpark: { name: "Claude Code", light: file("claude-spark.svg", 94, 94) },
+  pi: { name: "Pi", light: file("pi.svg", 560, 560) },
   openCode: {
     name: "OpenCode",
     light: file("opencode-light.svg", 512, 512),
     dark: file("opencode.svg", 512, 512),
-  },
-  amp: {
-    name: "Amp",
-    light: file("amp-wordmark-on-light.svg", 281, 144),
-    dark: file("amp-wordmark-on-dark.svg", 281, 144),
-  },
-  cursor: {
-    name: "Cursor",
-    light: file("cursor-cube-on-light.svg", 467, 532),
-    dark: file("cursor-cube-on-dark.svg", 467, 532),
   },
 } as const satisfies Record<string, LogoAsset>;
 

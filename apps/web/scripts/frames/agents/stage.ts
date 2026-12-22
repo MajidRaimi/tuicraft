@@ -41,10 +41,13 @@ export function stageAgentTmuxConfig(root: string): string {
 }
 
 export function installSkill(project: string, profile: AgentProfile): void {
-  const result = Bun.spawnSync(["npx", "-y", "skills", "add", SKILL_SOURCE, "-a", profile.skillsAgent, "-y"], {
-    cwd: project,
-    env: { ...process.env, CI: "1" },
-  });
+  const result = Bun.spawnSync(
+    ["npx", "-y", "skills", "add", SKILL_SOURCE, "-a", profile.skillsAgent, "-y"],
+    {
+      cwd: project,
+      env: { ...process.env, CI: "1" },
+    },
+  );
   if (result.exitCode !== 0 || !existsSync(join(project, SKILL_FILE)))
     throw new RecordError(`skills add failed: ${result.stderr.toString()}${result.stdout.toString()}`);
 }

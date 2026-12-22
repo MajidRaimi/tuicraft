@@ -5,11 +5,14 @@ import { type KeyboardEvent, useCallback, useRef, useState } from "react";
 const NEXT_KEYS = new Set(["ArrowDown", "ArrowRight"]);
 const PREVIOUS_KEYS = new Set(["ArrowUp", "ArrowLeft"]);
 
-export interface Tabs {
-  selected: number;
-  select: (index: number) => void;
+export interface TabKeys {
   register: (index: number) => (element: HTMLButtonElement | null) => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+}
+
+export interface Tabs extends TabKeys {
+  selected: number;
+  select: (index: number) => void;
 }
 
 function targetIndex(key: string, current: number, count: number): number | null {
@@ -20,8 +23,7 @@ function targetIndex(key: string, current: number, count: number): number | null
   return null;
 }
 
-export function useTabs(count: number, initial = 0): Tabs {
-  const [selected, setSelected] = useState(initial);
+export function useTabKeys(count: number, selected: number, select: (index: number) => void): TabKeys {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   const register = useCallback(
@@ -36,11 +38,17 @@ export function useTabs(count: number, initial = 0): Tabs {
       const next = targetIndex(event.key, selected, count);
       if (next === null) return;
       event.preventDefault();
-      setSelected(next);
+      select(next);
       buttons.current[next]?.focus();
     },
-    [selected, count],
+    [selected, count, select],
   );
 
-  return { selected, select: setSelected, register, onKeyDown };
+  return { register, onKeyDown };
+}
+
+export function useTabs(count: number, initial = 0): Tabs {
+  const [selected, setSelected] = useState(initial);
+  const keys = useTabKeys(count, selected, setSelected);
+  return { selected, select: setSelected, ...keys };
 }

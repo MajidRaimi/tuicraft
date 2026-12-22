@@ -1,4 +1,5 @@
 import type { TerminalPalette } from "@/shared/terminal/render-html";
+import type { LogoKey } from "../logos/logos";
 
 export interface HeroCue {
   pressY: boolean;
@@ -23,6 +24,13 @@ export interface HeroReel {
   agentPalette: TerminalPalette;
   sidecarPalette: TerminalPalette;
   rowCount: number;
+}
+
+export interface HeroRun {
+  id: string;
+  logo: LogoKey;
+  reel: HeroReel;
+  note: string;
 }
 
 export interface HeroView {

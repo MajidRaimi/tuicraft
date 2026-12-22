@@ -51,11 +51,7 @@ export const PROFILES: Readonly<Record<AgentId, AgentProfile>> = {
     ready: /\/storefront \(/,
     trustPrompt: /Trust project folder\?/,
     trustChoice: /→ Trust \(this session only\)/,
-    dropRows: [
-      /↑\d|\d%\/\d|\(auto\)/,
-      /\[Skill warnings\]|description exceeds \d+ characters/,
-      /~\//,
-    ],
+    dropRows: [/↑\d|\d%\/\d|\(auto\)/, /\[Skill warnings\]|description exceeds \d+ characters/, /~\//],
     blankInLine: [],
     noise: new RegExp(`${SHARED_NOISE}|Elapsed [\\d.]+s`, "g"),
   },
