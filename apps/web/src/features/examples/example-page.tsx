@@ -1,20 +1,18 @@
 import "./styles/examples.css";
 import Link from "next/link";
 import { type ExampleApp, listExamples } from "@/shared/content/examples";
-import { REPO_URL } from "@/shared/site";
 import { CommandChip } from "@/shared/ui/command-chip";
 import { CaptureWindow } from "./components/capture-window";
 import { ExamplePager } from "./components/example-pager";
 import { ExampleSource } from "./components/example-source";
 import { loadExampleCapture, showcaseOf } from "./example-capture";
+import { exampleFileUrl, exampleLabelOf, exampleOpenCommands } from "./example-meta";
 import { exampleNeighbours } from "./example-order";
-
-const DEFAULT_OPEN = (name: string) => [`tuicraft open packages/tuicraft/examples/${name}.yaml`];
 
 export function ExamplePage({ example }: { example: ExampleApp }) {
   const entry = showcaseOf(example);
   const capture = loadExampleCapture(example);
-  const label = entry?.label ?? example.title;
+  const label = exampleLabelOf(example);
   return (
     <div className="ex-page">
       <Link href="/examples/" className="ex-back">
@@ -38,7 +36,7 @@ export function ExamplePage({ example }: { example: ExampleApp }) {
                 install steps
               </Link>
               .
-              <CommandChip commands={entry?.open ?? DEFAULT_OPEN(example.name)} label={`${label} command`} />
+              <CommandChip commands={exampleOpenCommands(example)} label={`${label} command`} />
             </dd>
           </div>
         </dl>
@@ -60,7 +58,7 @@ export function ExamplePage({ example }: { example: ExampleApp }) {
         </figure>
         <div className="ex-detail-source">
           <ExampleSource source={example.source} path={example.path} />
-          <a href={`${REPO_URL}/blob/main/${example.path}`} className="ex-github">
+          <a href={exampleFileUrl(example)} className="ex-github">
             View the file on GitHub
           </a>
         </div>

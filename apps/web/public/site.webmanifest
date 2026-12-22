@@ -1,6 +1,13 @@
 {
+  "id": "/",
   "name": "tuicraft",
   "short_name": "tuicraft",
+  "description": "A live terminal app in a pane beside your coding agent, for Claude Code, OpenCode and Pi in tmux or Rex.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "categories": ["developer", "productivity", "utilities"],
   "icons": [
     {
       "src": "web-app-manifest-192x192.png",
