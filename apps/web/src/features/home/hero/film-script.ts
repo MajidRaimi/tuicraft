@@ -56,5 +56,7 @@ export function chapterIndexAt(script: FilmScript, progress: number): number {
 }
 
 export function seekPoint(script: FilmScript, frame: number): number {
-  return Math.max(script.frameAt[frame] ?? 0, FILM_LEAD * 2);
+  const from = script.frameAt[frame] ?? 0;
+  const landing = script.cues.find((cue) => cue.at >= from && cue.view.frame === frame);
+  return Math.max(landing?.at ?? from, FILM_LEAD * 2);
 }

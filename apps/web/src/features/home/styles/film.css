@@ -96,12 +96,18 @@ html.lenis body {
     min-height: 700px
   ) {
   :root:not([data-motion="off"]) .hero-stage {
-    --stage-chrome: 172px;
+    --stage-chrome: 212px;
     --window-ratio: 1.75;
     position: sticky;
     top: calc(var(--pin-top) + 14px);
     max-width: min(100%, calc((100svh - var(--pin-top) - var(--stage-chrome)) * var(--window-ratio)));
     margin-inline: auto;
+  }
+
+  @media (max-width: 1080px) {
+    :root:not([data-motion="off"]) .hero-stage {
+      --stage-chrome: 256px;
+    }
   }
 
   :root:not([data-motion="off"]) .hero-track::after {

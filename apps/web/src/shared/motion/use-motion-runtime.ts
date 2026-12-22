@@ -22,6 +22,7 @@ export function useMotionRuntime(): void {
         if (cancelled) return;
         const runtime = startMotion();
         stop = runtime.destroy;
+        delete document.documentElement.dataset.motion;
         attach(runtime);
       })
       .catch((error: unknown) => {

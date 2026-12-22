@@ -7,6 +7,7 @@ import { WindowChrome } from "../window/window-chrome";
 import { HeroChapters } from "./hero-chapters";
 import { HeroNotes } from "./hero-notes";
 import { PaneSwitch } from "./pane-switch";
+import { settledView } from "./replay-script";
 import { RunTabs, runTabId } from "./run-tabs";
 import type { HeroFrame, HeroReel, HeroRun, HeroView } from "./types";
 import { useFilmCapable, useHeroFilm } from "./use-hero-film";
@@ -104,7 +105,7 @@ export function HeroPlayer({ runs }: HeroPlayerProps) {
   const { pane, choose: choosePane } = usePaneChoice();
   const reel = run?.reel;
   if (!run || !reel) return null;
-  const view = film.view ?? replay.view;
+  const view = film.view ?? (filmCapable ? settledView(reel.poster) : replay.view);
   const frame = reel.frames[view.frame] ?? reel.frames[reel.poster];
   if (!frame) return null;
   const shownPane = frame.sidecarCols > 0 ? pane : "agent";
