@@ -4,7 +4,7 @@ Build any live terminal app and open it next to your agent session.
 
 tuicraft is a CLI and an agent skill. An app is a YAML spec of blocks (steps, tables, stats, logs, trees, diffs, code, progress bars, sparklines) bound to live data sources (shell commands, files, HTTP endpoints, log streams, values the agent pushes). tuicraft renders it with [OpenTUI](https://github.com/anomalyco/opentui) in a sidecar pane beside your agent, follows the terminal's light or dark mode, and types answers from two-way blocks (approve, choose, multi-select, input, checklist) into the agent's pane.
 
-> Coming soon to npm. Until it is published, run the CLI from a clone of [the repository](https://github.com/MajidRaimi/tuicraft).
+> Needs [Bun](https://bun.sh) 1.3 or later. Run it with `bunx tuicraft`, or install it with `bun add -g tuicraft`.
 
 ## Requirements
 

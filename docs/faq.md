@@ -8,7 +8,7 @@ order: 12
 
 ## Is tuicraft on npm?
 
-Not yet. It is coming soon to npm, and then `bunx tuicraft` will run it. Until then, clone the repository, run `bun install`, and use `bun packages/tuicraft/src/cli.ts`. See [Getting started](./getting-started.md#install-the-cli).
+Yes. `bunx tuicraft` runs it without installing, and `bun add -g tuicraft` puts it on your `PATH`. Both need Bun 1.3 or later. See [Getting started](./getting-started.md#install-the-cli).
 
 ## Which terminals work?
 

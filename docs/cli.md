@@ -10,7 +10,7 @@ order: 10
 tuicraft <command> [options]
 ```
 
-Run it as `bunx tuicraft` (Bun 1.3 or newer). The package is coming soon to npm; until then, run `bun packages/tuicraft/src/cli.ts` from a clone. `tuicraft help <command>` prints the details of one command, and `--help` after any command does the same.
+Run it as `bunx tuicraft` (Bun 1.3 or newer), or install it with `bun add -g tuicraft`. `tuicraft help <command>` prints the details of one command, and `--help` after any command does the same.
 
 | Command             | What it does                                    |
 | ------------------- | ----------------------------------------------- |
