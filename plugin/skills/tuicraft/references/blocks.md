@@ -22,6 +22,8 @@ Tones: `neutral`, `info`, `success`, `warning`, `danger`, `accent`.
 | `text`  | string    | Required.                                    |
 | `level` | 1, 2 or 3 | Default 1. Level 1 is upper case and strong. |
 
+Optional. Use it to split sections; an app does not need one at the top, since its title is not drawn in the pane.
+
 ```yaml
 - heading: { text: Rollout, level: 2 }
 ```

@@ -22,7 +22,7 @@ describe("valid apps", () => {
     if (!result.ok) throw new Error(formatIssues(result.issues));
     expect(result.app.title).toBe("Auth rollout");
     expect(Object.keys(result.app.sources)).toEqual(["steps", "clock"]);
-    expect(result.app.layout.map((node) => node.type)).toEqual(["heading", "callout", "columns", "approve"]);
+    expect(result.app.layout.map((node) => node.type)).toEqual(["callout", "columns", "approve"]);
   });
 
   test("parses the starter that `tuicraft new` writes", () => {

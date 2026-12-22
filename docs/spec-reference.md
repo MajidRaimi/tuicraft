@@ -23,7 +23,7 @@ An app is a YAML or JSON document. tuicraft validates it before anything opens; 
 
 | Key           | Type   | Required | Notes                                                                                            |
 | ------------- | ------ | -------- | ------------------------------------------------------------------------------------------------ |
-| `title`       | string | yes      | Names the app on the trust screen and in CLI output. For a title in the pane, add a `heading`.   |
+| `title`       | string | yes      | Names the app on the trust screen and in CLI output. The pane does not draw it.                  |
 | `description` | string | no       | One sentence on what the app is for.                                                             |
 | `theme`       | string | no       | A theme id such as `tokyo-night`. Unknown ids fall back to `neutral`. See [Themes](./themes.md). |
 | `sources`     | map    | no       | Source name to source. Names start with a letter and use letters, digits, `-` and `_`.           |
@@ -39,7 +39,6 @@ sources:
       - { title: Read the current auth flow, status: done }
       - { title: Add the OAuth provider, status: active }
 layout:
-  - heading: { text: Auth rollout }
   - steps: { bind: steps }
 ```
 
@@ -77,6 +76,8 @@ layout:
 | ------- | --------------- | -------- | ----------------------------------------------------------------------- |
 | `text`  | string          | yes      |                                                                         |
 | `level` | `1`, `2` or `3` | no       | Default 1. Level 1 is upper case and bold, level 2 bold, level 3 muted. |
+
+Optional. Use it to split sections. An app does not need one at the top, because its title is not drawn in the pane.
 
 ```yaml
 - heading: { text: Deploy, level: 2 }

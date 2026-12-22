@@ -11,10 +11,10 @@ An app is a YAML (or JSON) file with a title, named **sources** of live data, an
 ```text
  agent pane                         sidecar pane
 +-----------------------------+    +--------------------------+
-| > tuicraft open plan        |    | Auth rollout              |
-| opened "Auth rollout"       |    |  ├─ ✓ Read the auth flow  |
-|                             |    |  ├─ ⠋ Add the provider    |
-| > Approved phase 2, go ahead|<---|  ╰─ ○ Migrate sessions    |
+| > tuicraft open plan        |    |  ├─ ✓ Read the auth flow  |
+| opened "Auth rollout"       |    |  ├─ ⠋ Add the provider    |
+|                             |    |  ╰─ ○ Migrate sessions    |
+| > Approved phase 2, go ahead|<---|                           |
 |                             |    |  [ Y Ship ] [ N Hold ]    |
 +-----------------------------+    +--------------------------+
 ```
