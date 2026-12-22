@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: DocRouteProps): Promise<Metad
     title: doc.title,
     description: doc.description,
     path: docPath(doc.slug),
-    article: { dates: gitDatesOf(doc.path) },
+    type: "article",
+    dates: gitDatesOf(doc.path),
     markdownPath: docMarkdownPath(doc.slug),
   });
 }

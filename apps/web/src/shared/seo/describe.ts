@@ -1,5 +1,7 @@
 const SENTENCE = /\S.*?[.!?]+(?=\s|$)/g;
 const DESCRIPTION_LIMIT = 200;
+const MIN_FENCE_LENGTH = 3;
+const BACKTICK_RUN = /`+/g;
 
 export function clampToSentences(text: string, limit = DESCRIPTION_LIMIT): string {
   if (text.length <= limit) return text;
@@ -12,6 +14,6 @@ export function clampToSentences(text: string, limit = DESCRIPTION_LIMIT): strin
 }
 
 export function codeFence(source: string): string {
-  const longestRun = Math.max(0, ...(source.match(/`+/g) ?? []).map((run) => run.length));
-  return "`".repeat(Math.max(3, longestRun + 1));
+  const longestRun = Math.max(0, ...(source.match(BACKTICK_RUN) ?? []).map((run) => run.length));
+  return "`".repeat(Math.max(MIN_FENCE_LENGTH, longestRun + 1));
 }

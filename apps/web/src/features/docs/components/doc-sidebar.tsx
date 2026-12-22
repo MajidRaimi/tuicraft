@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { docPath } from "../doc-paths";
 import type { DocGroup } from "../docs-nav";
 
 interface DocSidebarProps {
@@ -15,7 +16,7 @@ function DocLinks({ groups, active }: DocSidebarProps) {
           <ul>
             {group.docs.map((doc) => (
               <li key={doc.slug}>
-                <Link href={`/docs/${doc.slug}/`} aria-current={doc.slug === active ? "page" : undefined}>
+                <Link href={docPath(doc.slug)} aria-current={doc.slug === active ? "page" : undefined}>
                   {doc.title}
                 </Link>
               </li>

@@ -1,7 +1,7 @@
 import type { ExampleApp } from "@/shared/content/examples";
 import { findShowcase } from "@/shared/content/showcase";
 import { clampToSentences } from "@/shared/seo/describe";
-import { REPO_URL } from "@/shared/site";
+import { repoFileUrl } from "@/shared/site";
 
 export const EXAMPLES_PATH = "/examples/";
 
@@ -14,7 +14,7 @@ export function exampleMarkdownPath(name: string): string {
 }
 
 export function exampleFileUrl(example: ExampleApp): string {
-  return `${REPO_URL}/blob/main/${example.path}`;
+  return repoFileUrl(example.path);
 }
 
 export function exampleLabelOf(example: ExampleApp): string {

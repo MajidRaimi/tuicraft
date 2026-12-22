@@ -37,7 +37,11 @@ export const CLI_CHECK_COMMAND = "bunx tuicraft doctor";
 
 export const SKILL_COMMAND = "npx skills add MajidRaimi/tuicraft";
 
-export const SECURITY_POLICY_URL = `${REPO_URL}/blob/main/SECURITY.md`;
+export function repoFileUrl(path: string): string {
+  return `${REPO_URL}/blob/main/${path}`;
+}
+
+export const SECURITY_POLICY_URL = repoFileUrl("SECURITY.md");
 
 export const NAV_LINKS = [
   { href: "/docs/getting-started/", label: "Docs" },

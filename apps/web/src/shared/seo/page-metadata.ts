@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import type { FileDates } from "../content/git-dates";
 import { AUTHOR_URL, OG_IMAGE, SITE_NAME } from "../site";
 
+type PageType = "website" | "article";
+type OpenGraph = NonNullable<Metadata["openGraph"]>;
+
 interface PageMetadataInput {
   title: string;
   description: string;
   path: string;
-  article?: { dates?: FileDates | undefined } | undefined;
+  type?: PageType;
+  dates?: FileDates | undefined;
   markdownPath?: string | undefined;
 }
 
-type OpenGraph = NonNullable<Metadata["openGraph"]>;
-
-function articleGraph(dates: FileDates | undefined): OpenGraph {
+function openGraphType(type: PageType, dates: FileDates | undefined): OpenGraph {
+  if (type === "website") return { type };
   return {
-    type: "article",
+    type,
     authors: [AUTHOR_URL],
     ...(dates ? { publishedTime: dates.created, modifiedTime: dates.modified } : {}),
   };
@@ -24,7 +27,8 @@ export function pageMetadata({
   title,
   description,
   path,
-  article,
+  type = "website",
+  dates,
   markdownPath,
 }: PageMetadataInput): Metadata {
   const socialTitle = `${title} | ${SITE_NAME}`;
@@ -41,7 +45,7 @@ export function pageMetadata({
       title: socialTitle,
       description,
       images: [OG_IMAGE],
-      ...(article ? articleGraph(article.dates) : { type: "website" }),
+      ...openGraphType(type, dates),
     },
     twitter: {
       card: "summary_large_image",

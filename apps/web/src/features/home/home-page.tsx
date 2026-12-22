@@ -1,7 +1,7 @@
 import "./styles/home.css";
 import "./styles/machine.css";
 import { JsonLd } from "@/shared/seo/json-ld";
-import { absoluteUrl, ogImageNode, reference, SCHEMA_ID } from "@/shared/seo/schema";
+import { absoluteUrl, ogImageNode, reference, SCHEMA_CONTEXT, SCHEMA_ID } from "@/shared/seo/schema";
 import {
   CLI_VERSION,
   LICENSE_URL,
@@ -23,7 +23,7 @@ import { Trust } from "./trust/trust";
 import { WorksWith } from "./works/works-with";
 
 const SOFTWARE_SCHEMA = {
-  "@context": "https://schema.org",
+  "@context": SCHEMA_CONTEXT,
   "@type": "SoftwareApplication",
   "@id": SCHEMA_ID.software,
   name: SITE_NAME,

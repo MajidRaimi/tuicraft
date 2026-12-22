@@ -9,6 +9,10 @@ export interface FileDates {
   modified: string;
 }
 
+function isGitFailure(error: unknown): boolean {
+  return error instanceof Error && ("status" in error || "code" in error);
+}
+
 function git(args: readonly string[]): string | undefined {
   try {
     return execFileSync("git", args, {
@@ -16,8 +20,9 @@ function git(args: readonly string[]): string | undefined {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
-  } catch {
-    return undefined;
+  } catch (error) {
+    if (isGitFailure(error)) return undefined;
+    throw error;
   }
 }
 

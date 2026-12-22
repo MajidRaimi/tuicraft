@@ -1,7 +1,6 @@
 import type { FaqEntry } from "@/shared/seo/schema";
-import { plainHeading } from "./outline/outline";
+import { markdownLines, plainInline } from "./outline/outline";
 
-const FENCE = /^\s*(```|~~~)/;
 const QUESTION = /^##\s+(.+?)\s*#*\s*$/;
 
 interface DraftEntry {
@@ -10,17 +9,15 @@ interface DraftEntry {
 }
 
 function plainAnswer(lines: readonly string[]): string {
-  return plainHeading(lines.join(" ")).replace(/\s+/g, " ").trim();
+  return plainInline(lines.join(" ")).replace(/\s+/g, " ").trim();
 }
 
 export function faqEntriesOf(markdown: string): FaqEntry[] {
   const drafts: DraftEntry[] = [];
-  let fenced = false;
-  for (const line of markdown.split("\n")) {
-    if (FENCE.test(line)) fenced = !fenced;
-    const question = fenced ? null : QUESTION.exec(line);
-    if (question?.[1]) drafts.push({ question: plainHeading(question[1]), lines: [] });
-    else drafts.at(-1)?.lines.push(line);
+  for (const { text, inCode } of markdownLines(markdown)) {
+    const question = inCode ? null : QUESTION.exec(text);
+    if (question?.[1]) drafts.push({ question: plainInline(question[1]), lines: [] });
+    else drafts.at(-1)?.lines.push(text);
   }
   return drafts
     .map((draft) => ({ question: draft.question, answer: plainAnswer(draft.lines) }))

@@ -1,6 +1,7 @@
 import "./styles/docs.css";
 import Link from "next/link";
 import { DocsShell } from "./components/docs-shell";
+import { docPath } from "./doc-paths";
 import { docGroups } from "./docs-nav";
 
 const groupId = (title: string) => `docs-${title.toLowerCase().replace(/\s+/g, "-")}`;
@@ -26,7 +27,7 @@ export function DocsIndexPage() {
               <ul>
                 {group.docs.map((doc) => (
                   <li key={doc.slug}>
-                    <Link href={`/docs/${doc.slug}/`} className="doc-index-link">
+                    <Link href={docPath(doc.slug)} className="doc-index-link">
                       <span className="doc-index-title">{doc.title}</span>
                       <span className="doc-index-desc">{doc.description}</span>
                     </Link>

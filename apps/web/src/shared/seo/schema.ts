@@ -36,6 +36,8 @@ interface PageInput {
   dates?: FileDates | undefined;
 }
 
+export const SCHEMA_CONTEXT = "https://schema.org";
+
 export const SCHEMA_ID = {
   website: `${SITE_URL}/#website`,
   author: `${SITE_URL}/#author`,
@@ -49,7 +51,7 @@ export function absoluteUrl(path: string): string {
 }
 
 export function schemaGraph(nodes: readonly SchemaNode[]): SchemaNode {
-  return { "@context": "https://schema.org", "@graph": nodes };
+  return { "@context": SCHEMA_CONTEXT, "@graph": nodes };
 }
 
 export function reference(id: string): SchemaNode {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { findShowcase } from "@/shared/content/showcase";
+import { examplePath } from "../example-meta";
 import type { ExampleNeighbours } from "../example-order";
 
 function labelOf(name: string, title: string): string {
@@ -11,7 +12,7 @@ export function ExamplePager({ previous, next }: ExampleNeighbours) {
   return (
     <nav aria-label="Previous and next example" className="ex-pager">
       {previous ? (
-        <Link href={`/examples/${previous.name}/`} className="ex-pager-link" rel="prev">
+        <Link href={examplePath(previous.name)} className="ex-pager-link" rel="prev">
           <span className="ex-pager-dir">
             <span aria-hidden="true">←</span> Previous
           </span>
@@ -21,7 +22,7 @@ export function ExamplePager({ previous, next }: ExampleNeighbours) {
         <span />
       )}
       {next ? (
-        <Link href={`/examples/${next.name}/`} className="ex-pager-link ex-pager-next" rel="next">
+        <Link href={examplePath(next.name)} className="ex-pager-link ex-pager-next" rel="next">
           <span className="ex-pager-dir">
             Next <span aria-hidden="true">→</span>
           </span>
