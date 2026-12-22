@@ -75,8 +75,11 @@ function frameSteps(reel: HeroReel, index: number): ReplayStep[] {
   );
 }
 
+export function stepsByFrame(reel: HeroReel): ReplayStep[][] {
+  return reel.frames.map((_, index) => (index === 0 ? openingStep(reel) : frameSteps(reel, index)));
+}
+
 export function buildReplay(reel: HeroReel): ReplayStep[] {
   const rest: ReplayStep = { view: settledView(reel.poster), wait: REST_MS };
-  const body = reel.frames.flatMap((_, index) => (index === 0 ? openingStep(reel) : frameSteps(reel, index)));
-  return [rest, ...body];
+  return [rest, ...stepsByFrame(reel).flat()];
 }

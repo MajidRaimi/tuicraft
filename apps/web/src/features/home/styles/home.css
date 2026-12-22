@@ -523,19 +523,19 @@
   display: none;
 }
 
-.hero-caption {
+.hero-rail,
+.hero-notes {
   display: grid;
   margin-top: 16px;
 }
 
-.hero-caption-run {
+.hero-rail-run,
+.hero-note {
   grid-area: 1 / 1;
-  display: grid;
-  align-content: start;
-  gap: 14px;
 }
 
-.hero-caption-run:not([data-active]) {
+.hero-rail-run:not([data-active]),
+.hero-note:not([data-active]) {
   visibility: hidden;
 }
 
@@ -614,7 +614,7 @@
   max-width: 880px;
 }
 
-.hero-caption .shot-caption {
+.hero-notes .shot-caption {
   margin-top: 0;
 }
 
@@ -706,7 +706,7 @@
   padding: 120px 0;
   background: var(--night);
   color: #f4f3ef;
-  overflow: hidden;
+  overflow: clip;
 }
 
 [data-theme="dark"] .problem {

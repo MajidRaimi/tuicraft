@@ -1,66 +1,62 @@
-import { useMemo } from "react";
-import { ReplayControls } from "./replay-controls";
-import { type Chapter, chapterAt, chaptersOf } from "./replay-script";
+import { type Ref, useMemo } from "react";
+import type { FilmSpan } from "./film-script";
+import { ReplayControls, type ReplayMode } from "./replay-controls";
+import { chapterAt, chaptersOf } from "./replay-script";
 import type { HeroRun } from "./types";
 
-interface ReplayHandlers {
+interface HeroChaptersProps {
+  runs: readonly HeroRun[];
+  selected: number;
+  frame: number;
+  chapter: number | null;
+  mode: ReplayMode;
+  spans: readonly FilmSpan[];
   playing: boolean;
+  railRef: Ref<HTMLDivElement>;
   onToggle: () => void;
   onJump: (frame: number) => void;
 }
 
-interface HeroCaptionProps extends ReplayHandlers {
-  runs: readonly HeroRun[];
-  selected: number;
-  frame: number;
-}
+const NO_SPANS: readonly FilmSpan[] = [];
 
-interface RunCaptionProps extends ReplayHandlers {
-  run: HeroRun;
-  chapters: readonly Chapter[];
-  active: boolean;
-  frame: number;
-}
-
-function RunCaption({ run, chapters, active, frame, playing, onToggle, onJump }: RunCaptionProps) {
-  return (
-    <div
-      className="hero-caption-run"
-      data-active={active || undefined}
-      aria-hidden={active ? undefined : true}
-      inert={!active}
-    >
-      <ReplayControls
-        playing={playing}
-        chapters={chapters}
-        current={active ? chapterAt(chapters, frame) : -1}
-        onToggle={onToggle}
-        onJump={onJump}
-      />
-      <p className="shot-caption">
-        <span className="cap-index">Fig 1</span>
-        <span>{run.note}</span>
-      </p>
-    </div>
-  );
-}
-
-export function HeroCaption({ runs, selected, frame, playing, onToggle, onJump }: HeroCaptionProps) {
+export function HeroChapters({
+  runs,
+  selected,
+  frame,
+  chapter,
+  mode,
+  spans,
+  playing,
+  railRef,
+  onToggle,
+  onJump,
+}: HeroChaptersProps) {
   const chapterSets = useMemo(() => runs.map((run) => chaptersOf(run.reel.frames)), [runs]);
   return (
-    <figcaption className="hero-caption">
-      {runs.map((run, index) => (
-        <RunCaption
-          key={run.id}
-          run={run}
-          chapters={chapterSets[index] ?? []}
-          active={index === selected}
-          frame={frame}
-          playing={playing}
-          onToggle={onToggle}
-          onJump={onJump}
-        />
-      ))}
-    </figcaption>
+    <div className="hero-rail" ref={railRef}>
+      {runs.map((run, index) => {
+        const active = index === selected;
+        const chapters = chapterSets[index] ?? [];
+        return (
+          <div
+            key={run.id}
+            className="hero-rail-run"
+            data-active={active || undefined}
+            aria-hidden={active ? undefined : true}
+            inert={!active}
+          >
+            <ReplayControls
+              mode={mode}
+              playing={playing}
+              chapters={chapters}
+              spans={active ? spans : NO_SPANS}
+              current={active ? (chapter ?? chapterAt(chapters, frame)) : -1}
+              onToggle={onToggle}
+              onJump={onJump}
+            />
+          </div>
+        );
+      })}
+    </div>
   );
 }

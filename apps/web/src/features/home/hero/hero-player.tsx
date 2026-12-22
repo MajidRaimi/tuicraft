@@ -4,10 +4,12 @@ import { type CSSProperties, useId, useMemo, useRef } from "react";
 import { useInView } from "@/shared/hooks/use-in-view";
 import { TerminalHtml } from "@/shared/terminal/components/terminal-html";
 import { WindowChrome } from "../window/window-chrome";
-import { HeroCaption } from "./hero-caption";
+import { HeroChapters } from "./hero-chapters";
+import { HeroNotes } from "./hero-notes";
 import { PaneSwitch } from "./pane-switch";
 import { RunTabs, runTabId } from "./run-tabs";
 import type { HeroFrame, HeroReel, HeroRun, HeroView } from "./types";
+import { useFilmCapable, useHeroFilm } from "./use-hero-film";
 import { useHeroReplay } from "./use-hero-replay";
 import { usePaneChoice } from "./use-pane-choice";
 
@@ -88,46 +90,67 @@ function SplitView({ reel, frame, view, shownPane }: SplitViewProps) {
 
 export function HeroPlayer({ runs }: HeroPlayerProps) {
   const figure = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const lift = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const inView = useInView(figure, { rootMargin: "60px 0px" });
   const reels = useMemo(() => runs.map((run) => run.reel), [runs]);
-  const { run: selected, view, playing, toggle, jumpTo, choose } = useHeroReplay(reels, inView);
+  const filmCapable = useFilmCapable();
+  const replay = useHeroReplay(reels, inView, !filmCapable);
+  const run = runs[replay.run] ?? runs[0];
+  const film = useHeroFilm({ track, stage, lift, rail }, run?.reel);
   const { pane, choose: choosePane } = usePaneChoice();
-  const run = runs[selected] ?? runs[0];
   const reel = run?.reel;
   if (!run || !reel) return null;
+  const view = film.view ?? replay.view;
   const frame = reel.frames[view.frame] ?? reel.frames[reel.poster];
   if (!frame) return null;
   const shownPane = frame.sidecarCols > 0 ? pane : "agent";
+  const jump = (target: number) => {
+    if (!film.seek(target)) replay.jumpTo(target);
+  };
 
   return (
     <figure ref={figure} className="hero-shot">
-      <div className="hero-bar">
-        <RunTabs runs={runs} selected={selected} panelId={panelId} onSelect={choose} />
-        <PaneSwitch shown={shownPane} onChoose={choosePane} />
+      <div ref={track} className="hero-track">
+        <div ref={stage} className="hero-stage">
+          <div className="hero-bar">
+            <RunTabs runs={runs} selected={replay.run} panelId={panelId} onSelect={replay.choose} />
+            <PaneSwitch shown={shownPane} onChoose={choosePane} />
+          </div>
+          <div id={panelId} role="tabpanel" aria-labelledby={runTabId(run)}>
+            <div ref={lift} className="hero-lift">
+              <WindowChrome
+                className="hero-window"
+                title={
+                  <>
+                    <span>{reel.agentLabel}</span>
+                    <span className="wt-sep" aria-hidden="true" />
+                    <span className="wt-side">tuicraft</span>
+                  </>
+                }
+              >
+                <SplitView reel={reel} frame={frame} view={view} shownPane={shownPane} />
+              </WindowChrome>
+            </div>
+          </div>
+          <HeroChapters
+            runs={runs}
+            selected={replay.run}
+            frame={view.frame}
+            chapter={film.chapter}
+            mode={film.capable ? "film" : "replay"}
+            spans={film.spans}
+            playing={replay.playing}
+            railRef={rail}
+            onToggle={replay.toggle}
+            onJump={jump}
+          />
+        </div>
       </div>
-      <div id={panelId} role="tabpanel" aria-labelledby={runTabId(run)}>
-        <WindowChrome
-          className="hero-window"
-          title={
-            <>
-              <span>{reel.agentLabel}</span>
-              <span className="wt-sep" aria-hidden="true" />
-              <span className="wt-side">tuicraft</span>
-            </>
-          }
-        >
-          <SplitView reel={reel} frame={frame} view={view} shownPane={shownPane} />
-        </WindowChrome>
-      </div>
-      <HeroCaption
-        runs={runs}
-        selected={selected}
-        frame={view.frame}
-        playing={playing}
-        onToggle={toggle}
-        onJump={jumpTo}
-      />
+      <HeroNotes runs={runs} selected={replay.run} />
     </figure>
   );
 }
