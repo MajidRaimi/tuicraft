@@ -1,5 +1,6 @@
 import "./styles/home.css";
 import "./styles/machine.css";
+import "./styles/film.css";
 import { JsonLd } from "@/shared/seo/json-ld";
 import { CLI_VERSION, NPM_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/shared/site";
 import { FinalCall } from "./final/final-call";
@@ -7,6 +8,7 @@ import { Hero } from "./hero/hero";
 import { HowItWorks } from "./how/how-it-works";
 import { Install } from "./install/install";
 import { Moment } from "./moment/moment";
+import { HomeMotion } from "./motion/home-motion";
 import { Problem } from "./problem/problem";
 import { Scenes } from "./scenes/scenes";
 import { Trust } from "./trust/trust";
@@ -34,15 +36,17 @@ export function HomePage() {
   return (
     <>
       <JsonLd data={SOFTWARE_SCHEMA} />
-      <Hero />
-      <Problem />
-      <Moment />
-      <HowItWorks />
-      <Trust />
-      <Scenes />
-      <WorksWith />
-      <Install />
-      <FinalCall />
+      <HomeMotion>
+        <Hero />
+        <Problem />
+        <Moment />
+        <HowItWorks />
+        <Trust />
+        <Scenes />
+        <WorksWith />
+        <Install />
+        <FinalCall />
+      </HomeMotion>
     </>
   );
 }

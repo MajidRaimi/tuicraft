@@ -1,0 +1,161 @@
+:root {
+  --pin-top: 65px;
+  --film-length: 260svh;
+  --story-length: 130svh;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.split-word-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.film-hint {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 13px / 1 var(--font-mono);
+}
+
+.film-hint-wheel {
+  position: relative;
+  width: 11px;
+  height: 16px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.film-hint-wheel::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2px;
+  height: 4px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--spark);
+  animation: film-wheel 1.6s var(--ease) infinite;
+}
+
+@keyframes film-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.hero-controls[data-mode="film"] .hero-chapters button {
+  position: relative;
+}
+
+.hero-controls[data-mode="film"] .hero-chapters button[aria-current="step"] {
+  border-top-color: var(--line);
+}
+
+.hero-controls[data-mode="film"] .hero-chapters button::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--spark);
+  transform-origin: 0 50%;
+  transform: scaleX(clamp(0, (var(--film, 0) - var(--from, 0)) / (var(--to, 1) - var(--from, 0)), 1));
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (
+    min-height: 700px
+  ) {
+  :root:not([data-motion="off"]) .hero-stage {
+    --stage-chrome: 212px;
+    --window-ratio: 1.75;
+    position: sticky;
+    top: calc(var(--pin-top) + 14px);
+    max-width: min(100%, calc((100svh - var(--pin-top) - var(--stage-chrome)) * var(--window-ratio)));
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1080px) {
+    :root:not([data-motion="off"]) .hero-stage {
+      --stage-chrome: 256px;
+    }
+  }
+
+  :root:not([data-motion="off"]) .hero-track::after {
+    content: "";
+    display: block;
+    height: var(--film-length);
+  }
+
+  :root:not([data-motion="off"]) .hero-lift {
+    transform: perspective(2200px) rotateX(13deg) scale(0.93);
+    transform-origin: 50% 0%;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1081px) and (
+    min-height: 760px
+  ) {
+  :root:not([data-motion="off"]) .problem {
+    padding: 0;
+  }
+
+  :root:not([data-motion="off"]) .problem::after {
+    content: "";
+    display: block;
+    height: var(--story-length);
+  }
+
+  :root:not([data-motion="off"]) .problem-stage {
+    position: sticky;
+    top: var(--pin-top);
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--pin-top));
+    padding-block: 72px;
+  }
+
+  :root:not([data-motion="off"]) .problem-figure .scroll-track {
+    animation: none;
+  }
+
+  :root:not([data-motion="off"]) .problem-figure .scroll-track .hl {
+    color: #ffb224;
+    transition: none;
+  }
+
+  :root:not([data-motion="off"]) .problem-figure .landing-lines li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

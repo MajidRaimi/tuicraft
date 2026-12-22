@@ -1,4 +1,5 @@
 import { Reveal } from "@/shared/ui/reveal";
+import { ProblemStory } from "./problem-story";
 
 interface TranscriptLine {
   text: string;
@@ -31,7 +32,7 @@ const PICKED = TRANSCRIPT.filter((line) => line.pick);
 
 export function Problem() {
   return (
-    <section className="problem" aria-labelledby="problem-title">
+    <ProblemStory labelledBy="problem-title">
       <div className="wrap problem-grid">
         <div className="problem-copy">
           <h2 id="problem-title">Everything your agent does ends up in one long scroll.</h2>
@@ -45,16 +46,20 @@ export function Problem() {
         </div>
         <Reveal as="figure" className="problem-figure">
           <figcaption className="problem-label">Illustration</figcaption>
-          <div className="scroll-col" aria-hidden="true">
-            <div className="scroll-track">
+          <div className="scroll-col" aria-hidden="true" data-story-column>
+            <div className="scroll-track" data-story-track>
               {TRANSCRIPT.map((line) => (
-                <p key={line.text} className={line.pick ? "hl" : undefined}>
+                <p
+                  key={line.text}
+                  className={line.pick ? "hl" : undefined}
+                  data-story-hot={line.pick ? true : undefined}
+                >
                   {line.text}
                 </p>
               ))}
             </div>
           </div>
-          <div className="landing-pane" aria-hidden="true">
+          <div className="landing-pane" aria-hidden="true" data-story-pane>
             <span className="landing-bar">
               <i />
               <i />
@@ -62,7 +67,7 @@ export function Problem() {
             </span>
             <ul className="landing-lines">
               {PICKED.map((line) => (
-                <li key={line.text} data-pick={line.pick}>
+                <li key={line.text} data-pick={line.pick} data-story-slot>
                   {line.text}
                 </li>
               ))}
@@ -70,6 +75,6 @@ export function Problem() {
           </div>
         </Reveal>
       </div>
-    </section>
+    </ProblemStory>
   );
 }

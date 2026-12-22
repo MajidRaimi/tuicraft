@@ -40,12 +40,17 @@ function advance(
   return { ...current, step: 0, played: true };
 }
 
-export function useHeroReplay(reels: readonly HeroReel[], active: boolean): HeroReplay {
+function modeAfterChoice(current: PlayMode, playing: boolean): PlayMode {
+  if (playing) return "playing";
+  return current === "auto" ? "auto" : "paused";
+}
+
+export function useHeroReplay(reels: readonly HeroReel[], active: boolean, autoplay: boolean): HeroReplay {
   const reducedMotion = usePrefersReducedMotion();
   const scripts = useMemo(() => reels.map(buildReplay), [reels]);
   const [state, setState] = useState<ReplayState>(INITIAL_STATE);
-  const playing = state.mode === "playing" || (state.mode === "auto" && !reducedMotion);
-  const rotating = state.mode === "auto" && !reducedMotion;
+  const playing = autoplay && (state.mode === "playing" || (state.mode === "auto" && !reducedMotion));
+  const rotating = autoplay && state.mode === "auto" && !reducedMotion;
   const script = scripts[state.run] ?? [];
 
   useEffect(() => {
@@ -71,13 +76,13 @@ export function useHeroReplay(reels: readonly HeroReel[], active: boolean): Hero
 
   const choose = useCallback(
     (run: number) =>
-      setState({
+      setState((current) => ({
         run,
         step: playing ? FIRST_FRAME_STEP : 0,
         played: false,
         pinned: null,
-        mode: playing ? "playing" : "paused",
-      }),
+        mode: modeAfterChoice(current.mode, playing),
+      })),
     [playing],
   );
 
