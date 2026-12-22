@@ -33,18 +33,18 @@ function hasFullHistory(): boolean {
   return fullHistory;
 }
 
-function isoFromUnixSeconds(seconds: string): string {
-  return new Date(Number(seconds) * MILLISECONDS_PER_SECOND).toISOString();
+function isoFromUnixSeconds(seconds: number): string {
+  return new Date(seconds * MILLISECONDS_PER_SECOND).toISOString();
 }
 
 function readDates(repoPath: string): FileDates | undefined {
   if (!hasFullHistory()) return undefined;
-  const stamps = (git(["log", "--format=%ct", "--", repoPath]) ?? "").split("\n").filter(Boolean);
-  const modified = stamps[0];
-  const created = stamps.at(-1);
-  return modified && created
-    ? { created: isoFromUnixSeconds(created), modified: isoFromUnixSeconds(modified) }
-    : undefined;
+  const stamps = (git(["log", "--format=%ct", "--", repoPath]) ?? "").split("\n").filter(Boolean).map(Number);
+  if (stamps.length === 0) return undefined;
+  return {
+    created: isoFromUnixSeconds(Math.min(...stamps)),
+    modified: isoFromUnixSeconds(Math.max(...stamps)),
+  };
 }
 
 const datesByPath = new Map<string, FileDates | undefined>();

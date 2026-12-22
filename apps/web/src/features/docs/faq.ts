@@ -17,7 +17,7 @@ export function faqEntriesOf(markdown: string): FaqEntry[] {
   for (const { text, inCode } of markdownLines(markdown)) {
     const question = inCode ? null : QUESTION.exec(text);
     if (question?.[1]) drafts.push({ question: plainInline(question[1]), lines: [] });
-    else drafts.at(-1)?.lines.push(text);
+    else if (!inCode) drafts.at(-1)?.lines.push(text);
   }
   return drafts
     .map((draft) => ({ question: draft.question, answer: plainAnswer(draft.lines) }))

@@ -16,7 +16,6 @@ interface SitemapPage {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const builtAt = new Date().toISOString();
   const docs: SitemapPage[] = listDocs().map((doc) => ({
     path: docPath(doc.slug),
     modified: gitDatesOf(doc.path)?.modified,
@@ -32,5 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...docs,
     ...examples,
   ];
-  return pages.map((page) => ({ url: absoluteUrl(page.path), lastModified: page.modified ?? builtAt }));
+  return pages.map((page) => ({
+    url: absoluteUrl(page.path),
+    ...(page.modified ? { lastModified: page.modified } : {}),
+  }));
 }

@@ -69,12 +69,7 @@ export function ogImageNode(): SchemaNode {
 }
 
 export function softwareReference(): SchemaNode {
-  return {
-    "@type": "SoftwareApplication",
-    "@id": SCHEMA_ID.software,
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-  };
+  return reference(SCHEMA_ID.software);
 }
 
 function datesOf(dates: FileDates | undefined): SchemaNode {

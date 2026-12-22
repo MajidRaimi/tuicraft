@@ -50,6 +50,8 @@ jobs:
       - name: Set up
         if: steps.site.outputs.present == 'true'
         uses: ./.github/actions/setup
+        with:
+          turbo-cache: "false"
 
       - name: Build
         if: steps.site.outputs.present == 'true'

@@ -30,8 +30,9 @@ export function withoutLeadingTitle(markdown: string): string {
 export function markdownLines(markdown: string): MarkdownLine[] {
   let inCode = false;
   return markdown.split("\n").map((text) => {
-    if (FENCE.test(text)) inCode = !inCode;
-    return { text, inCode };
+    const isFence = FENCE.test(text);
+    if (isFence) inCode = !inCode;
+    return { text, inCode: inCode || isFence };
   });
 }
 
