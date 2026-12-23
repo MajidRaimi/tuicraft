@@ -20,7 +20,6 @@ sources:
     every: 10s
     parse: text
 layout:
-  - heading: { text: ${title} }
   - callout:
       tone: info
       text: "Update the steps with: tuicraft push steps '[{\\"title\\":\\"Make the change\\",\\"status\\":\\"done\\"}]'"

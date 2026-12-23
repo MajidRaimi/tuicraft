@@ -1,10 +1,7 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`sidecar layout fills 80 columns 1`] = `
-"
- tuicraft [1 Rollout]
-
- Phase 2
+" Phase 2
 
  ╭─ Left ─────────────────────────────╮  ╭─ Right ────────────────────────────╮
  │ left body                          │  │ 0/2 checked                        │
@@ -59,14 +56,15 @@ exports[`sidecar layout fills 80 columns 1`] = `
 
 
 
-                                            tab focus · [ ] apps · ctrl+w close"
+
+
+
+
+                                                       tab focus · ctrl+w close"
 `;
 
 exports[`sidecar layout fills 160 columns 1`] = `
-"
- tuicraft [1 Rollout]
-
- Phase 2
+" Phase 2
 
  ╭─ Left ─────────────────────────────────────────────────────────────────────╮  ╭─ Right ────────────────────────────────────────────────────────────────────╮
  │ left body                                                                  │  │ 0/2 checked                                                                │
@@ -121,5 +119,9 @@ exports[`sidecar layout fills 160 columns 1`] = `
 
 
 
-                                                                                                                            tab focus · [ ] apps · ctrl+w close"
+
+
+
+
+                                                                                                                                       tab focus · ctrl+w close"
 `;

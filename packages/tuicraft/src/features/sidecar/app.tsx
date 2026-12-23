@@ -3,7 +3,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { findNode, focusOrder } from "../blocks/focus.ts";
 import { Layout } from "../blocks/layout.tsx";
 import { resolveTheme } from "../themes/registry.ts";
-import { Footer } from "./footer.tsx";
+import { Footer, footerHint } from "./footer.tsx";
 import type { SidecarStore } from "./store.ts";
 import { TrustScreen } from "./trust-screen.tsx";
 import { usePaneWidth } from "./use-pane-width.ts";
@@ -64,18 +64,8 @@ export function SidecarApp({ store, send }: SidecarAppProps) {
   const statusColor = state.status ? tokens[state.status.tone] : tokens.textMuted;
 
   return (
-    <box flexDirection="column" width="100%" height="100%" padding={1}>
-      <box flexDirection="row" gap={1} flexShrink={0}>
-        <text fg={tokens.accent}>
-          <strong>tuicraft</strong>
-        </text>
-        {state.apps.map((a, index) => (
-          <text key={a.name} fg={index === state.active ? tokens.textStrong : tokens.textMuted}>
-            {index === state.active ? `[${index + 1} ${a.spec.title}]` : ` ${index + 1} ${a.spec.title} `}
-          </text>
-        ))}
-      </box>
-      <scrollbox flexGrow={1} marginTop={1} width="100%">
+    <box flexDirection="column" width="100%" height="100%" paddingLeft={1} paddingRight={1}>
+      <scrollbox flexGrow={1} width="100%">
         <box ref={pane.ref} onSizeChange={pane.onSizeChange} width="100%" flexDirection="column">
           {!app ? (
             <text fg={tokens.textMuted}>Waiting for an app. Run: tuicraft open plan.yaml</text>
@@ -106,6 +96,7 @@ export function SidecarApp({ store, send }: SidecarAppProps) {
       <Footer
         status={state.status?.text ?? ""}
         statusColor={statusColor}
+        hint={footerHint(state.apps.length, state.active)}
         width={terminal.width - 2}
         tokens={tokens}
       />

@@ -11,7 +11,6 @@ sources:
     every: 1s
     parse: text
 layout:
-  - heading: { text: Auth rollout }
   - callout: { tone: info, title: Phase 2 of 3, text: The agent updates these steps live with tuicraft push. }
   - columns:
       - card:

@@ -6,7 +6,7 @@ An app is one YAML or JSON document. JSON is valid YAML, so either works with `o
 
 | Key           | Type   | Notes                                                                                                                                                 |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`       | string | Required. Shown on the app's tab.                                                                                                                     |
+| `title`       | string | Required. Names the app on the trust screen and in CLI output. The pane does not draw it; do not repeat it as a `heading`.                            |
 | `description` | string | One sentence on what the app is for.                                                                                                                  |
 | `theme`       | string | `neutral` (default), `wavez`, `fuse`, `catppuccin`, `tokyo-night`, `gruvbox`. Unknown ids fall back to `neutral`. Light or dark follows the terminal. |
 | `sources`     | map    | Named live values. See `sources.md`.                                                                                                                  |

@@ -66,10 +66,10 @@ description: One sentence on what the app is for.
 sources:
   branch: { cmd: git branch --show-current, every: 5s, parse: text }
 layout:
-  - heading: { text: Repository }
   - text: { bind: branch }
 ```
 
+- The pane gives all its space to the blocks. Do not start with a `heading` that repeats the title; use `heading` only to split sections, or when the user asks for one.
 - Every block is a one-key map: the key is the block type, the value its props.
 - `bind: <source>` feeds a block from a source; `path: a.b.0` picks a nested value. A bound value has the same shape as the prop it replaces (`items` for steps and stats, `rows` for table, `values` for sparkline, `root` for tree, a string for text, code and diff, a number from 0 to 1 for progress).
 - Make commands print JSON in that shape (`jq`, `gh --jq`, a small script). Raw text only fits `text`, `code`, `diff` and `log`.
