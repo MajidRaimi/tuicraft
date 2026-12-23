@@ -8,7 +8,7 @@ export const SKILLS_CLI_URL = "https://skills.sh";
 export const SKILLS_PAGE_URL = "https://www.skills.sh/majidraimi/tuicraft/tuicraft";
 export const AGENTS_DOC_HREF = "/docs/agents/";
 export const NPM_URL = "https://www.npmjs.com/package/tuicraft";
-export const CLI_VERSION = "0.1.0";
+export const CLI_VERSION = "0.1.1";
 export const SITE_TAGLINE = "Live apps beside your coding agent.";
 export const SITE_DESCRIPTION =
   "Claude Code, OpenCode or Pi opens a live terminal app in a tmux or Rex pane beside the session: the plan, the checks, the decision it needs. Open source.";
